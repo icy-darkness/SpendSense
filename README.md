@@ -1,93 +1,15 @@
 # A01-G05-Ctrl+Alt+Invest
 
 
+## Vision Statement
+SpendSense is a simple and user-friendly personal finance tracker that will help people efficiently manage their finances by helping them track their income, spending and implementing budgets.  
 
-## Getting started
+The SpendSense provides users many features to help with their finances. With SpendSense users will be able to create, track and manage both saving goals and budgets. It will also provide a way to track and manage many forms of financial exchange, such as income, expenses, debt and recurring bills. SpendSense also offers the ability to manage shared expenses with other trusted users, give summarizations and suggestions of current financial states, as well as representing their data in many different visual forms like graphs and tables to fit the user’s needs, while also giving them many helpful tools to make it easier to use the app like dark mode and currency conversion. 
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+The target audience includes a wide variety of groups: students, avid shoppers, high spenders, and average adults who want to keep track of their finances. SpendSense is an ideal solution for students looking to manage their finances effectively around their tuition, to help maintain a study and life balance. SpendSense will also help avid shoppers and high spenders track all their shopping. SpendSense will also enable adults to organize their expenses such as utility bills and groceries. Whether it’s for daily spending, budgeting, or planning for the future, SpendSense provides a simple yet powerful all-in-one tool for anyone looking to manage their finances easier and better.  
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+The value and principles of SpendSense is in the financial aid and teaching it provides. SpendSense will provide people with a sense of awareness of their current financial situation so that they may make informed choices to meet their financial goals. SpendSense also supports users through insights into their spending habits and if needed, encouragement to get back on track. All the information is shown in a graph that tracks the progress to give people a simple and easy-to-digest summary in a manner that they would prefer. SpendSense will help reduce users’ stress on finances by tracking the dates of recurring bills as well as managing all their subscription services from one place.  
 
-## Add your files
+What sets SpendSense apart is its focus on flexibility and inclusivity. Unlike many existing personal finance apps that are designed with the assumption of fixed paychecks, SpendSense can help users with changing income, offering a solution that meets the challenges of financial changes. This feature, combined with a simple and easy-to-use interface, makes SpendSense uniquely positioned to address gaps in the personal finance app market. 
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
-
-```
-cd existing_repo
-git remote add origin https://code.cs.umanitoba.ca/comp3350-winter2025/a01-g05-ctrl-alt-invest.git
-git branch -M main
-git push -uf origin main
-```
-
-## Integrate with your tools
-
-- [ ] [Set up project integrations](https://code.cs.umanitoba.ca/comp3350-winter2025/a01-g05-ctrl-alt-invest/-/settings/integrations)
-
-## Collaborate with your team
-
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+Success will be defined by noticeable improvements in users’ financial situations. The vision of success for SpendSense can be measured using the following two outcomes. Firstly, by meeting at least 85% of their monthly financial target checklist which they have set for themselves. Second, by a survey targeting user satisfaction and progress will aim for 80% of users reporting an easier time managing their finances and successfully reaching their goals after the first three months of using the app. SpendSense will be considered a success if it can meet both targets specified above. 
