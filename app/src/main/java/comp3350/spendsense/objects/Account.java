@@ -23,6 +23,7 @@ public class Account {
         this.password = password;
         this.createdAt = System.currentTimeMillis();
         this.balance = balance;
+
     }
 
     //Get functions that will return class values
