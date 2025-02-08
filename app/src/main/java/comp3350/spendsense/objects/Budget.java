@@ -28,4 +28,11 @@ public class Budget {
         this.startDate = startDate;
         this.endDate = endDate;
     }
+
+    public double getAmount() {return amount;}
+    public UUID getBudgetID() {return id;}
+    public UUID getAccountID() {return accountID;}
+    //this will be used for associating each budget with into different categories like food or etc
+    public String getCategory() {return category;}
+
 }

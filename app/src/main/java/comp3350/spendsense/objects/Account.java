@@ -24,4 +24,16 @@ public class Account {
         this.createdAt = System.currentTimeMillis();
         this.balance = balance;
     }
+
+    //Get functions that will return class values
+    public String getUsername() { return username;}
+    public String getPassword() { return password;}
+    public double getBalance() { return balance;}
+    public UUID getId() { return id;}
+
+    //sets the balance of the account. will be affect budget and be affected by transactions
+    public void setBalance(double newBalance)
+    {
+        balance = newBalance;
+    }
 }

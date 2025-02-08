@@ -2,7 +2,7 @@ package comp3350.spendsense.objects;
 
 // Import Packages
 import java.util.UUID;
-
+import comp3350.spendsense.objects.TransactionType;
 public class Transaction {
     private final UUID id;
     private final UUID accountID;
@@ -31,4 +31,9 @@ public class Transaction {
         this.date = date;
         this.description = description;
     }
+
+    public UUID getTransactionId() { return id; }
+    public UUID getAccountID() { return accountID; }
+    public double getAmount() { return amount; }
+    public TransactionType getTransactionType() { return transactionType; }
 }

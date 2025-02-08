@@ -28,4 +28,22 @@ public class Goal {
         this.currentAmount = currentAmount;
         this.deadline = deadline;
     }
+
+    public UUID getAccountID() { return accountID; }
+    public UUID getGoalID() { return id;}
+    public double getTargetAmount() { return targetAmount; }
+    public double getCurrentAmount() { return currentAmount; }
+    //we don't need to access deadline for the time being
+
+
+    //setter for the goal services
+    public void setTargetAmount(double newTargetAmount)
+    {
+        targetAmount = newTargetAmount;
+    }
+    public void setCurrentAmount(double newCurrentAmount)
+    {
+        currentAmount = newCurrentAmount;
+    }
+
 }
