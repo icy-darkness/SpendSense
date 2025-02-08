@@ -51,7 +51,7 @@
             android:background="#F4D862"
             android:padding="18dp"
             android:text="Login"
-            android:textColor="@color/white"
+            android:textColor="@color/black"
             android:textSize="20sp"/>
 
 
