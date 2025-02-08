@@ -3,8 +3,13 @@ import java.util.UUID;
 
 import comp3350.spendsense.objects.Account;
 import comp3350.spendsense.objects.Transaction;
+import comp3350.spendsense.objects.TransactionType;
+
 public class TransactionService implements TransactionServiceInterface{
 
+    public void createTransaction(UUID accountID, String category, double amount, TransactionType transactionType, long date, String description) {
+    Transaction newTrans = new Transaction(accountID, category, amount, transactionType, date, description);
+    }
     @Override
     public void addTransaction(Transaction trans)
     {
