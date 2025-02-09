@@ -2,6 +2,7 @@ package comp3350.spendsense.objects;
 
 // Import Packages
 import java.util.UUID;
+import  java.time.LocalDateTime;
 import comp3350.spendsense.objects.TransactionType;
 public class Transaction {
     private final UUID id;
@@ -9,7 +10,7 @@ public class Transaction {
     private String category;
     private double amount;
     private TransactionType transactionType;
-    private long date;
+    private LocalDateTime date;
     private String description;
 
     /************************************************************
@@ -22,8 +23,18 @@ public class Transaction {
      * @param date              The timestamp of the transaction
      * @param description       Description or note for the transaction
      ************************************************************/
-    public Transaction(UUID accountID, String category, double amount, TransactionType transactionType, long date, String description){
+    public Transaction(UUID accountID, String category, double amount, TransactionType transactionType, LocalDateTime date, String description){
         this.id = UUID.randomUUID();
+        this.accountID = accountID;
+        this.category = category;
+        this.amount = amount;
+        this.transactionType = transactionType;
+        this.date = date;
+        this.description = description;
+    }
+    //Constructor: To create fixed UUID for stub Database
+    public Transaction(UUID id, UUID accountID, String category, double amount, TransactionType transactionType, LocalDateTime date, String description){
+        this.id = id;
         this.accountID = accountID;
         this.category = category;
         this.amount = amount;

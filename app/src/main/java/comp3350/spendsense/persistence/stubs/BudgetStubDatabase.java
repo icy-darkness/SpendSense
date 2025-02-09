@@ -1,4 +1,71 @@
 package comp3350.spendsense.persistence.stubs;
 
-public class BudgetStubDatabase {
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.UUID;
+
+import comp3350.spendsense.objects.Budget;
+import comp3350.spendsense.persistence.IBudgetDatabase;
+
+public class BudgetStubDatabase implements IBudgetDatabase {
+    private List<Budget> budgets;
+
+    public BudgetStubDatabase() {
+        this.budgets = new ArrayList<>();
+
+        budgets.add(new Budget(UUID.randomUUID(), UUID.fromString("f8c3de3d-1fea-4d7c-a8b0-29f63c4c3454"), "Food", 500.00, LocalDateTime.of(2024, 1, 1, 0, 0), LocalDateTime.of(2024, 1, 31, 23, 59)));
+        budgets.add(new Budget(UUID.randomUUID(), UUID.fromString("9d9714bf-96b5-4371-986d-125f33769670"), "Entertainment", 200.00, LocalDateTime.of(2024, 2, 1, 0, 0), LocalDateTime.of(2023, 2, 28, 23, 59)));
+        budgets.add(new Budget(UUID.randomUUID(), UUID.fromString("00da8a4a-3bab-4591-a5f0-8f644a6b8f7f"), "Rent", 1200.00, LocalDateTime.of(2024, 3, 1, 0, 0), LocalDateTime.of(2022, 3, 31, 23, 59)));
+        budgets.add(new Budget(UUID.randomUUID(), UUID.fromString("aace1dbe-6dd1-4b6d-a7d8-28918a4006f2"), "Savings", 800.00, LocalDateTime.of(2024, 4, 1, 0, 0), LocalDateTime.of(2021, 4, 30, 23, 59)));
+        budgets.add(new Budget(UUID.randomUUID(), UUID.fromString("1c96a14f-3991-4a31-8717-309f888efee9"), "Transportation", 150.00, LocalDateTime.of(2024, 5, 1, 0, 0), LocalDateTime.of(2020, 5, 31, 23, 59)));
+        budgets.add(new Budget(UUID.randomUUID(), UUID.fromString("6d2edab4-2b46-425e-a002-7026b29ee011"), "Utilities", 300.00, LocalDateTime.of(2024, 6, 1, 0, 0), LocalDateTime.of(2022, 6, 30, 23, 59)));
+        budgets.add(new Budget(UUID.randomUUID(), UUID.fromString("e31b8a40-b909-4a87-9ea2-d17069046d6e"), "Healthcare", 250.00, LocalDateTime.of(2024, 7, 1, 0, 0), LocalDateTime.of(2023, 7, 31, 23, 59)));
+        budgets.add(new Budget(UUID.randomUUID(), UUID.fromString("37923b5a-f634-4149-887f-fc02ed7bea28"), "Clothing", 100.00, LocalDateTime.of(2024, 8, 1, 0, 0), LocalDateTime.of(2024, 8, 31, 23, 59)));
+        budgets.add(new Budget(UUID.randomUUID(), UUID.fromString("8e016149-39f0-43f9-a2de-4346271ad4af"), "Travel", 1200.00, LocalDateTime.of(2024, 9, 1, 0, 0), LocalDateTime.of(2023, 9, 30, 23, 59)));
+        budgets.add(new Budget(UUID.randomUUID(), UUID.fromString("a515d2ad-10fd-4dce-8e4f-a4444b402f04"), "Education", 500.00, LocalDateTime.of(2024, 10, 1, 0, 0), LocalDateTime.of(2021, 10, 31, 23, 59)));
+        budgets.add(new Budget(UUID.randomUUID(), UUID.fromString("551f59e0-bfae-450a-b8a3-998086eee033"), "Gym Membership", 50.00, LocalDateTime.of(2024, 11, 1, 0, 0), LocalDateTime.of(2023, 11, 30, 23, 59)));
+        budgets.add(new Budget(UUID.randomUUID(), UUID.fromString("6141d5cc-0642-4e85-b09c-ef6c3475353e"), "Gifts", 200.00, LocalDateTime.of(2024, 12, 1, 0, 0), LocalDateTime.of(2020, 12, 31, 23, 59)));
+        budgets.add(new Budget(UUID.randomUUID(), UUID.fromString("9cee089f-e7f2-4a46-9a1a-590510d88e94"), "Subscriptions", 30.00, LocalDateTime.of(2025, 1, 1, 0, 0), LocalDateTime.of(2025, 1, 31, 23, 59)));
+        budgets.add(new Budget(UUID.randomUUID(), UUID.fromString("f8c3de3d-1fea-4d7c-a8b0-29f63c4c3454"), "Emergency Fund", 1000.00, LocalDateTime.of(2025, 2, 1, 0, 0), LocalDateTime.of(2021, 2, 28, 23, 59)));
+        budgets.add(new Budget(UUID.randomUUID(), UUID.fromString("9d9714bf-96b5-4371-986d-125f33769670"), "Home Maintenance", 400.00, LocalDateTime.of(2025, 3, 1, 0, 0), LocalDateTime.of(2024, 3, 31, 23, 59)));
+        budgets.add(new Budget(UUID.randomUUID(), UUID.fromString("00da8a4a-3bab-4591-a5f0-8f644a6b8f7f"), "Pet Care", 120.00, LocalDateTime.of(2025, 4, 1, 0, 0), LocalDateTime.of(2023, 4, 30, 23, 59)));
+        budgets.add(new Budget(UUID.randomUUID(), UUID.fromString("aace1dbe-6dd1-4b6d-a7d8-28918a4006f2"), "Charity", 150.00, LocalDateTime.of(2025, 5, 1, 0, 0), LocalDateTime.of(2021, 5, 31, 23, 59)));
+        budgets.add(new Budget(UUID.randomUUID(), UUID.fromString("1c96a14f-3991-4a31-8717-309f888efee9"), "Entertainment", 300.00, LocalDateTime.of(2025, 6, 1, 0, 0), LocalDateTime.of(2023, 6, 30, 23, 59)));
+    }
+
+    @Override
+    public List<Budget> getAllBudgets() {
+        return Collections.unmodifiableList(budgets);
+    }
+
+    @Override
+    public Budget insertBudget(Budget b) {
+        budgets.add(b);
+        return b;
+    }
+
+    @Override
+    public Budget updateBudget(Budget b) {
+        int index;
+
+        index = budgets.indexOf(b);
+        if (index >= 0)
+        {
+            budgets.set(index, b);
+        }
+        return b;
+    }
+
+    @Override
+    public void deleteBudget(Budget b) {
+        int index;
+
+        index = budgets.indexOf(b);
+        if (index >= 0)
+        {
+            budgets.remove(index);
+        }
+    }
 }

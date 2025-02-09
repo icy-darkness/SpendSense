@@ -1,5 +1,6 @@
 package comp3350.spendsense.business;
 import java.util.UUID;
+import  java.time.LocalDateTime;
 
 import comp3350.spendsense.objects.Account;
 import comp3350.spendsense.objects.Transaction;
@@ -7,7 +8,7 @@ import comp3350.spendsense.objects.TransactionType;
 
 public class TransactionService implements ITransactionService{
 
-    public void createTransaction(UUID accountID, String category, double amount, TransactionType transactionType, long date, String description) {
+    public void createTransaction(UUID accountID, String category, double amount, TransactionType transactionType, LocalDateTime date, String description) {
     Transaction newTrans = new Transaction(accountID, category, amount, transactionType, date, description);
     }
     @Override

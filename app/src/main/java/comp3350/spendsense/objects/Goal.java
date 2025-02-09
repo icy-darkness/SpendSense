@@ -2,6 +2,7 @@ package comp3350.spendsense.objects;
 
 // Import Packages
 import java.util.UUID;
+import  java.time.LocalDateTime;
 
 public class Goal {
     private final UUID id;
@@ -9,7 +10,7 @@ public class Goal {
     private String name;
     private double targetAmount;
     private double currentAmount;
-    private long deadline;
+    private LocalDateTime deadline;
 
     /************************************************************
      * Constructs a new Goal object
@@ -20,7 +21,7 @@ public class Goal {
      * @param currentAmount     Amount currently saved
      * @param deadline          Date to achieve goal by
      ************************************************************/
-    public Goal(UUID accountID, String name, double targetAmount, double currentAmount, long deadline){
+    public Goal(UUID accountID, String name, double targetAmount, double currentAmount, LocalDateTime deadline){
         this.id = UUID.randomUUID();
         this.accountID = accountID;
         this.name = name;
@@ -28,7 +29,15 @@ public class Goal {
         this.currentAmount = currentAmount;
         this.deadline = deadline;
     }
-
+    //Constructor: To create fixed UUID for stub Database
+    public Goal(UUID id,UUID accountID, String name, double targetAmount, double currentAmount, LocalDateTime deadline){
+        this.id = id;
+        this.accountID = accountID;
+        this.name = name;
+        this.targetAmount = targetAmount;
+        this.currentAmount = currentAmount;
+        this.deadline = deadline;
+    }
     public UUID getAccountID() { return accountID; }
     public UUID getGoalID() { return id;}
     public double getTargetAmount() { return targetAmount; }

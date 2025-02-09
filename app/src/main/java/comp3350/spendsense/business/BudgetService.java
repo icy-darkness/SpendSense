@@ -2,9 +2,10 @@ package comp3350.spendsense.business;
 
 import java.util.UUID;
 import comp3350.spendsense.objects.Budget;
+import  java.time.LocalDateTime;
 
 public class BudgetService implements IBudgetService{
-    public void createBudget(UUID accountID, String category, double amount, long startDate, long endDate)
+    public void createBudget(UUID accountID, String category, double amount, LocalDateTime startDate, LocalDateTime endDate)
     {
         //creates a budget
         Budget newBud = new Budget(accountID, category, amount, startDate, endDate);

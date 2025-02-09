@@ -1,0 +1,172 @@
+Index: app/src/main/java/comp3350/spendsense/persistence/stubs/BudgetStubDatabase.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package comp3350.spendsense.persistence.stubs;\r\n\r\npublic class BudgetStubDatabase {\r\n}\r\n
+===================================================================
+diff --git a/app/src/main/java/comp3350/spendsense/persistence/stubs/BudgetStubDatabase.java b/app/src/main/java/comp3350/spendsense/persistence/stubs/BudgetStubDatabase.java
+--- a/app/src/main/java/comp3350/spendsense/persistence/stubs/BudgetStubDatabase.java	(revision f2877d99599151ee3cd51bc1d51eae14b393f25e)
++++ b/app/src/main/java/comp3350/spendsense/persistence/stubs/BudgetStubDatabase.java	(date 1739044832184)
+@@ -1,4 +1,37 @@
+ package comp3350.spendsense.persistence.stubs;
+ 
+-public class BudgetStubDatabase {
++import java.util.ArrayList;
++import java.util.Collections;
++import java.util.List;
++
++import comp3350.spendsense.objects.Account;
++import comp3350.spendsense.objects.Budget;
++import comp3350.spendsense.persistence.IBudgetDatabase;
++
++public class BudgetStubDatabase implements IBudgetDatabase {
++    private List<Budget> budgets;
++
++    public BudgetStubDatabase() {
++        this.budgets = new ArrayList<>();
++
++    }
++    @Override
++    public List<Budget> getAllBudgets() {
++        return Collections.emptyList();
++    }
++
++    @Override
++    public Budget insertAccount(Budget newBudget) {
++        return null;
++    }
++
++    @Override
++    public Budget updateAccount(Budget b) {
++        return null;
++    }
++
++    @Override
++    public void deleteAccount(Budget b) {
++
++    }
+ }
+Index: app/src/main/java/comp3350/spendsense/persistence/IBudgetDatabase.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package comp3350.spendsense.persistence;\r\n\r\npublic interface IBudgetDatabase {\r\n}\r\n
+===================================================================
+diff --git a/app/src/main/java/comp3350/spendsense/persistence/IBudgetDatabase.java b/app/src/main/java/comp3350/spendsense/persistence/IBudgetDatabase.java
+--- a/app/src/main/java/comp3350/spendsense/persistence/IBudgetDatabase.java	(revision f2877d99599151ee3cd51bc1d51eae14b393f25e)
++++ b/app/src/main/java/comp3350/spendsense/persistence/IBudgetDatabase.java	(date 1739044832197)
+@@ -1,4 +1,9 @@
+ package comp3350.spendsense.persistence;
+-
++import java.util.List;
++import comp3350.spendsense.objects.Budget;
+ public interface IBudgetDatabase {
++    List<Budget> getAllBudgets();
++    Budget insertAccount(Budget newBudget);
++    Budget updateAccount(Budget b);
++    void deleteAccount(Budget b);
+ }
+Index: app/src/main/java/comp3350/spendsense/persistence/stubs/AccountStubDatabase.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package comp3350.spendsense.persistence.stubs;\r\n\r\npublic class AccountStubDatabase {\r\n}\r\n
+===================================================================
+diff --git a/app/src/main/java/comp3350/spendsense/persistence/stubs/AccountStubDatabase.java b/app/src/main/java/comp3350/spendsense/persistence/stubs/AccountStubDatabase.java
+--- a/app/src/main/java/comp3350/spendsense/persistence/stubs/AccountStubDatabase.java	(revision f2877d99599151ee3cd51bc1d51eae14b393f25e)
++++ b/app/src/main/java/comp3350/spendsense/persistence/stubs/AccountStubDatabase.java	(date 1739043063630)
+@@ -1,4 +1,61 @@
+ package comp3350.spendsense.persistence.stubs;
+ 
+-public class AccountStubDatabase {
++import java.util.ArrayList;
++import java.util.Collections;
++import java.util.List;
++
++import comp3350.spendsense.objects.Account;
++import comp3350.spendsense.persistence.IAccountDatabase;
++public class AccountStubDatabase implements IAccountDatabase {
++    private List<Account> accounts;
++
++    public AccountStubDatabase(){
++        this.accounts = new ArrayList<>();
++
++        accounts.add(new Account("QuantumWanderer", "quantumLeap42!", 1350.75));
++        accounts.add(new Account("PixelPirate", "arrMatey99", 270.30));
++        accounts.add(new Account("NeonSamurai", "bladeRunner2049", 980.00));
++        accounts.add(new Account("EchoPhantom", "whisperInTheVoid", 1250.45));
++        accounts.add(new Account("CodeAlchemist", "compileMagic!", 875.20));
++        accounts.add(new Account("CyberNomad", "glitchHacker007", 555.55));
++        accounts.add(new Account("MoonlightSentinel", "lunarGuardian", 720.88));
++        accounts.add(new Account("CelestialVoyager", "cosmicDrift22", 365.40));
++        accounts.add(new Account("ShadowCipher", "decodeTheDark", 1600.70));
++        accounts.add(new Account("PhoenixReborn", "riseFromAshes!", 999.99));
++        accounts.add(new Account("StormRider", "tempestFury77", 890.60));
++        accounts.add(new Account("HorizonSeeker", "endlessExpanse", 200.15));
++        accounts.add(new Account("AstralPioneer", "galaxyQuest42", 5200.00));
++    }
++
++    @Override
++    public List<Account> getAllAccounts() {
++        return Collections.unmodifiableList(accounts);
++    }
++
++    @Override
++    public Account insertAccount(Account newAcc) {
++        accounts.add(newAcc);
++        return newAcc;
++    }
++
++    @Override
++    public Account updateAccount(Account acc) {
++        int index;
++
++        index = accounts.indexOf(acc);
++        if (index >= 0){
++            accounts.set(index, acc);
++        }
++        return acc;
++    }
++
++    @Override
++    public void deleteAccount(Account acc) {
++        int index;
++
++        index = accounts.indexOf(acc);
++        if (index >= 0) {
++            accounts.remove(index);
++        }
++    }
+ }
+Index: app/src/main/java/comp3350/spendsense/persistence/IAccountDatabase.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package comp3350.spendsense.persistence;\r\n\r\npublic interface IAccountDatabase {\r\n}\r\n
+===================================================================
+diff --git a/app/src/main/java/comp3350/spendsense/persistence/IAccountDatabase.java b/app/src/main/java/comp3350/spendsense/persistence/IAccountDatabase.java
+--- a/app/src/main/java/comp3350/spendsense/persistence/IAccountDatabase.java	(revision f2877d99599151ee3cd51bc1d51eae14b393f25e)
++++ b/app/src/main/java/comp3350/spendsense/persistence/IAccountDatabase.java	(date 1739043063643)
+@@ -1,4 +1,12 @@
+ package comp3350.spendsense.persistence;
++import java.util.List;
++import comp3350.spendsense.objects.Account;
+ 
+ public interface IAccountDatabase {
++    List<Account> getAllAccounts();
++    Account insertAccount(Account newAcc);
++    Account updateAccount(Account acc);
++    void deleteAccount(Account acc);
++
++
+ }
+Index: app/src/main/java/comp3350/spendsense/persistence/ITransactionDatabase.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package comp3350.spendsense.persistence;\r\n\r\npublic interface ITransactionDB {\r\n}\r\n
+===================================================================
+diff --git a/app/src/main/java/comp3350/spendsense/persistence/ITransactionDatabase.java b/app/src/main/java/comp3350/spendsense/persistence/ITransactionDatabase.java
+--- a/app/src/main/java/comp3350/spendsense/persistence/ITransactionDatabase.java	(revision f2877d99599151ee3cd51bc1d51eae14b393f25e)
++++ b/app/src/main/java/comp3350/spendsense/persistence/ITransactionDatabase.java	(date 1739043379142)
+@@ -1,4 +1,4 @@
+ package comp3350.spendsense.persistence;
+ 
+-public interface ITransactionDB {
++public interface ITransactionDatabase {
+ }
