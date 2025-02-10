@@ -2,7 +2,6 @@ package comp3350.spendsense.persistence.stubs;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
 
@@ -30,36 +29,87 @@ public class AccountStubDatabase implements IAccountDatabase {
         accounts.add(new Account(UUID.fromString("6141d5cc-0642-4e85-b09c-ef6c3475353e"),"HorizonSeeker", "endlessExpanse", 200.15, LocalDateTime.of(2023, 8, 19, 12, 0)));
         accounts.add(new Account(UUID.fromString("9cee089f-e7f2-4a46-9a1a-590510d88e94"),"AstralPioneer", "galaxyQuest42", 5200.00, LocalDateTime.of(2022, 5, 5, 5, 5)));
     }
+
+    /************************************************************
+     * Retrieves an account by its UUID
+     *
+     * @param id    The UUID of the account.
+     * @return      The account if found, null otherwise.
+     ************************************************************/
+    @Override
+    public Account getAccountById(UUID id) {
+        // Iterate through all accounts until account with the given id is found
+        for (Account account : accounts)
+            if (account.getId().equals(id))
+                return account;
+
+        // Return null if the specified id is not found.
+        return null;
+    }
+
+    /************************************************************
+     * Retrieves an account by its username
+     *
+     * @param username  The username of the account.
+     * @return          The account if found, null otherwise.
+     ************************************************************/
+    @Override
+    public Account getAccountByUsername(String username) {
+        // Iterate through all accounts until account with given username is found
+        for (Account account : accounts)
+            if (account.getUsername().equalsIgnoreCase(username))
+                return account;
+
+        // Return null if the specified username is not found
+        return null;
+    }
+
+    /************************************************************
+     * Retrieves a list of all accounts
+     *
+     * @return  A list of all accounts.
+     ************************************************************/
     @Override
     public List<Account> getAllAccounts() {
-        return Collections.unmodifiableList(accounts);
+        // Returns a copy to prevent modification
+        return new ArrayList<>(accounts);
     }
 
+    /************************************************************
+     * Inserts a new account into the stub database.
+     *
+     * @param newAcc    The account to add.
+     * @return          True if account is added successfully, false if the account already exists.
+     ************************************************************/
     @Override
-    public Account insertAccount(Account newAcc) {
+    public boolean insertAccount(Account newAcc) {
+        // Check if the account already exists
+        for (Account account : accounts)
+            if (account.getId().equals(newAcc.getId()))
+                return false;
+
+        // If account does not already exist, add the new account.
         accounts.add(newAcc);
-        return newAcc;
+        return true;
     }
 
+    /************************************************************
+     * Delete an account by its id
+     *
+     * @param id    The UUID of the account.
+     * @return      True if the account is deleted successfully, false if the account does not exist.
+     ************************************************************/
     @Override
-    public Account updateAccount(Account acc) {
-        int index;
+    public boolean deleteAccount(UUID id) {
+        // Find the account to be deleted
+        for (int i = 0; i < accounts.size(); i++)
+            // Compare account ids to see if account has been found
+            if (accounts.get(i).getId().equals(id)) {
+                accounts.remove(i);
+                return true;
+            }
 
-        index = accounts.indexOf(acc);
-        if (index >= 0)
-        {
-            accounts.set(index, acc);
-        }
-        return acc;
-    }
-
-    @Override
-    public void deleteAccount(Account acc) {
-        int index;
-
-        index = accounts.indexOf(acc);
-        if (index >= 0) {
-            accounts.remove(index);
-        }
+        // If the account is not found
+        return false;
     }
 }

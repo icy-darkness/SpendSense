@@ -2,7 +2,6 @@ package comp3350.spendsense.persistence.stubs;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
 
@@ -35,37 +34,75 @@ public class BudgetStubDatabase implements IBudgetDatabase {
         budgets.add(new Budget(UUID.randomUUID(), UUID.fromString("1c96a14f-3991-4a31-8717-309f888efee9"), "Entertainment", 300.00, LocalDateTime.of(2025, 6, 1, 0, 0), LocalDateTime.of(2023, 6, 30, 23, 59)));
     }
 
+    /************************************************************
+     * Get a list of budgets associated with the given account
+     *
+     * @param accountId The account to find associated budgets
+     * @return          A list of the budgets for the account
+     ************************************************************/
     @Override
-    public List<Budget> getAllBudgets() {
-        return Collections.unmodifiableList(budgets);
+    public List<Budget> getBudgetsByAccount(UUID accountId){
+        List<Budget> accBudgets = new ArrayList<>();
+
+        // Iterate through all budgets to find ones for this account
+        for (Budget budget : budgets)
+            if (budget.getAccountID().equals(accountId))
+                accBudgets.add(budget);
+
+        // Return the list of budgets
+        return accBudgets;
     }
 
+    /************************************************************
+     * Get the budget specified by its id
+     *
+     * @param id    The id of the budget to be found.
+     * @return      The budget if found, null otherwise
+     ************************************************************/
     @Override
-    public Budget insertBudget(Budget b) {
-        budgets.add(b);
-        return b;
+    public Budget getBudgetById(UUID id) {
+        // Iterate through all budgets until the specified budget is found
+        for (Budget budget : budgets)
+            if (budget.getBudgetID().equals(id))
+                return budget;
+
+        // Return null if budget is not found
+        return null;
     }
 
+    /************************************************************
+     * Inserts a new budget into list of budgets
+     *
+     * @param budget    The budget to be added
+     * @return          True if the budget is successfully added, false if the budget is null or if it already exists
+     ************************************************************/
     @Override
-    public Budget updateBudget(Budget b) {
-        int index;
+    public boolean insertBudget(Budget budget) {
+        // Check if the given budget is not null and that the budget doesn't already exist.
+        if (budget == null || getBudgetById(budget.getBudgetID()) != null)
+            return false;
 
-        index = budgets.indexOf(b);
-        if (index >= 0)
-        {
-            budgets.set(index, b);
-        }
-        return b;
+        // Add budget to list of budgets
+        budgets.add(budget);
+        return true;
     }
 
+    /************************************************************
+     * Find the given budget and delete it
+     *
+     * @param id    The budget to be deleted
+     * @return      True if the budget is deleted, false if the budget does not exist
+     ************************************************************/
     @Override
-    public void deleteBudget(Budget b) {
-        int index;
+    public boolean deleteBudget(UUID id) {
+        // Iterate through the list until the specified budget is found
+        for (int i = 0; i < budgets.size(); i++)
+            if (budgets.get(i).getBudgetID().equals(id)) {
+                budgets.remove(i);
+                return true;
+            }
 
-        index = budgets.indexOf(b);
-        if (index >= 0)
-        {
-            budgets.remove(index);
-        }
+        // If the budget is not found
+        return false;
     }
 }

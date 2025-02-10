@@ -2,7 +2,6 @@ package comp3350.spendsense.persistence.stubs;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
 
@@ -34,37 +33,76 @@ public class GoalStubDatabase implements IGoalDatabase {
         goals.add(new Goal(UUID.randomUUID(), UUID.fromString("aace1dbe-6dd1-4b6d-a7d8-28918a4006f2"), "Music Studio Setup", 12000.00, 3000.00, LocalDateTime.of(2022, 9, 1, 0, 0)));
         goals.add(new Goal(UUID.randomUUID(), UUID.fromString("1c96a14f-3991-4a31-8717-309f888efee9"), "Concert Tickets", 500.00, 100.00, LocalDateTime.of(2020, 9, 10, 0, 0)));
     }
+
+    /************************************************************
+     * Get a list of goals associated with the given account
+     *
+     * @param accountId The account to find associated goals
+     * @return          A list of the goals for the account
+     ************************************************************/
     @Override
-    public List<Goal> getAllGoals() {
-        return Collections.unmodifiableList(goals);
+    public List<Goal> getGoalsByAccount(UUID accountId) {
+        List<Goal> accGoals = new ArrayList<>();
+
+        // Iterate through all goals to find ones for this account
+        for (Goal goal : goals)
+            if (goal.getAccountID().equals(accountId))
+                accGoals.add(goal);
+
+        // Return the list of goals
+        return accGoals;
     }
 
+    /************************************************************
+     * Get the goal specified by its id
+     *
+     * @param id    The id of the goal to be found.
+     * @return      The goal if found, null otherwise
+     ************************************************************/
     @Override
-    public Goal insertGoal(Goal g) {
-        goals.add(g);
-        return g;
+    public Goal getGoalById(UUID id) {
+        // Iterate through all goals until the specified goal is found
+        for (Goal goal : goals)
+            if (goal.getGoalID().equals(id))
+                return goal;
+
+        // Return null if goal is not found
+        return null;
     }
 
+    /************************************************************
+     * Inserts a new goal into list of goals
+     *
+     * @param goal  The goal to be added
+     * @return      True if the goal is successfully added, false if the goal is null or if it already exists
+     ************************************************************/
     @Override
-    public Goal updateGoal(Goal g) {
-        int index;
+    public boolean insertGoal(Goal goal) {
+        // Check if the given goal is not null and that the goal doesn't already exist.
+        if (goal == null || getGoalById(goal.getGoalID()) != null)
+            return false;
 
-        index = goals.indexOf(g);
-        if (index >= 0)
-        {
-            goals.set(index, g);
-        }
-        return g;
+        // Add goal to list of goals
+        goals.add(goal);
+        return true;
     }
 
+    /************************************************************
+     * Find the given goal and delete it
+     *
+     * @param id    The goal to be deleted
+     * @return      True if the goal is deleted, false if the goal does not exist
+     ************************************************************/
     @Override
-    public void deleteGoal(Goal g) {
-        int index;
+    public boolean deleteGoal(UUID id) {
+        // Iterate through all goals until the specified goal if found
+        for (int i = 0; i < goals.size(); i++)
+            if (goals.get(i).getGoalID().equals(id)) {
+                goals.remove(i);
+                return true;
+            }
 
-        index = goals.indexOf(g);
-        if (index >= 0)
-        {
-            goals.remove(index);
-        }
+        // If the goal is not found
+        return false;
     }
 }

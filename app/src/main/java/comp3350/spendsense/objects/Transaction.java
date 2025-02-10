@@ -47,4 +47,5 @@ public class Transaction {
     public UUID getAccountID() { return accountID; }
     public double getAmount() { return amount; }
     public TransactionType getTransactionType() { return transactionType; }
+    public String getCategory() { return this.category; }
 }

@@ -2,7 +2,6 @@ package comp3350.spendsense.persistence.stubs;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
 
@@ -37,37 +36,95 @@ public class TransactionStubDatabase implements ITransactionDatabase {
         transactions.add(new Transaction(UUID.randomUUID(), UUID.fromString("6d2edab4-2b46-425e-a002-7026b29ee011"), "Movie Night", 25.00, TransactionType.EXPENSE, LocalDateTime.of(2021, 2, 7, 21, 0), "Bought movie tickets"));
     }
 
-        @Override
-    public List<Transaction> getAllTransactions() {
-        return Collections.unmodifiableList(transactions);
+    /************************************************************
+     * Get a list of transactions associated with the given account
+     *
+     * @param accountId The account to find associated transactions
+     * @return          A list of the transactions for the account
+     ************************************************************/
+    @Override
+    public List<Transaction> getTransactionsByAccount(UUID accountId) {
+        List<Transaction> accTrans = new ArrayList<>();
+
+        // Iterate through all transactions to find ones for this account
+        for (Transaction transaction : transactions)
+            if (transaction.getAccountID().equals(accountId))
+                accTrans.add(transaction);
+
+        // Return the list of transactions
+        return accTrans;
     }
 
+    /************************************************************
+     * Gets a list of transactions of a certain type associated with the account
+     *
+     * @param accountId Account the transactions are associated with
+     * @param category  Category of the transactions to look for
+     * @return          A list of the transactions of that category for the account
+     ************************************************************/
     @Override
-    public Transaction insertTransaction(Transaction t) {
-        transactions.add(t);
-        return t;
+    public List<Transaction> getTransactionsByCategory(UUID accountId, String category) {
+        List<Transaction> accTrans = new ArrayList<>();
+
+        // Iterate through all transactions to find the ones with the category and account
+        for (Transaction transaction : transactions)
+            if(transaction.getAccountID().equals(accountId) && transaction.getCategory().equalsIgnoreCase(category))
+                accTrans.add(transaction);
+
+        // Returns the list of transactions
+        return accTrans;
     }
 
+    /************************************************************
+     * Get the transaction as specified by its id
+     *
+     * @param id    The id of the transaction to look for
+     * @return      The transaction if found, null otherwise
+     ************************************************************/
     @Override
-    public Transaction updateTransaction(Transaction t) {
-        int index;
+    public Transaction getTransactionById(UUID id) {
+        // Iterate through all transactions until the specified transaction is found
+        for (Transaction transaction : transactions)
+            if (transaction.getTransactionId().equals(id))
+                return transaction;
 
-        index = transactions.indexOf(t);
-        if (index >= 0)
-        {
-            transactions.set(index, t);
-        }
-        return t;
+        // Return null if transaction is not found
+        return null;
     }
 
+    /************************************************************
+     * Inserts a new transaction into list of transactions
+     *
+     * @param transaction   The transaction to be added
+     * @return              True if the transaction is successfully added, false if the transaction is null or if it already exists
+     ************************************************************/
     @Override
-    public void deleteTransaction(Transaction t) {
-        int index;
+    public boolean insertTransaction(Transaction transaction) {
+        // Check if the given transaction is not null and that the transaction doesn't already exist.
+        if (transaction == null || getTransactionById(transaction.getTransactionId()) != null)
+            return false;
 
-        index = transactions.indexOf(t);
-        if (index >= 0)
-        {
-            transactions.remove(index);
-        }
+        // Add transaction to list of transactions
+        transactions.add(transaction);
+        return true;
+    }
+
+    /************************************************************
+     * Find the given transaction and delete it
+     *
+     * @param id    The transaction to be deleted
+     * @return      True if the transaction is deleted, false if the transaction does not exist
+     ************************************************************/
+    @Override
+    public boolean deleteTransaction(UUID id) {
+        // Iterate through all transactions until the specified transaction if found
+        for (int i = 0; i < transactions.size(); i++)
+            if (transactions.get(i).getTransactionId().equals(id)) {
+                transactions.remove(i);
+                return true;
+            }
+
+        // If the transaction is not found
+        return false;
     }
 }
