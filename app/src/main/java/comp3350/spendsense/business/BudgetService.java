@@ -52,22 +52,30 @@ public class BudgetService implements IBudgetService{
 
             List<Transaction> userTransactions = transactionDB.getTransactionsByAccount(currentUser.getId());
 
-            double totalSpent = 0.0;
-            for(Transaction current: userTransactions)
-            {
-                //when separating budget by categories then just need to add category to the below if statement
-                if(current.getTransactionType() == TransactionType.EXPENSE)
-                {
-                    //if(current.getDate().isAfter(search.getStartDate()))
-                    totalSpent += current.getAmount();
-                }
-            }
-
-            double remaining = budgetAmnt - totalSpent;
+            double totalSpent = getTotalSpent(userTransactions, budgetAmnt);
+            return totalSpent;
         }
         else {
             return -1;
         }
+    }
+
+    private double getTotalSpent(List<Transaction> userTransactions, double budgetAmnt) {
+        double totalSpent = 0.0;
+        for(Transaction current: userTransactions)
+        {
+            //when separating budget by categories then just need to add category to the below if statement
+            if(current.getTransactionType() == TransactionType.EXPENSE)
+            {
+                //if(search.getStartDate().isAfter(current.getDate()))
+                //**** for right now the date does not matter but we need to find an implementation that bypasses the
+                //implicit casting and compare dates, we might need to create a method for this somewhere
+                totalSpent += current.getAmount();
+            }
+        }
+
+        double remaining = budgetAmnt - totalSpent;
+        return totalSpent;
     }
 
     public double getDailyAmount(UUID budgetID)
@@ -75,14 +83,35 @@ public class BudgetService implements IBudgetService{
         //same O(n) loop as above
         // gets the value of the total budget
         // divides that over the period of x days based on the duration of the budget
-
+        //problem with localDateTime and version.....
         double val = 0.0;
         return val;
     }
 
     public boolean isBudgetExceeded(UUID budgetID) {
-        //if the budget has exceeded for the time period
-        boolean test = false;
-        return test;
+        Budget search = budgetDB.getBudgetById(budgetID);
+        double budgetAmnt;
+        if(search != null) {
+            budgetAmnt = search.getAmount();
+
+            List<Transaction> userTransactions = transactionDB.getTransactionsByAccount(currentUser.getId());
+
+            double totalSpent = getTotalSpent(userTransactions, budgetAmnt);
+            if(totalSpent > search.getAmount())
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
+        else
+        {
+            // Don't know what the return should be if there is no budget amount. We might have to do try catch loops in presentation layer
+            //******
+            return false;
+
+        }
     }
 }
