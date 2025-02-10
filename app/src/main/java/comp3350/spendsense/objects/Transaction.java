@@ -48,4 +48,5 @@ public class Transaction {
     public double getAmount() { return amount; }
     public TransactionType getTransactionType() { return transactionType; }
     public String getCategory() { return this.category; }
+    public LocalDateTime getDate() { return this.date; }
 }

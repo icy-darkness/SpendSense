@@ -45,5 +45,7 @@ public class Budget {
     public UUID getAccountID() {return accountID;}
     //this will be used for associating each budget with into different categories like food or etc
     public String getCategory() {return category;}
+    public LocalDateTime getStartDate() { return startDate;}
+    public LocalDateTime getEndDate(){ return endDate; }
 
 }
