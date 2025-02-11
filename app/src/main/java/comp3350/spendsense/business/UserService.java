@@ -3,6 +3,7 @@ import java.security.AccessControlContext;
 
 import comp3350.spendsense.business.IUserService;
 import comp3350.spendsense.objects.Account;
+import comp3350.spendsense.objects.LogInResult;
 import comp3350.spendsense.persistence.stubs.AccountStubDatabase;
 
 public class UserService implements IUserService{
@@ -13,7 +14,7 @@ public class UserService implements IUserService{
 //        db = database;
     }
 
-    public int LogIn(String user, String pass)
+    public LogInResult LogIn(String user, String pass)
     {
         Account search = db.getAccountByUsername(user);
         if(search != null)
@@ -24,19 +25,19 @@ public class UserService implements IUserService{
             {
                 //Case where pass and user is found in the system; case sensitive
                 System.out.println("Logged in");
-                return 1;
+                return LogInResult.SUCCESS;
             }
             else
             {
                 //case where user is found but wrong password; case sensitive
                 System.out.println("Wrong password");
-                return 0;
+                return LogInResult.WRONG_PASSWORD;
             }
         }
         else
         {
             System.out.println("No user found");
-            return 0;
+            return LogInResult.ACC_NOT_FOUND;
         }
 
     }

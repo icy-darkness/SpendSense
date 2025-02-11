@@ -1,5 +1,6 @@
 package comp3350.spendsense.presentation;
 
+import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -27,18 +28,20 @@ public class TransactionAdapter extends RecyclerView.Adapter<TransactionAdapter.
         return new TransactionViewHolder(view);
     }
 
+
     @Override
     public void onBindViewHolder(@NonNull TransactionViewHolder holder, int position) {
         Transaction transaction = transactionList.get(position);
-        holder.tvCategory.setText("Category: " + transaction.getCategory());
-        holder.tvAmount.setText("Amount: $" + transaction.getAmount());
-        holder.tvTransactionType.setText("Type: " + transaction.getTransactionType());
+        Context context = holder.itemView.getContext();
+        holder.tvCategory.setText(context.getString(R.string.category_label, transaction.getCategory()));
+        holder.tvAmount.setText(context.getString(R.string.amount_label, transaction.getAmount()));
+        holder.tvTransactionType.setText(context.getString(R.string.transaction_type_label, transaction.getTransactionType()));
 
         // Convert timestamp to readable date
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault());
         String formattedDate = sdf.format(transaction.getDate());
 
-        holder.tvDate.setText("Date: " + formattedDate);
+        holder.tvDate.setText(context.getString(R.string.date_label, formattedDate));
     }
 
     @Override

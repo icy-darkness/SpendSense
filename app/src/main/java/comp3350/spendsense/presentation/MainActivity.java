@@ -1,6 +1,7 @@
 package comp3350.spendsense.presentation;
 
 import android.app.Activity;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -8,6 +9,7 @@ import android.widget.EditText;
 import android.widget.Toast;
 import comp3350.spendsense.R;
 import comp3350.spendsense.business.UserService;
+import comp3350.spendsense.objects.LogInResult;
 
 public class MainActivity extends Activity {
 
@@ -30,8 +32,14 @@ public class MainActivity extends Activity {
                 String password = passwordText.getText().toString();
                 // Display it using a Toast to test
                 UserService u = new UserService();
-                int i = u.LogIn(username,password);
+                LogInResult i = u.LogIn(username,password);
                 Toast.makeText(MainActivity.this, "Input: " + username + " " + password + " " + i, Toast.LENGTH_SHORT).show();
+
+                if(i == LogInResult.SUCCESS)
+                {
+                    Intent intent = new Intent(MainActivity.this, TransactionActivity.class);
+                    startActivity(intent);
+                }
             }
         });
     }

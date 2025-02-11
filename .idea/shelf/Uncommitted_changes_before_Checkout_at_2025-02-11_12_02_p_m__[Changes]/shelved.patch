@@ -1,0 +1,29 @@
+Index: app/src/main/java/comp3350/spendsense/presentation/TransactionActivity.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package comp3350.spendsense.presentation;\r\n\r\nimport android.os.Bundle;\r\nimport androidx.appcompat.app.AppCompatActivity;\r\nimport androidx.recyclerview.widget.LinearLayoutManager;\r\nimport androidx.recyclerview.widget.RecyclerView;\r\nimport java.util.List;\r\nimport java.util.UUID;\r\nimport comp3350.spendsense.persistence.stubs.TransactionStubDatabase;\r\nimport comp3350.spendsense.objects.Transaction;\r\nimport comp3350.spendsense.R;\r\n\r\npublic class TransactionActivity extends AppCompatActivity {\r\n    private RecyclerView recyclerView;\r\n    private TransactionAdapter transactionAdapter;\r\n    private List<Transaction> transactionList;\r\n    private TransactionStubDatabase transactionDatabase;\r\n\r\n    @Override\r\n    protected void onCreate(Bundle savedInstanceState) {\r\n        super.onCreate(savedInstanceState);\r\n        setContentView(R.layout.activity_transaction_list);\r\n\r\n        recyclerView = findViewById(R.id.recyclerViewTransactions);\r\n        recyclerView.setLayoutManager(new LinearLayoutManager(this));\r\n\r\n        // Initialize stub database and fetch transactions\r\n        transactionDatabase = new TransactionStubDatabase();\r\n        transactionList = transactionDatabase.getTransactionsByAccount(UUID.fromString(\"f8c3de3d-1fea-4d7c-a8b0-29f63c4c3454\"));\r\n\r\n        // Set adapter\r\n        transactionAdapter = new TransactionAdapter(transactionList);\r\n        recyclerView.setAdapter(transactionAdapter);\r\n    }\r\n}\r\n\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/src/main/java/comp3350/spendsense/presentation/TransactionActivity.java b/app/src/main/java/comp3350/spendsense/presentation/TransactionActivity.java
+--- a/app/src/main/java/comp3350/spendsense/presentation/TransactionActivity.java	(revision e4138c85e80edb0f8cbd3af3166e7198a8493f5f)
++++ b/app/src/main/java/comp3350/spendsense/presentation/TransactionActivity.java	(date 1739295953132)
+@@ -1,7 +1,8 @@
+ package comp3350.spendsense.presentation;
+ 
++import android.app.Activity;
+ import android.os.Bundle;
+-import androidx.appcompat.app.AppCompatActivity;
++
+ import androidx.recyclerview.widget.LinearLayoutManager;
+ import androidx.recyclerview.widget.RecyclerView;
+ import java.util.List;
+@@ -10,7 +11,7 @@
+ import comp3350.spendsense.objects.Transaction;
+ import comp3350.spendsense.R;
+ 
+-public class TransactionActivity extends AppCompatActivity {
++public class TransactionActivity extends Activity {
+     private RecyclerView recyclerView;
+     private TransactionAdapter transactionAdapter;
+     private List<Transaction> transactionList;
