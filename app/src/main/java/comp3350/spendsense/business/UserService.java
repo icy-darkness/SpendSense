@@ -6,13 +6,14 @@ import comp3350.spendsense.objects.Account;
 import comp3350.spendsense.persistence.stubs.AccountStubDatabase;
 
 public class UserService implements IUserService{
-    AccountStubDatabase db;
-    public UserService(AccountStubDatabase database)
+    private AccountStubDatabase db = new AccountStubDatabase();
+//    public UserService(AccountStubDatabase database)
+    public UserService()
     {
-        db = database;
+//        db = database;
     }
 
-    public Account LogIn(String user, String pass)
+    public int LogIn(String user, String pass)
     {
         Account search = db.getAccountByUsername(user);
         if(search != null)
@@ -23,19 +24,19 @@ public class UserService implements IUserService{
             {
                 //Case where pass and user is found in the system; case sensitive
                 System.out.println("Logged in");
-                return search;
+                return 1;
             }
             else
             {
                 //case where user is found but wrong password; case sensitive
                 System.out.println("Wrong password");
-                return null;
+                return 0;
             }
         }
         else
         {
             System.out.println("No user found");
-            return null;
+            return 0;
         }
 
     }
