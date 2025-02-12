@@ -25,13 +25,13 @@ public class BudgetService implements IBudgetService{
 
     //if we wanted to make a "verification" option to verify whether or not it's correct before it gets added
     //we just change this to return a Budget object and restate the info on the UserLogin.java class then use addBudget() method
-    public void createBudget(UUID accountID, String category, double amount, LocalDateTime startDate, LocalDateTime endDate)
-    {
-
-        //creates a budget and adds it to the db
-        Budget newBud = new Budget(accountID, category, amount, startDate, endDate);
-        budgetDB.insertBudget(newBud);
-    }
+//    public void createBudget(UUID accountID, String category, double amount, LocalDateTime startDate, LocalDateTime endDate)
+//    {
+//
+//        //creates a budget and adds it to the db
+//        Budget newBud = new Budget(accountID, category, amount, startDate, endDate);
+//        budgetDB.insertBudget(newBud);
+//    }
 
     public void addBudget(Budget budget)
     {

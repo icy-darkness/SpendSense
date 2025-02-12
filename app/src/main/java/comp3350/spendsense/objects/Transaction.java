@@ -23,15 +23,7 @@ public class Transaction {
      * @param date              The timestamp of the transaction
      * @param description       Description or note for the transaction
      ************************************************************/
-    public Transaction(UUID accountID, String category, double amount, TransactionType transactionType, LocalDateTime date, String description){
-        this.id = UUID.randomUUID();
-        this.accountID = accountID;
-        this.category = category;
-        this.amount = amount;
-        this.transactionType = transactionType;
-        this.date = date;
-        this.description = description;
-    }
+
     //Constructor: To create fixed UUID for stub Database
     public Transaction(UUID id, UUID accountID, String category, double amount, TransactionType transactionType, LocalDateTime date, String description){
         this.id = id;

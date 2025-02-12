@@ -16,17 +16,17 @@ public class TransactionService implements ITransactionService{
 
     }
 
-    public void createTransaction(UUID accountID, String category, double amount, TransactionType transactionType, LocalDateTime date, String description) {
-        Transaction newTrans = new Transaction(accountID, category, amount, transactionType, date, description);
+    //public void createTransaction(UUID accountID, String category, double amount, TransactionType transactionType, LocalDateTime date, String description) {
+        // Transaction newTrans = new Transaction(accountID, category, amount, transactionType, date, description);
 
         //THe following code returns a value
-        boolean insert = db.insertTransaction(newTrans);
+        //boolean insert = db.insertTransaction(newTrans);
 //        if(!insert)
 //        {
 //            //throws error
 //        }
 
-    }
+    //}
     @Override
     public void addTransaction(Transaction trans)
     {
