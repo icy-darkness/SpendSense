@@ -6,6 +6,7 @@ import comp3350.spendsense.persistence.IAccountDatabase;
 
 public class UserService implements IUserService{
     // Database for account details
+    private static UserService instance;
     private final IAccountDatabase accountDB;
     private Account loggedInUser;
 
@@ -18,6 +19,13 @@ public class UserService implements IUserService{
     {
         this.accountDB = database;
         this.loggedInUser = null;
+    }
+
+    public static UserService getInstance(IAccountDatabase database){
+        if (instance == null)
+            instance = new UserService(database);
+
+        return instance;
     }
 
     /**************************************************
@@ -51,5 +59,14 @@ public class UserService implements IUserService{
      **************************************************/
     public Account getLoggedInUser() {
         return loggedInUser;
+    }
+
+    /**************************************************
+     * Checks if the user is logged in
+     *
+     * @return True if the user is logged in, false otherwise
+     **************************************************/
+    public boolean isUserLoggedIn() {
+        return loggedInUser != null;
     }
 }

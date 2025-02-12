@@ -1,63 +1,52 @@
 package comp3350.spendsense.business;
 import java.util.List;
 import java.util.UUID;
-import  java.time.LocalDateTime;
 
-import comp3350.spendsense.objects.Account;
 import comp3350.spendsense.objects.Transaction;
-import comp3350.spendsense.objects.TransactionType;
-import comp3350.spendsense.persistence.stubs.TransactionStubDatabase;
+import comp3350.spendsense.persistence.ITransactionDatabase;
 
 public class TransactionService implements ITransactionService{
-    private TransactionStubDatabase db = new TransactionStubDatabase();
+    private final ITransactionDatabase transactionDB;
 
-    public TransactionService()
-    {
-
+    /**************************************************
+     * Builds an instance of TransactionService
+     *
+     * @param database  The database of the transactions
+     **************************************************/
+    public TransactionService(ITransactionDatabase database) {
+        this.transactionDB = database;
     }
 
-    public void createTransaction(UUID accountID, String category, double amount, TransactionType transactionType, LocalDateTime date, String description) {
-        Transaction newTrans = new Transaction(accountID, category, amount, transactionType, date, description);
-
-        //THe following code returns a value
-        boolean insert = db.insertTransaction(newTrans);
-//        if(!insert)
-//        {
-//            //throws error
-//        }
-
-    }
+    /**************************************************
+     * Adds a transaction to the database
+     *
+     * @param trans Transaction to be added to the database
+     * @return      True if addition was successful, false if it failed.
+     **************************************************/
     @Override
-    public void addTransaction(Transaction trans)
-    {
-        //Connects with the StubDatabase to add a transaction object
-        //insert a "new" node into the stub database
-        boolean insert = db.insertTransaction(trans);
-
-//        if(!insert)
-//        {
-//            //throws error
-//        }
+    public boolean addTransaction(Transaction trans) {
+        return transactionDB.insertTransaction(trans);
     }
+
+    /**************************************************
+     * Deletes a transaction from the database
+     *
+     * @param transactionID The id of the transaction to be deleted
+     * @return              True if deletion worked, false otherwise
+     **************************************************/
     @Override
-    public void deleteTransaction(UUID transactionID)
-    {
-        //deletes a transaction from the stub database so possibly calls
-        // probably just use a .delete()?
-        boolean insert = db.deleteTransaction(transactionID);
-        //        if(!insert)
-//        {
-//            //throws error
-//        }
+    public boolean deleteTransaction(UUID transactionID) {
+        return transactionDB.deleteTransaction(transactionID);
     }
 
+    /**************************************************
+     * Returns a list of the transactions associated with the accountID
+     *
+     * @param accountID Account the transactions are associated with
+     * @return          The list of transactions
+     **************************************************/
     @Override
-    public List<Transaction> getAccountTrans(UUID accountID)
-    {
-        return db.getTransactionsByAccount(accountID);
-
+    public List<Transaction> getAccountTrans(UUID accountID) {
+        return transactionDB.getTransactionsByAccount(accountID);
     }
-
-    //there's no current reason to update a transaction in this iteration
-
 }

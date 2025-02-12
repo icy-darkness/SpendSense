@@ -27,7 +27,7 @@ public class MainActivity extends Activity {
         Button loginButton = findViewById(R.id.login_btn);
 
         // Initialize UserService with a stub database via DI
-        userService = new UserService(new AccountStubDatabase());
+        userService = UserService.getInstance(new AccountStubDatabase());
 
         // Set an OnClickListener for the button
         loginButton.setOnClickListener(new View.OnClickListener() {
