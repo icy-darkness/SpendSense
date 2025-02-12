@@ -18,14 +18,6 @@ public class Account {
      * @param password  Password for the account
      * @param balance   Starting balance of the account
      ************************************************************/
-    public Account(String username, String password, double balance){
-        this.id = UUID.randomUUID();
-        this.username = username;
-        this.password = password;
-        this.createdAt = LocalDateTime.now();
-        this.balance = balance;
-
-    }
 
     //Constructor: To create fixed UUID for stub Database
     public Account(UUID id, String username, String password, double balance, LocalDateTime createdAt){
@@ -42,9 +34,5 @@ public class Account {
     public String getPassword() { return password;}
     public double getBalance() { return balance;}
     public UUID getId() { return id;}
-    //sets the balance of the account. will be affect budget and be affected by transactions
-    public void setBalance(double newBalance)
-    {
-        balance = newBalance;
-    }
+
 }
