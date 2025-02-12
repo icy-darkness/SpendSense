@@ -21,6 +21,12 @@ public class UserService implements IUserService{
         this.loggedInUser = null;
     }
 
+    /**************************************************
+     * Get the static instance of UserService
+     *
+     * @param database  new database if no database currently exists
+     * @return          The static instance of UserService
+     **************************************************/
     public static UserService getInstance(IAccountDatabase database){
         if (instance == null)
             instance = new UserService(database);
