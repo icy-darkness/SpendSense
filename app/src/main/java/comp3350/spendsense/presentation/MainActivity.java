@@ -38,7 +38,7 @@ public class MainActivity extends Activity {
                 String password = passwordText.getText().toString().trim();
 
                 // Attempt to login via calling UserService
-                LogInResult loginResult = userService.LogIn(username, password);
+                LogInResult loginResult = userService.logIn(username, password);
 
                 // Handle login result and tell the user the outcome
                 switch (loginResult) {

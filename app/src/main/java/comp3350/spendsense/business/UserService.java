@@ -41,7 +41,7 @@ public class UserService implements IUserService{
      * @param pass  password entered by the user
      * @return      A LogInResult indicating successful login, wrong password, or account not found
      **************************************************/
-    public LogInResult LogIn(String user, String pass) {
+    public LogInResult logIn(String user, String pass) {
         // Get the account from database
         Account search = this.accountDB.getAccountByUsername(user);
 

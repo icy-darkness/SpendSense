@@ -6,7 +6,7 @@ import comp3350.spendsense.persistence.IAccountDatabase;
 
 public interface IUserService {
     static UserService getInstance(IAccountDatabase database) { return UserService.getInstance(database);}
-    LogInResult LogIn(String user, String pass);
+    LogInResult logIn(String user, String pass);
     Account getLoggedInUser();
     boolean isUserLoggedIn();
 }
