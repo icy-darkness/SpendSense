@@ -4,4 +4,6 @@
     <string name="amount_label">Amount: $%1$.2f</string>
     <string name="transaction_type_label">Type: %1$s</string>
     <string name="date_label">Date: %1$s</string>
+    <string name="description_label">Description: %1$s</string>
+
 </resources>

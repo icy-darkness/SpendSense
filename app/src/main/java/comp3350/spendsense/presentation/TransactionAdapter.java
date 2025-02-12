@@ -8,6 +8,10 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 import java.text.SimpleDateFormat;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
+import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 import comp3350.spendsense.objects.Transaction;
@@ -36,10 +40,16 @@ public class TransactionAdapter extends RecyclerView.Adapter<TransactionAdapter.
         holder.tvCategory.setText(context.getString(R.string.category_label, transaction.getCategory()));
         holder.tvAmount.setText(context.getString(R.string.amount_label, transaction.getAmount()));
         holder.tvTransactionType.setText(context.getString(R.string.transaction_type_label, transaction.getTransactionType()));
+        holder.tvDescription.setText(context.getString(R.string.description_label, transaction.getDescription()));
+        // Step 1: Get current LocalDateTime
+        LocalDateTime localDateTime = transaction.getDate();
 
+        // Step 2: Convert LocalDateTime to Date
+        ZonedDateTime zonedDateTime = localDateTime.atZone(ZoneId.systemDefault());
+        Date date = Date.from(zonedDateTime.toInstant());
         // Convert timestamp to readable date
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault());
-        String formattedDate = sdf.format(transaction.getDate());
+        String formattedDate = sdf.format(date);
 
         holder.tvDate.setText(context.getString(R.string.date_label, formattedDate));
     }

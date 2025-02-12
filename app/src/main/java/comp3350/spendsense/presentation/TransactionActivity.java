@@ -1,7 +1,8 @@
 package comp3350.spendsense.presentation;
 
+import android.app.Activity;
 import android.os.Bundle;
-import androidx.appcompat.app.AppCompatActivity;
+//import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.List;
@@ -12,7 +13,7 @@ import comp3350.spendsense.persistence.stubs.TransactionStubDatabase;
 import comp3350.spendsense.objects.Transaction;
 import comp3350.spendsense.R;
 
-public class TransactionActivity extends AppCompatActivity {
+public class TransactionActivity extends Activity {
     private RecyclerView recyclerView;
     private TransactionAdapter transactionAdapter;
     private List<Transaction> transactionList;

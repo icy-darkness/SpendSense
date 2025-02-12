@@ -16,7 +16,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_user_login);  // Set the layout for this activity
+        setContentView(R.layout.activity_user_login); // Set the layout for this activity
 
         // Reference the EditText and Button from the layout
         EditText userNameText = findViewById(R.id.username_input);
@@ -28,21 +28,29 @@ public class MainActivity extends Activity {
             @Override
             public void onClick(View v) {
                 // Retrieve text from the EditText
-                String username = userNameText.getText().toString();
-                String password = passwordText.getText().toString();
-                // Display it using a Toast to test
-                UserService u = new UserService();
-                LogInResult i = u.LogIn(username,password);
-                Toast.makeText(MainActivity.this, "Input: " + username + " " + password + " " + i, Toast.LENGTH_SHORT).show();
+                String username = userNameText.getText().toString().trim();
+                String password = passwordText.getText().toString().trim();
 
-                if(i == LogInResult.SUCCESS)
-                {
-                    Intent intent = new Intent(MainActivity.this, TransactionActivity.class);
-                    startActivity(intent);
+                // Display a Toast message for debugging
+                UserService userService = new UserService();
+                LogInResult loginResult = userService.LogIn(username, password);
+
+                Toast.makeText(MainActivity.this,
+                        "Input: " + username + " " + password + " " + loginResult,
+                        Toast.LENGTH_SHORT).show();
+
+                try {
+                    if (loginResult == LogInResult.SUCCESS) {
+                        Intent intent = new Intent(MainActivity.this, TransactionActivity.class);
+                        startActivity(intent);
+                    }
+                } catch (Exception e) {
+                    e.printStackTrace();
+                    Toast.makeText(MainActivity.this,
+                            "Error: " + e.getMessage(),
+                            Toast.LENGTH_LONG).show();
                 }
             }
         });
     }
 }
-
-
