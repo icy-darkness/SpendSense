@@ -4,5 +4,6 @@ import comp3350.spendsense.objects.Account;
 import comp3350.spendsense.objects.LogInResult;
 
 public interface IUserService {
-    LogInResult LogIn(String user, String pass); //, AccountDatabase ??????);
+    LogInResult LogIn(String user, String pass);
+    public Account getLoggedInUser();
 }

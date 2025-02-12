@@ -7,6 +7,7 @@ import comp3350.spendsense.persistence.IAccountDatabase;
 public class UserService implements IUserService{
     // Database for account details
     private final IAccountDatabase accountDB;
+    private Account loggedInUser;
 
     /**************************************************
      * Builds an instance of UserService
@@ -16,6 +17,7 @@ public class UserService implements IUserService{
     public UserService(IAccountDatabase database)
     {
         this.accountDB = database;
+        this.loggedInUser = null;
     }
 
     /**************************************************
@@ -38,6 +40,16 @@ public class UserService implements IUserService{
             return LogInResult.WRONG_PASSWORD;
 
         // Successful login
+        loggedInUser = search;
         return LogInResult.SUCCESS;
+    }
+
+    /**************************************************
+     * Retrieves the currently logged in user
+     *
+     * @return  Returns the currently logged in account
+     **************************************************/
+    public Account getLoggedInUser() {
+        return loggedInUser;
     }
 }
