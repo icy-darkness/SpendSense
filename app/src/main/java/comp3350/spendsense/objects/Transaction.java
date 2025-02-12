@@ -23,8 +23,6 @@ public class Transaction {
      * @param date              The timestamp of the transaction
      * @param description       Description or note for the transaction
      ************************************************************/
-
-    //Constructor: To create fixed UUID for stub Database
     public Transaction(UUID id, UUID accountID, String category, double amount, TransactionType transactionType, LocalDateTime date, String description){
         this.id = id;
         this.accountID = accountID;
@@ -35,12 +33,24 @@ public class Transaction {
         this.description = description;
     }
 
+    /* Getter method to retrieve transactionID*/
     public UUID getTransactionId() { return id; }
+
+    /* Getter method to retrieve accountID*/
     public UUID getAccountID() { return accountID; }
+
+    /* Getter method to retrieve amount for transaction */
     public double getAmount() { return amount; }
+
+    /* Getter method to retrieve type of transaction i.e INCOME or EXPENSE*/
     public TransactionType getTransactionType() { return transactionType; }
+
+    /* Getter method to retrieve category of transaction*/
     public String getCategory() { return this.category; }
+
+    /* Getter method to retrieve date when transaction was added*/
     public LocalDateTime getDate() { return this.date; }
 
+    /* Getter method to retrieve description for transaction*/
     public String getDescription() { return this.description; }
 }

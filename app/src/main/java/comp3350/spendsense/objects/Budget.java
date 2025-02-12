@@ -5,10 +5,10 @@ import java.util.UUID;
 import  java.time.LocalDateTime;
 
 public class Budget {
-    private final UUID id;
+    private final UUID id; //BudgetID
     private final UUID accountID;
     private String category;
-    private double amount;
+    private double amount; //Amount allocated to budget
     private LocalDateTime startDate;
     private LocalDateTime endDate;
 
@@ -21,9 +21,6 @@ public class Budget {
      * @param startDate     Start date of the budget
      * @param endDate       End date of the budget
      ************************************************************/
-
-
-    //Constructor: To create fixed UUID for stub Database
     public Budget(UUID id,UUID accountID, String category, double amount, LocalDateTime startDate, LocalDateTime endDate){
         this.id = id;
         this.accountID = accountID;
@@ -33,12 +30,22 @@ public class Budget {
         this.endDate = endDate;
     }
 
+    /* Getter method to retrieve budget amount*/
     public double getAmount() {return amount;}
+
+    /* Getter method to retrieve budgetID */
     public UUID getBudgetID() {return id;}
+
+    /* Getter method to retrieve accountID*/
     public UUID getAccountID() {return accountID;}
-    //this will be used for associating each budget with into different categories like food or etc
+
+    /* Getter method to retrieve budget category*/
     public String getCategory() {return category;}
+
+    /* Getter method to retrieve when the budget was created */
     public LocalDateTime getStartDate() { return startDate;}
+
+    /* Getter method to retrieve when budget was closed */
     public LocalDateTime getEndDate(){ return endDate; }
 
 }

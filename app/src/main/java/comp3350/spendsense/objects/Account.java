@@ -5,11 +5,11 @@ import java.util.UUID;
 import  java.time.LocalDateTime;
 
 public class Account {
-    private final UUID id;
+    private final UUID id; //userID
     private String username;
     private String password;
-    private final LocalDateTime createdAt;
-    private double balance;
+    private final LocalDateTime createdAt; //time when account was created
+    private double balance; //account balance
 
     /************************************************************
      * Constructs a new Account object
@@ -18,8 +18,6 @@ public class Account {
      * @param password  Password for the account
      * @param balance   Starting balance of the account
      ************************************************************/
-
-    //Constructor: To create fixed UUID for stub Database
     public Account(UUID id, String username, String password, double balance, LocalDateTime createdAt){
         this.id = id;
         this.username = username;
@@ -29,10 +27,18 @@ public class Account {
 
     }
 
-    //Get functions that will return class values
+
+
+     /* Getter method to retrieve username*/
     public String getUsername() { return username;}
+
+    /* Getter method to retrieve password of the user */
     public String getPassword() { return password;}
+
+    /* Getter method to get account balance */
     public double getBalance() { return balance;}
+
+    /* Getter method to retrieve userID */
     public UUID getId() { return id;}
 
 }
