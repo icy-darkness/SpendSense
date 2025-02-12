@@ -5,12 +5,12 @@ import java.util.UUID;
 import  java.time.LocalDateTime;
 
 public class Goal {
-    private final UUID id;
+    private final UUID id; //GoalID
     private final UUID accountID;
     private String name;
     private double targetAmount;
     private double currentAmount;
-    private LocalDateTime deadline;
+    private LocalDateTime deadline; //When goal is set to be achieved by
 
     /************************************************************
      * Constructs a new Goal object
@@ -21,8 +21,6 @@ public class Goal {
      * @param currentAmount     Amount currently saved
      * @param deadline          Date to achieve goal by
      ************************************************************/
-
-    //Constructor: To create fixed UUID for stub Database
     public Goal(UUID id,UUID accountID, String name, double targetAmount, double currentAmount, LocalDateTime deadline){
         this.id = id;
         this.accountID = accountID;
@@ -31,10 +29,16 @@ public class Goal {
         this.currentAmount = currentAmount;
         this.deadline = deadline;
     }
-    public UUID getAccountID() { return accountID; }
-    public UUID getGoalID() { return id;}
-    public double getTargetAmount() { return targetAmount; }
-    public double getCurrentAmount() { return currentAmount; }
-    //we don't need to access deadline for the time being
 
+    /* Getter method to retrieve accountID*/
+    public UUID getAccountID() { return accountID; }
+
+    /* Getter method to retrieve goalID*/
+    public UUID getGoalID() { return id;}
+
+    /* Getter method to retrieve target for goal*/
+    public double getTargetAmount() { return targetAmount; }
+
+    /* Getter method to retrieve current amount contributed to goal*/
+    public double getCurrentAmount() { return currentAmount; }
 }
