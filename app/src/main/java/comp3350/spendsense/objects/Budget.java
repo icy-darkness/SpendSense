@@ -21,14 +21,7 @@ public class Budget {
      * @param startDate     Start date of the budget
      * @param endDate       End date of the budget
      ************************************************************/
-    public Budget(UUID accountID, String category, double amount, LocalDateTime startDate, LocalDateTime endDate){
-        this.id = UUID.randomUUID();
-        this.accountID = accountID;
-        this.category = category;
-        this.amount = amount;
-        this.startDate = startDate;
-        this.endDate = endDate;
-    }
+
 
     //Constructor: To create fixed UUID for stub Database
     public Budget(UUID id,UUID accountID, String category, double amount, LocalDateTime startDate, LocalDateTime endDate){
