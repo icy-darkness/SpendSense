@@ -17,6 +17,11 @@ import java.util.Locale;
 import comp3350.spendsense.objects.Transaction;
 import comp3350.spendsense.R;
 
+
+/**
+ * TransactionAdapter is a RecyclerView adapter for displaying a list of transactions.
+ * It binds transaction data to the UI components within each list item.
+ */
 public class TransactionAdapter extends RecyclerView.Adapter<TransactionAdapter.TransactionViewHolder> {
     private List<Transaction> transactionList;
 
@@ -24,6 +29,10 @@ public class TransactionAdapter extends RecyclerView.Adapter<TransactionAdapter.
         this.transactionList = transactionList;
     }
 
+    /**
+     * Creates a new ViewHolder when needed.
+     * Inflates the layout for a single transaction item.
+     */
     @NonNull
     @Override
     public TransactionViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
@@ -33,6 +42,11 @@ public class TransactionAdapter extends RecyclerView.Adapter<TransactionAdapter.
     }
 
 
+    /**
+     * Binds the data from a transaction object to the corresponding UI elements.
+     * @param holder   The ViewHolder that should be updated.
+     * @param position The position of the item in the list.
+     */
     @Override
     public void onBindViewHolder(@NonNull TransactionViewHolder holder, int position) {
         Transaction transaction = transactionList.get(position);
@@ -54,14 +68,27 @@ public class TransactionAdapter extends RecyclerView.Adapter<TransactionAdapter.
         holder.tvDate.setText(context.getString(R.string.date_label, formattedDate));
     }
 
+
+    /**
+     * Returns the total number of items in the transaction list.
+     */
     @Override
     public int getItemCount() {
         return transactionList.size();
     }
 
+
+    /**
+     * ViewHolder class that represents each transaction item in the list.
+     * It holds references to the UI components within the item view.
+     */
     public static class TransactionViewHolder extends RecyclerView.ViewHolder {
         TextView tvCategory, tvAmount, tvTransactionType, tvDate, tvDescription;
 
+        /**
+         * Initializes the ViewHolder and binds UI components.
+         * @param itemView The view representing a single transaction item.
+         */
         public TransactionViewHolder(@NonNull View itemView) {
             super(itemView);
             tvCategory = itemView.findViewById(R.id.tvCategory);

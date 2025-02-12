@@ -31,14 +31,24 @@ public class TransactionActivity extends Activity {
     private IUserService userService;
     private UUID currentUserID;
 
+    /*
+     * TransactionActivity manages the display and interaction of financial transactions.
+     * It allows users to view, add, and delete transactions related to their account.
+     */
+
+    /**
+     * Called when the activity is first created.
+     * Initializes UI components, sets up event listeners, and loads transactions.
+     * */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_transaction_list);
-
+        // Initialize RecyclerView for displaying transactions
         recyclerView = findViewById(R.id.recyclerViewTransactions);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
+        // Initialize buttons
         Button addTransactionButton = findViewById(R.id.buttonAddTransaction);
         Button deleteTransactionButton = findViewById(R.id.buttonDeleteTransaction);
 
@@ -54,8 +64,11 @@ public class TransactionActivity extends Activity {
             return;
         }
 
+        // Load and display the user's transactions
         updateTransactionList();
 
+
+        // Set up event listeners for buttons
         addTransactionButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -69,12 +82,21 @@ public class TransactionActivity extends Activity {
         });
     }
 
+
+    /**
+     * Fetches the latest transactions for the logged-in user and updates the RecyclerView.
+     */
     private void updateTransactionList() {
         List<Transaction> transactionList = transactionService.getAccountTrans(currentUserID);
         transactionAdapter = new TransactionAdapter(transactionList);
         recyclerView.setAdapter(transactionAdapter);
     }
 
+
+    /**
+     * Creates and adds a new transaction to the user's account.
+     * Displays a success or failure message based on the operation result.
+     */
     private void addNewTransaction() {
         Transaction newTransaction = new Transaction(
                 UUID.randomUUID(),
@@ -94,6 +116,11 @@ public class TransactionActivity extends Activity {
         }
     }
 
+
+    /**
+     * Deletes the most recent transaction from the user's account.
+     * Displays a success or failure message based on the operation result.
+     */
     private void deleteNewTransaction() {
         List<Transaction> transactionList = transactionService.getAccountTrans(currentUserID);
 
