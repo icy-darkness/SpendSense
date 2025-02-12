@@ -30,4 +30,11 @@
         android:layout_height="wrap_content"
         android:text="Add New Sample Transaction"
         android:layout_marginTop="10dp"/>  <!-- ✅ Adds spacing above the button -->
+
+    <Button
+        android:id="@+id/buttonDeleteTransaction"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Delete Last Transaction"
+        android:layout_marginTop="10dp"/>  <!-- ✅ Adds spacing above the button -->
 </LinearLayout>
