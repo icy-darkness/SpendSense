@@ -10,8 +10,11 @@ import android.widget.Toast;
 import comp3350.spendsense.R;
 import comp3350.spendsense.business.UserService;
 import comp3350.spendsense.objects.LogInResult;
+import comp3350.spendsense.persistence.stubs.AccountStubDatabase;
 
 public class MainActivity extends Activity {
+    // Handles user authentication
+    private UserService userService;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -23,6 +26,9 @@ public class MainActivity extends Activity {
         EditText passwordText = findViewById(R.id.password_input);
         Button loginButton = findViewById(R.id.login_btn);
 
+        // Initialize UserService with a stub database via DI
+        userService = new UserService(new AccountStubDatabase());
+
         // Set an OnClickListener for the button
         loginButton.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -31,24 +37,22 @@ public class MainActivity extends Activity {
                 String username = userNameText.getText().toString().trim();
                 String password = passwordText.getText().toString().trim();
 
-                // Display a Toast message for debugging
-                UserService userService = new UserService();
+                // Attempt to login via calling UserService
                 LogInResult loginResult = userService.LogIn(username, password);
 
-                Toast.makeText(MainActivity.this,
-                        "Input: " + username + " " + password + " " + loginResult,
-                        Toast.LENGTH_SHORT).show();
-
-                try {
-                    if (loginResult == LogInResult.SUCCESS) {
+                // Handle login result and tell the user the outcome
+                switch (loginResult) {
+                    case SUCCESS:
+                        Toast.makeText(MainActivity.this, "Login Successful!", Toast.LENGTH_SHORT).show();
                         Intent intent = new Intent(MainActivity.this, TransactionActivity.class);
                         startActivity(intent);
-                    }
-                } catch (Exception e) {
-                    e.printStackTrace();
-                    Toast.makeText(MainActivity.this,
-                            "Error: " + e.getMessage(),
-                            Toast.LENGTH_LONG).show();
+                        break;
+                    case ACC_NOT_FOUND:
+                        Toast.makeText(MainActivity.this, "No account found with that username.", Toast.LENGTH_SHORT).show();
+                        break;
+                    case WRONG_PASSWORD:
+                        Toast.makeText(MainActivity.this, "Password is incorrect, try again.", Toast.LENGTH_SHORT).show();
+                        break;
                 }
             }
         });
