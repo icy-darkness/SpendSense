@@ -1,9 +1,8 @@
 package comp3350.spendsense;
-import junit.framework.Test;
-import junit.framework.TestSuite;
 import org.junit.runner.RunWith;
 import org.junit.runners.Suite;
 
+import comp3350.spendsense.business.TransactionServiceTest;
 import comp3350.spendsense.objects.AccountTest;
 import comp3350.spendsense.objects.BudgetTest;
 import comp3350.spendsense.objects.GoalTest;
@@ -14,7 +13,8 @@ import comp3350.spendsense.objects.TransactionTest;
     AccountTest.class,
     BudgetTest.class,
     GoalTest.class,
-    TransactionTest.class
+    TransactionTest.class,
+    TransactionServiceTest.class
 })
 public class AllTests
 {

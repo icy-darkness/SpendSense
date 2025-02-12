@@ -124,12 +124,15 @@ public class TransactionActivity extends Activity {
     private void deleteNewTransaction() {
         List<Transaction> transactionList = transactionService.getAccountTrans(currentUserID);
 
-        if (transactionService.deleteTransaction(transactionList.get(transactionList.size() - 1).getTransactionId())) {
-            Toast.makeText(this, "Transaction Deleted!", Toast.LENGTH_SHORT).show();
-            updateTransactionList();
-        } else {
-            Toast.makeText(this, "Failed to delete transaction!", Toast.LENGTH_SHORT).show();
-        }
+        if(!transactionList.isEmpty())
+            if (transactionService.deleteTransaction(transactionList.get(transactionList.size() - 1).getTransactionId())) {
+                Toast.makeText(this, "Transaction Deleted!", Toast.LENGTH_SHORT).show();
+                updateTransactionList();
+            } else {
+                Toast.makeText(this, "Failed to delete transaction!", Toast.LENGTH_SHORT).show();
+            }
+        else
+            Toast.makeText(this, "No transactions to delete.", Toast.LENGTH_SHORT).show();
     }
 }
 
