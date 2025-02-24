@@ -1,11 +1,12 @@
 package comp3350.spendsense.business;
+
 import java.util.List;
 import java.util.UUID;
 
 import comp3350.spendsense.objects.Transaction;
 import comp3350.spendsense.persistence.ITransactionDatabase;
 
-public class TransactionService implements ITransactionService{
+public class TransactionService implements ITransactionService {
     private final ITransactionDatabase transactionDB;
 
     /**************************************************
@@ -21,7 +22,7 @@ public class TransactionService implements ITransactionService{
      * Adds a transaction to the database
      *
      * @param trans Transaction to be added to the database
-     * @return      True if addition was successful, false if it failed.
+     * @return True if addition was successful, false if it failed.
      **************************************************/
     @Override
     public boolean addTransaction(Transaction trans) {
@@ -32,7 +33,7 @@ public class TransactionService implements ITransactionService{
      * Deletes a transaction from the database
      *
      * @param transactionID The id of the transaction to be deleted
-     * @return              True if deletion worked, false otherwise
+     * @return True if deletion worked, false otherwise
      **************************************************/
     @Override
     public boolean deleteTransaction(UUID transactionID) {
@@ -43,7 +44,7 @@ public class TransactionService implements ITransactionService{
      * Returns a list of the transactions associated with the accountID
      *
      * @param accountID Account the transactions are associated with
-     * @return          The list of transactions
+     * @return The list of transactions
      **************************************************/
     @Override
     public List<Transaction> getAccountTrans(UUID accountID) {

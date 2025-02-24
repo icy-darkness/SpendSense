@@ -99,7 +99,6 @@ public class TransactionActivity extends Activity {
      */
     private void addNewTransaction() {
         Transaction newTransaction = new Transaction(
-                UUID.randomUUID(),
                 currentUserID,
                 "",
                 50.00,

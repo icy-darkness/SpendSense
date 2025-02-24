@@ -40,7 +40,6 @@ public class TransactionServiceTest {
     public void testAddTransaction() {
         // Create a test transaction to be added
         Transaction newTransaction = new Transaction(
-                UUID.randomUUID(),
                 testAccount,
                 "Test Transaction",
                 500,

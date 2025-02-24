@@ -13,9 +13,8 @@ public class TransactionTest {
 
         System.out.println("\nStarting testTransaction");
 
-        transaction =  new Transaction(UUID.fromString("e1127c8a-7f96-4006-8090-9bbe8847de8c"), UUID.fromString("f8c3de3d-1fea-4d7c-a8b0-29f63c4c3454"), "Salary", 3500.00, TransactionType.INCOME, LocalDateTime.of(2022, 2, 1, 9, 0), "Monthly salary credited");
+        transaction =  new Transaction(UUID.fromString("f8c3de3d-1fea-4d7c-a8b0-29f63c4c3454"), "Salary", 3500.00, TransactionType.INCOME, LocalDateTime.of(2022, 2, 1, 9, 0), "Monthly salary credited");
         assertNotNull(transaction);
-        assertTrue("e1127c8a-7f96-4006-8090-9bbe8847de8c".equals((transaction.getTransactionId()).toString()));
         assertTrue("f8c3de3d-1fea-4d7c-a8b0-29f63c4c3454".equals((transaction.getAccountID()).toString()));
         assertTrue("Salary".equals(transaction.getCategory()));
         assertTrue(3500.00 == transaction.getAmount());
