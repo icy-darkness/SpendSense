@@ -5,7 +5,7 @@ import java.util.UUID;
 import  java.time.LocalDateTime;
 
 public class Account {
-    private final UUID id; //userID
+    private UUID id; //userID
     private String username;
     private String password;
     private final LocalDateTime createdAt; //time when account was created
@@ -17,17 +17,14 @@ public class Account {
      * @param username  Username for the account
      * @param password  Password for the account
      * @param balance   Starting balance of the account
+     * @param createdAt Time when account was created
      ************************************************************/
-    public Account(UUID id, String username, String password, double balance, LocalDateTime createdAt){
-        this.id = id;
+    public Account(String username, String password, double balance, LocalDateTime createdAt){
         this.username = username;
         this.password = password;
         this.createdAt = createdAt;
         this.balance = balance;
-
     }
-
-
 
      /* Getter method to retrieve username*/
     public String getUsername() { return username;}
@@ -40,5 +37,12 @@ public class Account {
 
     /* Getter method to retrieve userID */
     public UUID getId() { return id;}
+
+    public void setId(UUID id) {
+        if (this.id == null)
+            this.id = id;
+        else
+            throw new IllegalStateException("ID has already been set.");
+    }
 
 }
