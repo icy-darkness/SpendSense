@@ -10,9 +10,10 @@ import comp3350.spendsense.objects.TransactionType;
 import comp3350.spendsense.persistence.ITransactionDatabase;
 
 public class TransactionStubDatabase implements ITransactionDatabase {
+    private static TransactionStubDatabase instance;
     private List<Transaction> transactions;
 
-    public TransactionStubDatabase() {
+    private TransactionStubDatabase() {
         this.transactions = new ArrayList<>();
 
         transactions.add(new Transaction(UUID.randomUUID(), UUID.fromString("f8c3de3d-1fea-4d7c-a8b0-29f63c4c3454"), "Salary", 3500.00, TransactionType.INCOME, LocalDateTime.of(2022, 2, 1, 9, 0), "Monthly salary credited"));
@@ -34,6 +35,13 @@ public class TransactionStubDatabase implements ITransactionDatabase {
         transactions.add(new Transaction(UUID.randomUUID(), UUID.fromString("aace1dbe-6dd1-4b6d-a7d8-28918a4006f2"), "Grocery Refund", 15.00, TransactionType.INCOME, LocalDateTime.of(2022, 2, 6, 10, 15), "Refund for a returned item"));
         transactions.add(new Transaction(UUID.randomUUID(), UUID.fromString("1c96a14f-3991-4a31-8717-309f888efee9"), "Phone Bill", 80.25, TransactionType.EXPENSE, LocalDateTime.of(2023, 2, 5, 12, 30), "Paid mobile phone bill"));
         transactions.add(new Transaction(UUID.randomUUID(), UUID.fromString("6d2edab4-2b46-425e-a002-7026b29ee011"), "Movie Night", 25.00, TransactionType.EXPENSE, LocalDateTime.of(2021, 2, 7, 21, 0), "Bought movie tickets"));
+    }
+
+    public static TransactionStubDatabase getInstance() {
+        if (instance == null)
+            instance = new TransactionStubDatabase();
+
+        return instance;
     }
 
     /************************************************************

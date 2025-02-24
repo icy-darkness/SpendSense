@@ -53,7 +53,7 @@ public class TransactionActivity extends Activity {
         Button deleteTransactionButton = findViewById(R.id.buttonDeleteTransaction);
 
         // Initialize stub database and fetch transactions
-        transactionService = new TransactionService(new TransactionStubDatabase());
+        transactionService = new TransactionService(TransactionStubDatabase.getInstance());
         userService = UserService.getInstance(new AccountStubDatabase());
 
         if(userService.isUserLoggedIn()){
