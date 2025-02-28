@@ -23,7 +23,7 @@ import comp3350.spendsense.objects.Transaction;
 import comp3350.spendsense.business.IUserService;
 import comp3350.spendsense.R;
 
-public class TransactionActivity extends Activity {
+public class TransactionActivity extends NavigationActivity {
     private RecyclerView recyclerView;
     private TransactionAdapter transactionAdapter;
     private List<Transaction> transactionList;
@@ -43,7 +43,11 @@ public class TransactionActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_transaction_list);
+
+        setActivityContent(R.layout.activity_transaction_list);
+        bottomNavigationView.setSelectedItemId(R.id.nav_income);
+
+//        setContentView(R.layout.activity_transaction_list);
         // Initialize RecyclerView for displaying transactions
         recyclerView = findViewById(R.id.recyclerViewTransactions);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
