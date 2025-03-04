@@ -7,18 +7,19 @@ import org.junit.Before;
 import org.junit.Test;
 import static org.junit.Assert.*;
 
+//TODO: Need to fix tests since they only work with stubDB i.e. when isRealDB = false
 public class UserServiceTest {
     private IUserService userService;
 
     @Before
     public void setUp() {
-        userService = new UserService(new AccountStubDatabase());
+        userService = new UserService();
     }
 
     @Test
     public void testGetInstance() {
-        IUserService instance1 = IUserService.getInstance(new AccountStubDatabase());
-        IUserService instance2 = IUserService.getInstance(new AccountStubDatabase());
+        IUserService instance1 = IUserService.getInstance();
+        IUserService instance2 = IUserService.getInstance();
 
         assertNotNull("getInstance() should not return null", instance1);
         assertNotNull("getInstance() should not return null", instance2);
@@ -29,12 +30,13 @@ public class UserServiceTest {
     @Test
     public void testLogInSuccess() {
         assertSame("Login should successfully login.", userService.logIn("QuantumWanderer", "quantumLeap42!"), LogInResult.SUCCESS);
+        assertSame("Login should successfully login.", userService.logIn("CyberNomad","glitchHacker007"), LogInResult.SUCCESS);
     }
 
     @Test
     public void testLogInFail() {
         assertSame("Login should fail due to wrong password.", userService.logIn("QuantumWanderer", "WrongPass"), LogInResult.WRONG_PASSWORD);
-        assertSame("Login should fail due to no user found.", userService.logIn("TestUser", "Password"), LogInResult.ACC_NOT_FOUND);
+        assertSame("Login should fail due to no user found.", userService.logIn("AstralPioneer", "galaxyQuest42"), LogInResult.ACC_NOT_FOUND);
     }
 
     @Test
