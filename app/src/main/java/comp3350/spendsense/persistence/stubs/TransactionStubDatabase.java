@@ -13,7 +13,7 @@ public class TransactionStubDatabase implements ITransactionDatabase {
     private static TransactionStubDatabase instance;
     private List<Transaction> transactions;
 
-    private TransactionStubDatabase() {
+    public TransactionStubDatabase() {
         this.transactions = new ArrayList<>();
 
         addSampleTransaction("f8c3de3d-1fea-4d7c-a8b0-29f63c4c3454", "Salary", 3500.00, TransactionType.INCOME, LocalDateTime.of(2022, 2, 1, 9, 0), "Monthly salary credited");

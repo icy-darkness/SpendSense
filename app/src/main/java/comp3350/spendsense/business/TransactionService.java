@@ -3,19 +3,28 @@ package comp3350.spendsense.business;
 import java.util.List;
 import java.util.UUID;
 
+import comp3350.spendsense.application.Services;
 import comp3350.spendsense.objects.Transaction;
 import comp3350.spendsense.persistence.ITransactionDatabase;
 
 public class TransactionService implements ITransactionService {
     private final ITransactionDatabase transactionDB;
+    private static TransactionService inst = null;
 
     /**************************************************
      * Builds an instance of TransactionService
      *
      * @param database  The database of the transactions
      **************************************************/
-    public TransactionService(ITransactionDatabase database) {
+    private TransactionService(ITransactionDatabase database) {
         this.transactionDB = database;
+    }
+
+    public static TransactionService getInstance(){
+        if(inst == null){
+            inst = new TransactionService(Services.getTransactionDatabase(true));
+        }
+        return inst;
     }
 
     /**************************************************
@@ -49,5 +58,15 @@ public class TransactionService implements ITransactionService {
     @Override
     public List<Transaction> getAccountTrans(UUID accountID) {
         return transactionDB.getTransactionsByAccount(accountID);
+    }
+
+    @Override
+    public Transaction getTransactionID(UUID transID) {
+        return transactionDB.getTransactionById(transID);
+    }
+
+    @Override
+    public ITransactionDatabase getDB(){
+        return transactionDB;
     }
 }

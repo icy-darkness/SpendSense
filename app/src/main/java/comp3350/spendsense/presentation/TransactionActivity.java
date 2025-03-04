@@ -18,9 +18,6 @@ import comp3350.spendsense.business.ITransactionService;
 import comp3350.spendsense.business.TransactionService;
 import comp3350.spendsense.business.UserService;
 import comp3350.spendsense.objects.TransactionType;
-import comp3350.spendsense.persistence.ITransactionDatabase;
-import comp3350.spendsense.persistence.stubs.AccountStubDatabase;
-import comp3350.spendsense.persistence.stubs.TransactionStubDatabase;
 import comp3350.spendsense.objects.Transaction;
 import comp3350.spendsense.business.IUserService;
 import comp3350.spendsense.R;
@@ -59,9 +56,8 @@ public class TransactionActivity extends NavigationActivity{
         Button deleteTransactionButton = findViewById(R.id.buttonDeleteTransaction);
 
         // Initialize stub database and fetch transactions
-        transactionService = new TransactionService(TransactionStubDatabase.getInstance());
-
         userService = UserService.getInstance();
+        transactionService = TransactionService.getInstance();
 
         if(userService.isUserLoggedIn()){
             currentUserID = userService.getLoggedInUser().getId();
@@ -113,6 +109,7 @@ public class TransactionActivity extends NavigationActivity{
                 LocalDateTime.now(),
                 "Bought a gift card for girlfriend"
                 );
+        newTransaction.setId(UUID.randomUUID());
 
         if (transactionService.addTransaction(newTransaction)) {
             Toast.makeText(this, "Transaction Added!", Toast.LENGTH_SHORT).show();
