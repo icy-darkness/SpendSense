@@ -10,7 +10,7 @@ public class UserService implements IUserService{
     private static UserService instance;
     private final IAccountDatabase accountDB;
     private Account loggedInUser;
-    boolean forProduction = true;
+    boolean isRealDB = true;
 
     /**************************************************
      * Builds an instance of UserService
@@ -19,7 +19,7 @@ public class UserService implements IUserService{
      **************************************************/
     public UserService()
     {
-        this.accountDB = Services.getAccountDatabase(forProduction);
+        this.accountDB = Services.getAccountDatabase(isRealDB);
         this.loggedInUser = null;
     }
 
