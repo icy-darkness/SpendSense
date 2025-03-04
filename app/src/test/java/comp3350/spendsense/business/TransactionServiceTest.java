@@ -18,7 +18,7 @@ public class TransactionServiceTest {
 
     @Before
     public void setUp(){
-        transactionService = new TransactionService(TransactionStubDatabase.getInstance());
+        transactionService = TransactionService.getInstance();
         testAccount = (UUID.fromString("f8c3de3d-1fea-4d7c-a8b0-29f63c4c3454"));
     }
 
@@ -47,6 +47,7 @@ public class TransactionServiceTest {
                 LocalDateTime.now(),
                 "Testing transaction"
         );
+        newTransaction.setId(UUID.randomUUID());
 
         // Test adding the transaction
         int numTransactions = transactionService.getAccountTrans(testAccount).size();

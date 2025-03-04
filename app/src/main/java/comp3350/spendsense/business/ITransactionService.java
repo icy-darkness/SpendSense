@@ -8,7 +8,10 @@ import comp3350.spendsense.objects.TransactionType;
 import comp3350.spendsense.persistence.ITransactionDatabase;
 
 public interface ITransactionService {
+    static TransactionService getInstance() { return TransactionService.getInstance();}
     boolean addTransaction(Transaction trans);
     boolean deleteTransaction(UUID transactionID);
     List<Transaction> getAccountTrans(UUID accountID);
+    Transaction getTransactionID(UUID transID);
+    public ITransactionDatabase getDB();
 }

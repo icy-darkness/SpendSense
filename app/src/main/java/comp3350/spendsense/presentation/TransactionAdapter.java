@@ -74,7 +74,11 @@ public class TransactionAdapter extends RecyclerView.Adapter<TransactionAdapter.
      */
     @Override
     public int getItemCount() {
-        return transactionList.size();
+        int size = 0;
+        if(transactionList != null){
+            size = transactionList.size();
+        }
+        return size;
     }
 
 
