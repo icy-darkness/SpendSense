@@ -5,7 +5,7 @@ import comp3350.spendsense.objects.LogInResult;
 import comp3350.spendsense.persistence.IAccountDatabase;
 
 public interface IUserService {
-    static UserService getInstance(IAccountDatabase database) { return UserService.getInstance(database);}
+    static UserService getInstance() { return UserService.getInstance();}
     LogInResult logIn(String user, String pass);
     Account getLoggedInUser();
     boolean isUserLoggedIn();

@@ -1,5 +1,6 @@
 package comp3350.spendsense.business;
 
+import comp3350.spendsense.application.Services;
 import comp3350.spendsense.objects.Account;
 import comp3350.spendsense.objects.LogInResult;
 import comp3350.spendsense.persistence.IAccountDatabase;
@@ -9,28 +10,28 @@ public class UserService implements IUserService{
     private static UserService instance;
     private final IAccountDatabase accountDB;
     private Account loggedInUser;
+    boolean forProduction = true;
 
     /**************************************************
      * Builds an instance of UserService
      *
-     * @param database  The database to use for authentication
+//   * @param database  The database to use for authentication
      **************************************************/
-    public UserService(IAccountDatabase database)
+    public UserService()
     {
-        this.accountDB = database;
+        this.accountDB = Services.getAccountDatabase(forProduction);
         this.loggedInUser = null;
     }
 
     /**************************************************
      * Get the static instance of UserService
      *
-     * @param database  new database if no database currently exists
      * @return          The static instance of UserService
      **************************************************/
-    public static UserService getInstance(IAccountDatabase database){
-        if (instance == null)
-            instance = new UserService(database);
-
+    public static UserService getInstance(){
+        if (instance == null) {
+            instance = new UserService();
+        }
         return instance;
     }
 
