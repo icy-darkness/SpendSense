@@ -26,6 +26,12 @@
         <activity
             android:name=".presentation.TransactionActivity"
         />
+        <activity
+            android:name=".presentation.NavigationActivity"
+            />
+        <activity
+            android:name=".presentation.DummyActivity"
+            />
     </application>
 
 </manifest>

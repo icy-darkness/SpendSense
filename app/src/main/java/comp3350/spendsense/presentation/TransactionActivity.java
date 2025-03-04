@@ -5,6 +5,8 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Toast;
 import android.widget.Button;
+
+import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -23,7 +25,7 @@ import comp3350.spendsense.objects.Transaction;
 import comp3350.spendsense.business.IUserService;
 import comp3350.spendsense.R;
 
-public class TransactionActivity extends NavigationActivity {
+public class TransactionActivity extends NavigationActivity{
     private RecyclerView recyclerView;
     private TransactionAdapter transactionAdapter;
     private List<Transaction> transactionList;
