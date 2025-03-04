@@ -54,7 +54,8 @@ public class TransactionActivity extends Activity {
 
         // Initialize stub database and fetch transactions
         transactionService = new TransactionService(TransactionStubDatabase.getInstance());
-        userService = UserService.getInstance(new AccountStubDatabase());
+
+        userService = UserService.getInstance();
 
         if(userService.isUserLoggedIn()){
             currentUserID = userService.getLoggedInUser().getId();
