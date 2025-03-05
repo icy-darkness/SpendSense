@@ -20,6 +20,7 @@ import comp3350.spendsense.business.ITransactionService;
 import comp3350.spendsense.business.IUserService;
 import comp3350.spendsense.business.TransactionService;
 import comp3350.spendsense.business.UserService;
+import comp3350.spendsense.objects.TransactionType;
 import comp3350.spendsense.objects.Transaction;
 import comp3350.spendsense.objects.TransactionType;
 
@@ -64,9 +65,13 @@ public class TransactionActivity extends AppCompatActivity {
         recyclerView = findViewById(R.id.recyclerViewTransactions);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
+        // Initialize buttons
         Button addTransactionButton = findViewById(R.id.buttonAddTransaction);
         Button deleteTransactionButton = findViewById(R.id.buttonDeleteTransaction);
 
+        // Initialize stub database and fetch transactions
+        userService = UserService.getInstance();
+        transactionService = TransactionService.getInstance();
         addTransactionButton.setOnClickListener(v -> addNewTransaction());
         deleteTransactionButton.setOnClickListener(v -> deleteNewTransaction());
     }
@@ -95,6 +100,11 @@ public class TransactionActivity extends AppCompatActivity {
         recyclerView.setAdapter(transactionAdapter);
     }
 
+
+    /**
+     * Creates and adds a new transaction to the user's account.
+     * Displays a success or failure message based on the operation result.
+     */
     private void addNewTransaction() {
         Transaction newTransaction = new Transaction(
                 currentUserID,
@@ -114,6 +124,11 @@ public class TransactionActivity extends AppCompatActivity {
         }
     }
 
+
+    /**
+     * Deletes the most recent transaction from the user's account.
+     * Displays a success or failure message based on the operation result.
+     */
     private void deleteNewTransaction() {
         List<Transaction> transactionList = transactionService.getAccountTrans(currentUserID);
 
