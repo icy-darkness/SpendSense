@@ -90,7 +90,7 @@ public class TransactionActivity extends AppCompatActivity {
     }
     private void filterTransaction(String type)
     {
-            List<Transaction> transactionList = transactionService.getAccByTransType(currentUserID, type);
+            List<Transaction> transactionList = transactionService.getAccTransByType(currentUserID, type);
             transactionAdapter.updateData(transactionList);
     }
 
