@@ -5,6 +5,7 @@ import java.util.UUID;
 
 import comp3350.spendsense.application.Services;
 import comp3350.spendsense.objects.Transaction;
+import comp3350.spendsense.objects.TransactionType;
 import comp3350.spendsense.persistence.ITransactionDatabase;
 
 public class TransactionService implements ITransactionService {
@@ -59,6 +60,13 @@ public class TransactionService implements ITransactionService {
     public List<Transaction> getAccountTrans(UUID accountID) {
         return transactionDB.getTransactionsByAccount(accountID);
     }
+
+    @Override
+    public List<Transaction> getAccTransByType(UUID accountID, String type)
+    {
+        return transactionDB.getTransactionsByType(accountID, type);
+    }
+
 
     @Override
     public Transaction getTransactionID(UUID transID) {

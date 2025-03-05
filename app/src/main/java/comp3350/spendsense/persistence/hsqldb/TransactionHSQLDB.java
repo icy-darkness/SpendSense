@@ -77,6 +77,12 @@ public class TransactionHSQLDB implements ITransactionDatabase {
     }
 
     @Override
+    //TO DO: getTransactions by account and transactionType;
+    public List<Transaction> getTransactionsByType(UUID accountId, String transactionType) {
+        return Collections.emptyList();
+    }
+
+    @Override
     //TODO:Finish
     public List<Transaction> getTransactionsByCategory(UUID accountId, String category) {
         return Collections.emptyList();

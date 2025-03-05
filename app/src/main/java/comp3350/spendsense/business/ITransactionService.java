@@ -12,6 +12,7 @@ public interface ITransactionService {
     boolean addTransaction(Transaction trans);
     boolean deleteTransaction(UUID transactionID);
     List<Transaction> getAccountTrans(UUID accountID);
+    List<Transaction> getAccByTransType(UUID accountID,String type);
     Transaction getTransactionID(UUID transID);
     public ITransactionDatabase getDB();
 }

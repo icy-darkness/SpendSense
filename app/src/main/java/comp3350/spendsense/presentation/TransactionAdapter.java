@@ -102,5 +102,11 @@ public class TransactionAdapter extends RecyclerView.Adapter<TransactionAdapter.
             tvDescription = itemView.findViewById(R.id.tvDescription);
         }
     }
+    public void updateData(List<Transaction> newTransactions) {
+        transactionList.clear();
+        transactionList.addAll(newTransactions);
+        notifyDataSetChanged();
+    }
+
 }
 

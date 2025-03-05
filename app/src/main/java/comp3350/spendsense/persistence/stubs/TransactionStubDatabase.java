@@ -90,6 +90,34 @@ public class TransactionStubDatabase implements ITransactionDatabase {
     }
 
     /************************************************************
+     * Get the transactions for a certain transaction type
+     *
+     * @param accountId    The id of the transaction to look for
+     * @param type          The type of transaction, income or expense
+     * @return      The transaction if found, null otherwise
+     ************************************************************/
+    public List<Transaction> getTransactionsByType(UUID accountId, String type) {
+        List<Transaction> accTrans = new ArrayList<>();
+
+        TransactionType filter = null;
+        if(type.equalsIgnoreCase("INCOME"))
+        {
+            filter = TransactionType.INCOME;
+        }
+        else if(type.equalsIgnoreCase("EXPENSE"))
+        {
+            filter = TransactionType.EXPENSE;
+        }
+        // Iterate through all transactions to find the ones with the category and account
+        for (Transaction transaction : transactions)
+            if(transaction.getAccountID().equals(accountId) && transaction.getTransactionType() == filter)
+                accTrans.add(transaction);
+
+        // Returns the list of transactions
+        return accTrans;
+    }
+
+    /************************************************************
      * Get the transaction as specified by its id
      *
      * @param id    The id of the transaction to look for
