@@ -82,7 +82,8 @@ public class TransactionActivity extends AppCompatActivity {
 
         if (userService.isUserLoggedIn()) {
             currentUserID = userService.getLoggedInUser().getId();
-            allTransactionList();
+//            allTransactionList();
+            filterTransaction("income");
         } else {
             Toast.makeText(this, "No user logged in!", Toast.LENGTH_SHORT).show();
             finish();
@@ -90,8 +91,9 @@ public class TransactionActivity extends AppCompatActivity {
     }
     private void filterTransaction(String type)
     {
-            List<Transaction> transactionList = transactionService.getAccTransByType(currentUserID, type);
-            transactionAdapter.updateData(transactionList);
+        List<Transaction> transactionList = transactionService.getAccTransByType(currentUserID, type);
+        transactionAdapter = new TransactionAdapter(transactionList);
+        recyclerView.setAdapter(transactionAdapter);
     }
 
     private void allTransactionList() {
