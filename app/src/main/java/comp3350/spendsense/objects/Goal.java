@@ -5,7 +5,7 @@ import java.util.UUID;
 import  java.time.LocalDateTime;
 
 public class Goal {
-    private final UUID id; //GoalID
+    private UUID id; //GoalID
     private final UUID accountID;
     private String name;
     private double targetAmount;
@@ -21,13 +21,20 @@ public class Goal {
      * @param currentAmount     Amount currently saved
      * @param deadline          Date to achieve goal by
      ************************************************************/
-    public Goal(UUID id,UUID accountID, String name, double targetAmount, double currentAmount, LocalDateTime deadline){
+    public Goal(UUID id, UUID accountID, String name, double targetAmount, double currentAmount, LocalDateTime deadline){
         this.id = id;
         this.accountID = accountID;
         this.name = name;
         this.targetAmount = targetAmount;
         this.currentAmount = currentAmount;
         this.deadline = deadline;
+    }
+
+    public void setId(UUID id) {
+        if (this.id == null)
+            this.id = id;
+        else
+            throw new IllegalStateException("ID has already been set.");
     }
 
     /* Getter method to retrieve accountID*/
@@ -41,4 +48,13 @@ public class Goal {
 
     /* Getter method to retrieve current amount contributed to goal*/
     public double getCurrentAmount() { return currentAmount; }
+
+    /* Setter method to change current amount contributed to goal*/
+    public void setCurrentAmount(double amount) {
+        this.currentAmount = amount;
+    }
+    /* Setter method to change target amount of goal*/
+    public void setTargetAmount(double amount) {
+        this.targetAmount = amount;
+    }
 }
