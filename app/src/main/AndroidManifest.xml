@@ -25,11 +25,11 @@
         </activity>
         <activity
             android:name=".presentation.TransactionActivity"
-            android:theme="@style/Theme.AppCompat.DayNight.NoActionBar"
-        />
+            android:theme="@style/Theme.AppCompat.DayNight.NoActionBar" />
+        <activity android:name=".presentation.DummyActivity" />
         <activity
-            android:name=".presentation.DummyActivity"
-            />
+            android:name="comp3350.spendsense.presentation.GoalActivity"
+            android:theme="@style/Theme.AppCompat.DayNight.NoActionBar"/>
     </application>
 
 </manifest>

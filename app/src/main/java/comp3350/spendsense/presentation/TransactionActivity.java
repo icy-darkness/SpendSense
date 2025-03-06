@@ -20,6 +20,7 @@ import comp3350.spendsense.business.ITransactionService;
 import comp3350.spendsense.business.IUserService;
 import comp3350.spendsense.business.TransactionService;
 import comp3350.spendsense.business.UserService;
+import comp3350.spendsense.objects.Goal;
 import comp3350.spendsense.objects.TransactionType;
 import comp3350.spendsense.objects.Transaction;
 import comp3350.spendsense.objects.TransactionType;
@@ -54,6 +55,10 @@ public class TransactionActivity extends AppCompatActivity {
                 return true;
             } else if (itemId == R.id.nav_expense) {
                 filterTransaction("expense");
+                return true;
+            } else if (itemId == R.id.nav_goals) {
+                Intent intent = new Intent(TransactionActivity.this, GoalActivity.class);
+                startActivity(intent);
                 return true;
             } else {
                 return false;

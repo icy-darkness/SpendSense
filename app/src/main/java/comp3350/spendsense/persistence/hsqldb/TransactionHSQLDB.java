@@ -18,13 +18,16 @@ import comp3350.spendsense.persistence.ITransactionDatabase;
 
 public class TransactionHSQLDB implements ITransactionDatabase {
     private final String dbPath;
+    private Connection persistentConnection;
 
     public TransactionHSQLDB(final String dbPath) {
         this.dbPath = dbPath;
-    }
 
-    private Connection connection() throws SQLException {
-        return DriverManager.getConnection("jdbc:hsqldb:file:" + dbPath + ";shutdown=true", "SA", "");
+        try {
+            persistentConnection = DriverManager.getConnection("jdbc:hsqldb:file:" + dbPath + ";shutdown=true", "SA", "");
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
 
     private Transaction fromResultSet(final ResultSet rs) throws SQLException {
@@ -54,8 +57,8 @@ public class TransactionHSQLDB implements ITransactionDatabase {
     public List<Transaction> getTransactionsByAccount(UUID accountId) {
          List<Transaction> transactions = new ArrayList<>();
 
-        try (final Connection c = connection()) {
-            final PreparedStatement st = c.prepareStatement("SELECT * FROM transactions WHERE account_id=?");
+        try {
+            final PreparedStatement st = persistentConnection.prepareStatement("SELECT * FROM transactions WHERE account_id=?");
             st.setString(1, accountId.toString());
 
             final ResultSet rs = st.executeQuery();
@@ -92,8 +95,8 @@ public class TransactionHSQLDB implements ITransactionDatabase {
     public Transaction getTransactionById(UUID transactionId) {
         Transaction transaction;
 
-        try (final Connection c = connection()) {
-            final PreparedStatement st = c.prepareStatement("SELECT * FROM transactions WHERE transaction_id=?");
+        try {
+            final PreparedStatement st = persistentConnection.prepareStatement("SELECT * FROM transactions WHERE transaction_id=?");
             st.setString(1, transactionId.toString());
 
             final ResultSet rs = st.executeQuery();
@@ -119,8 +122,8 @@ public class TransactionHSQLDB implements ITransactionDatabase {
     @Override
     public boolean insertTransaction(Transaction transaction) {
         boolean inserted = false;
-        try (final Connection c = connection()) {
-            final PreparedStatement st = c.prepareStatement("INSERT INTO transactions VALUES(?, ?, ?, ?, ?, ?, ?)");
+        try {
+            final PreparedStatement st = persistentConnection.prepareStatement("INSERT INTO transactions VALUES(?, ?, ?, ?, ?, ?, ?)");
 
             st.setString(1, transaction.getTransactionId().toString());
             st.setString(2, transaction.getAccountID().toString());
@@ -148,8 +151,8 @@ public class TransactionHSQLDB implements ITransactionDatabase {
 
     @Override
     public boolean deleteTransaction(UUID transactionId) {
-        try (final Connection c = connection()) {
-            final PreparedStatement sc = c.prepareStatement("DELETE FROM transactions WHERE transaction_id = ?");
+        try {
+            final PreparedStatement sc = persistentConnection.prepareStatement("DELETE FROM transactions WHERE transaction_id = ?");
             sc.setString(1, transactionId.toString());
             sc.executeUpdate();
             return true;

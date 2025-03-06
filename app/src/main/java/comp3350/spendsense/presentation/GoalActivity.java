@@ -37,8 +37,52 @@ public class GoalActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_saving_goals);
 
+
         setupGoalList();
         setupUserAndGoalServices();
+
+        BottomNavigationView bottomNavigationView = findViewById(R.id.bottomNav);
+        bottomNavigationView.setSelectedItemId(R.id.nav_goals); // Highlights the Goals tab
+
+        bottomNavigationView.setOnItemSelectedListener(item -> {
+            int itemId = item.getItemId();
+            if (itemId == R.id.nav_income) {
+                // Navigate to the Income/Transactions page
+                startActivity(new Intent(GoalActivity.this, TransactionActivity.class));
+                return true;
+            } else if (itemId == R.id.nav_expense) {
+                // Navigate to the Expense page if available (or handle accordingly)
+                startActivity(new Intent(GoalActivity.this, TransactionActivity.class));
+                return true;
+            } else if (itemId == R.id.nav_goals) {
+                // You are already in the Goals tab; you can refresh if needed
+                return true;
+            } else {
+                return false;
+            }
+        });
+    }
+
+    private void setupBottomNavigation() {
+        bottomNavigationView = findViewById(R.id.bottomNav);
+        bottomNavigationView.setSelectedItemId(R.id.nav_goals);  // Ensure this ID matches your menu item
+        bottomNavigationView.setOnItemSelectedListener(item -> {
+            int itemId = item.getItemId();
+            if (itemId == R.id.nav_income) {
+                startActivity(new Intent(GoalActivity.this, TransactionActivity.class));
+                return true;
+            } else if (itemId == R.id.nav_expense) {
+                // If you have an expense page, navigate to it here
+                startActivity(new Intent(GoalActivity.this, TransactionActivity.class));
+                return true;
+            } else if (itemId == R.id.nav_goals) {
+                // Already on Goals, do nothing or refresh if needed
+                return true;
+            } else {
+                return false;
+            }
+        });
+
     }
 
     private void setupGoalList() {
@@ -83,10 +127,9 @@ public class GoalActivity extends AppCompatActivity {
     private void addNewGoal() {
         Goal newGoal = new Goal(
                 currentUserID,
-                1,
-                "",
-                10,
+                "Sample Goal",
                 100,
+                10,
                 LocalDateTime.now()
         );
         newGoal.setId(UUID.randomUUID());
@@ -108,7 +151,7 @@ public class GoalActivity extends AppCompatActivity {
         List<Goal> goalList = goalService.getAccountGoals(currentUserID);
 
         if (!goalList.isEmpty()) {
-            if (goalService.deleteGoal(goalList.get(goalList.size() - 1).getGoalId())) {
+            if (goalService.deleteGoal(goalList.get(goalList.size() - 1).getGoalID())) {
                 Toast.makeText(this, "Goal Deleted!", Toast.LENGTH_SHORT).show();
                 allGoalList();
             } else {

@@ -9,6 +9,7 @@ import comp3350.spendsense.objects.Goal;
 //import comp3350.spendsense.objects.TransactionType; ???
 import comp3350.spendsense.objects.Transaction;
 import comp3350.spendsense.persistence.IGoalDatabase;
+import comp3350.spendsense.persistence.stubs.GoalStubDatabase;
 
 public class GoalService implements IGoalService{
     private final IGoalDatabase goalDB;
@@ -16,11 +17,9 @@ public class GoalService implements IGoalService{
 
     /**************************************************
      * Builds an instance of GoaLService
-     *
-     * @param database  The database of the goal
      **************************************************/
-    private GoalService(IGoalDatabase database) {
-        this.goalDB = database;
+    private GoalService() {
+        this.goalDB = new GoalStubDatabase();
     }
 
     /**************************************************
@@ -30,7 +29,7 @@ public class GoalService implements IGoalService{
      **************************************************/
     public static GoalService getInstance(){
         if(inst == null){
-            inst = new GoalService(Services.getGoalDatabase(true));
+            inst = new GoalService();
         }
         return inst;
     }

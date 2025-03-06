@@ -23,10 +23,10 @@ import comp3350.spendsense.R;
  * It binds Goal data to the UI components within each list item.
  */
 public class GoalAdapter extends RecyclerView.Adapter<GoalAdapter.GoalViewHolder> {
-    private List<Goal> GoalList;
+    private List<Goal> goalList;
 
-    public GoalAdapter(List<Goal> GoalList) {
-        this.GoalList = GoalList;
+    public GoalAdapter(List<Goal> goalList) {
+        this.goalList = goalList;
     }
 
     /**
@@ -37,7 +37,7 @@ public class GoalAdapter extends RecyclerView.Adapter<GoalAdapter.GoalViewHolder
     @Override
     public GoalViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         View view = LayoutInflater.from(parent.getContext())
-                .inflate(R.layout.activity_saving_goals, parent, false);
+                .inflate(R.layout.goal_item, parent, false);
         return new GoalViewHolder(view);
     }
 
@@ -48,23 +48,22 @@ public class GoalAdapter extends RecyclerView.Adapter<GoalAdapter.GoalViewHolder
      */
     @Override
     public void onBindViewHolder(@NonNull GoalViewHolder holder, int position) {
-        Goal Goal = GoalList.get(position);
+        Goal goal = goalList.get(position);  // assuming you renamed the member to goalList
         Context context = holder.itemView.getContext();
-        holder.tvCategory.setText(context.getString(R.string.category_label, Goal.getCategory()));
-        holder.tvAmount.setText(context.getString(R.string.amount_label, Goal.getAmount()));
-        holder.tvGoalType.setText(context.getString(R.string.Goal_type_label, Goal.getGoalType()));
-        holder.tvDescription.setText(context.getString(R.string.description_label, Goal.getDescription()));
-        // Step 1: Get current LocalDateTime
-        LocalDateTime localDateTime = Goal.getDate();
 
-        // Step 2: Convert LocalDateTime to Date
+        holder.tvGoalName.setText(context.getString(R.string.category_label, goal.getName()));
+        holder.tvTargetAmount.setText(context.getString(R.string.amount_label, goal.getTargetAmount()));
+        holder.tvCurrentAmount.setText(context.getString(R.string.amount_label, goal.getCurrentAmount()));
+
+        // Format the deadline from LocalDateTime to a readable string
+        LocalDateTime localDateTime = goal.getDeadline();
+
         ZonedDateTime zonedDateTime = localDateTime.atZone(ZoneId.systemDefault());
         Date date = Date.from(zonedDateTime.toInstant());
-        // Convert timestamp to readable date
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault());
         String formattedDate = sdf.format(date);
 
-        holder.tvDate.setText(context.getString(R.string.date_label, formattedDate));
+        holder.tvDeadline.setText(context.getString(R.string.date_label, formattedDate));
     }
 
 
@@ -74,8 +73,8 @@ public class GoalAdapter extends RecyclerView.Adapter<GoalAdapter.GoalViewHolder
     @Override
     public int getItemCount() {
         int size = 0;
-        if(GoalList != null){
-            size = GoalList.size();
+        if(goalList != null){
+            size = goalList.size();
         }
         return size;
     }
@@ -86,24 +85,19 @@ public class GoalAdapter extends RecyclerView.Adapter<GoalAdapter.GoalViewHolder
      * It holds references to the UI components within the item view.
      */
     public static class GoalViewHolder extends RecyclerView.ViewHolder {
-        TextView tvCategory, tvAmount, tvGoalType, tvDate, tvDescription;
+        TextView tvGoalName, tvTargetAmount, tvCurrentAmount, tvDeadline;
 
-        /**
-         * Initializes the ViewHolder and binds UI components.
-         * @param itemView The view representing a single Goal item.
-         */
         public GoalViewHolder(@NonNull View itemView) {
             super(itemView);
-            tvCategory = itemView.findViewById(R.id.tvCategory);
-            tvAmount = itemView.findViewById(R.id.tvAmount);
-            tvGoalType = itemView.findViewById(R.id.tvGoalType);
-            tvDate = itemView.findViewById(R.id.tvDate);
-            tvDescription = itemView.findViewById(R.id.tvDescription);
+            tvGoalName = itemView.findViewById(R.id.tvGoalName);
+            tvTargetAmount = itemView.findViewById(R.id.tvTargetAmount);
+            tvCurrentAmount = itemView.findViewById(R.id.tvCurrentAmount);
+            tvDeadline = itemView.findViewById(R.id.tvDeadline);
         }
     }
     public void updateData(List<Goal> newGoals) {
-        GoalList.clear();
-        GoalList.addAll(newGoals);
+        goalList.clear();
+        goalList.addAll(newGoals);
         notifyDataSetChanged();
     }
 

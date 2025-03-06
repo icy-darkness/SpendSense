@@ -7,5 +7,6 @@
     <string name="description_label">Description: %1$s</string>
     <string name="income">Incomes</string>
     <string name="expense">Expenses</string>
+    <string name="goal">Goals</string>
 
 </resources>
