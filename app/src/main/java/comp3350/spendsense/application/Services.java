@@ -31,9 +31,9 @@ public class Services {
     public static synchronized ITransactionDatabase getTransactionDatabase()
     {
         if (transactionDB == null) {
-            if(forProduction){
+            if(forProduction) {
                 transactionDB = new TransactionHSQLDB(Main.getDBPathName());
-            }else{
+            }else {
                 transactionDB = new TransactionStubDatabase();
             }
         }

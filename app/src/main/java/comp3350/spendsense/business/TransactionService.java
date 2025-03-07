@@ -17,7 +17,7 @@ public class TransactionService implements ITransactionService {
      *
      * @param database  The database of the transactions
      **************************************************/
-    private TransactionService(ITransactionDatabase database) {
+    public TransactionService(ITransactionDatabase database) {
         this.transactionDB = database;
     }
 
@@ -65,16 +65,5 @@ public class TransactionService implements ITransactionService {
     public List<Transaction> getAccTransByType(UUID accountID, String type)
     {
         return transactionDB.getTransactionsByType(accountID, type);
-    }
-
-
-    @Override
-    public Transaction getTransactionID(UUID transID) {
-        return transactionDB.getTransactionById(transID);
-    }
-
-    @Override
-    public ITransactionDatabase getDB(){
-        return transactionDB;
     }
 }

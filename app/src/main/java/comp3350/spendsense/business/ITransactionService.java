@@ -13,6 +13,4 @@ public interface ITransactionService {
     boolean deleteTransaction(UUID transactionID);
     List<Transaction> getAccountTrans(UUID accountID);
     List<Transaction> getAccTransByType(UUID accountID,String type);
-    Transaction getTransactionID(UUID transID);
-    public ITransactionDatabase getDB();
 }

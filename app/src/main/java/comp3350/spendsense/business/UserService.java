@@ -7,6 +7,7 @@ import comp3350.spendsense.application.Services;
 import comp3350.spendsense.objects.Account;
 import comp3350.spendsense.objects.LogInResult;
 import comp3350.spendsense.persistence.IAccountDatabase;
+import comp3350.spendsense.persistence.ITransactionDatabase;
 
 public class UserService implements IUserService{
     // Database for account details
@@ -19,9 +20,9 @@ public class UserService implements IUserService{
      *
 //   * @param database  The database to use for authentication
      **************************************************/
-    public UserService()
+    public UserService(IAccountDatabase database)
     {
-        this.accountDB = Services.getAccountDatabase();
+        this.accountDB = database;
         this.loggedInUser = null;
     }
 
@@ -32,7 +33,7 @@ public class UserService implements IUserService{
      **************************************************/
     public static UserService getInstance(){
         if (instance == null) {
-            instance = new UserService();
+            instance = new UserService(Services.getAccountDatabase());
         }
         return instance;
     }

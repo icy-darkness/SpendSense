@@ -1,50 +1,82 @@
 package comp3350.spendsense.business;
 
-import comp3350.spendsense.objects.LogInResult;
-import comp3350.spendsense.persistence.stubs.AccountStubDatabase;
+import static org.junit.Assert.*;
 
 import org.junit.Before;
 import org.junit.Test;
-import static org.junit.Assert.*;
+import java.time.LocalDateTime;
+import java.util.UUID;
 
-//TODO: Need to fix tests since they only work with stubDB i.e. when isRealDB = false
+import comp3350.spendsense.objects.Account;
+import comp3350.spendsense.objects.LogInResult;
+import comp3350.spendsense.persistence.stubs.AccountStubDatabase;
+
 public class UserServiceTest {
-    private IUserService userService;
+
+    private UserService userService;
+    private Account testAccount1, testAccount2;
 
     @Before
     public void setUp() {
-        userService = new UserService();
+        userService = new UserService(new AccountStubDatabase());
+
+        testAccount1 = new Account("user1", "password1", 100.0, LocalDateTime.now());
+        testAccount1.setId(UUID.randomUUID());
+
+        testAccount2 = new Account("user2", "password2", 200.0, LocalDateTime.now());
+        testAccount2.setId(UUID.randomUUID());
+
+        userService.createUser(testAccount1.getUsername(), testAccount1.getPassword());
+        userService.createUser(testAccount2.getUsername(), testAccount2.getPassword());
     }
 
     @Test
-    public void testGetInstance() {
-        IUserService instance1 = IUserService.getInstance();
-        IUserService instance2 = IUserService.getInstance();
-
-        assertNotNull("getInstance() should not return null", instance1);
-        assertNotNull("getInstance() should not return null", instance2);
-
-        assertSame("getInstance() should return the same instance every time", instance1, instance2);
+    public void testCreateUser_Success() {
+        boolean created = userService.createUser("newUser", "newPass");
+        assertTrue(created);
     }
 
     @Test
-    public void testLogInSuccess() {
-        assertSame("Login should successfully login.", userService.logIn("QuantumWanderer", "quantumLeap42!"), LogInResult.SUCCESS);
-        assertSame("Login should successfully login.", userService.logIn("CyberNomad","glitchHacker007"), LogInResult.SUCCESS);
+    public void testCreateUser_FailsWhenUserExists() {
+        boolean created = userService.createUser("user1", "password1");
+        assertFalse(created);
     }
 
     @Test
-    public void testLogInFail() {
-        assertSame("Login should fail due to wrong password.", userService.logIn("QuantumWanderer", "WrongPass"), LogInResult.WRONG_PASSWORD);
-        assertSame("Login should fail due to no user found.", userService.logIn("AstralPioneer", "galaxyQuest42"), LogInResult.ACC_NOT_FOUND);
+    public void testLogin_Success() {
+        LogInResult result = userService.logIn("user1", "password1");
+        assertEquals(LogInResult.SUCCESS, result);
+        assertNotNull(userService.getLoggedInUser());
     }
 
     @Test
-    public void isUserLoggedIn() {
-        assertFalse("User should not be logged in.", userService.isUserLoggedIn());
+    public void testLogin_Fail_AccountNotFound() {
+        LogInResult result = userService.logIn("nonexistentUser", "password");
+        assertEquals(LogInResult.ACC_NOT_FOUND, result);
+    }
 
-        userService.logIn("QuantumWanderer", "quantumLeap42!");
+    @Test
+    public void testLogin_Fail_WrongPassword() {
+        LogInResult result = userService.logIn("user1", "wrongPassword");
+        assertEquals(LogInResult.WRONG_PASSWORD, result);
+    }
 
-        assertTrue("User should be logged in after valid login.", userService.isUserLoggedIn());
+    @Test
+    public void testGetLoggedInUser() {
+        userService.logIn("user2", "password2");
+        Account loggedIn = userService.getLoggedInUser();
+        assertNotNull(loggedIn);
+        assertEquals("user2", loggedIn.getUsername());
+    }
+
+    @Test
+    public void testIsUserLoggedIn() {
+        userService.logIn("user1", "password1");
+        assertTrue(userService.isUserLoggedIn());
+    }
+
+    @Test
+    public void testIsUserLoggedOutInitially() {
+        assertFalse(userService.isUserLoggedIn());
     }
 }
