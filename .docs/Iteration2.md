@@ -10,9 +10,10 @@
 - Expense Tracking
 
 ### Features
-1. Create Account
-1. Expense Tracking
-1. Saving Goal
+- Create Account
+- Expense Tracking
+- Saving Goal
+
 
 
 ### User Stories
