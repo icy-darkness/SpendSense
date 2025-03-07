@@ -27,11 +27,12 @@ public class AccountHSQLDB implements IAccountDatabase {
     }
 
     private Account fromResultSet(final ResultSet rs) throws SQLException {
+        final String id = rs.getString("id");
         final String username = rs.getString("username");
         final String password = rs.getString("password");
         final String createdAt = rs.getString("createdAt");
         final double balance = rs.getDouble("balance");
-        final String id = rs.getString("id");
+
         //Change format depending on what we want
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
         LocalDateTime created = LocalDateTime.parse(createdAt, formatter);
@@ -134,14 +135,14 @@ public class AccountHSQLDB implements IAccountDatabase {
         if(inserted) {
             try (final Connection c = connection()) {
                 final PreparedStatement st = c.prepareStatement("INSERT INTO accounts VALUES(?, ?, ?, ?, ?)");
-
-                st.setString(1, account.getUsername());
-                st.setString(2, account.getPassword());
-                st.setDouble(3, account.getBalance());
+                st.setString(1, account.getId().toString());
+                st.setString(2, account.getUsername());
+                st.setString(3, account.getPassword());
+                st.setDouble(4, account.getBalance());
                 DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
                 String formattedDate = LocalDateTime.now().format(formatter);
-                st.setString(4, formattedDate);
-                st.setString(5, account.toString());
+                st.setString(5, formattedDate);
+
 
                 st.executeUpdate();
 

@@ -82,8 +82,31 @@ public class TransactionHSQLDB implements ITransactionDatabase {
     @Override
     //TO DO: getTransactions by account and transactionType;
     public List<Transaction> getTransactionsByType(UUID accountId, String transactionType) {
-        return Collections.emptyList();
+        List<Transaction> transactions = new ArrayList<>();
+
+        try {
+            final PreparedStatement st = persistentConnection.prepareStatement("SELECT * FROM transactions WHERE account_id=? AND transaction_type=?");
+            st.setString(1, accountId.toString());
+            st.setString(2,transactionType);
+
+            final ResultSet rs = st.executeQuery();
+            while(rs.next()) {
+                Transaction trans = fromResultSet(rs);
+                transactions.add(trans);
+            }
+
+            rs.close();
+            st.close();
+
+            return transactions;
+        }
+        catch (SQLException e)
+        {
+            e.printStackTrace();
+            return null;
+        }
     }
+
 
     @Override
     //TODO:Finish
