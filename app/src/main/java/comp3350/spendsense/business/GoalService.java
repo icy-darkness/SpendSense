@@ -14,12 +14,11 @@ import comp3350.spendsense.persistence.stubs.GoalStubDatabase;
 public class GoalService implements IGoalService{
     private final IGoalDatabase goalDB;
     private static GoalService inst = null;
-
     /**************************************************
      * Builds an instance of GoaLService
      **************************************************/
-    private GoalService() {
-        this.goalDB = new GoalStubDatabase();
+    private GoalService(IGoalDatabase database) {
+        this.goalDB = database;
     }
 
     /**************************************************
@@ -29,7 +28,7 @@ public class GoalService implements IGoalService{
      **************************************************/
     public static GoalService getInstance(){
         if(inst == null){
-            inst = new GoalService();
+            inst = new GoalService(Services.getGoalDatabase());
         }
         return inst;
     }

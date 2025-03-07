@@ -23,7 +23,7 @@ public class TransactionService implements ITransactionService {
 
     public static TransactionService getInstance(){
         if(inst == null){
-            inst = new TransactionService(Services.getTransactionDatabase(true));
+            inst = new TransactionService(Services.getTransactionDatabase());
         }
         return inst;
     }
