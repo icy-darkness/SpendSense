@@ -39,11 +39,14 @@ graph LR;
         Goal
     end
 
-    GoalAdapter <--> GoalService
+    
     GoalActivity <--> GoalService
-    MainActivity <--> TransactionService
+    GoalAdapter <--> GoalService
+    GoalAdapter <--> GoalActivity
+    GoalActivity <--> UserService
     TransactionActivity <--> TransactionService
     TransactionAdapter <--> TransactionService
+    TransactionActivity <--> TransactionAdapter
     MainActivity <--> UserService
     
     
