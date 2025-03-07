@@ -51,10 +51,10 @@ public class TransactionActivity extends AppCompatActivity {
             int itemId = item.getItemId();
             if (itemId == R.id.nav_income)
             {
-                filterTransaction("income");
+                filterTransaction("INCOME");
                 return true;
             } else if (itemId == R.id.nav_expense) {
-                filterTransaction("expense");
+                filterTransaction("EXPENSE");
                 return true;
             } else if (itemId == R.id.nav_goals) {
                 Intent intent = new Intent(TransactionActivity.this, GoalActivity.class);
@@ -87,7 +87,7 @@ public class TransactionActivity extends AppCompatActivity {
 
         if (userService.isUserLoggedIn()) {
             currentUserID = userService.getLoggedInUser().getId();
-            allTransactionList();
+            filterTransaction("INCOME");
         } else {
             Toast.makeText(this, "No user logged in!", Toast.LENGTH_SHORT).show();
             finish();
@@ -96,7 +96,8 @@ public class TransactionActivity extends AppCompatActivity {
     private void filterTransaction(String type)
     {
         List<Transaction> transactionList = transactionService.getAccTransByType(currentUserID, type);
-        transactionAdapter.updateData(transactionList);
+        transactionAdapter = new TransactionAdapter(transactionList);
+        recyclerView.setAdapter(transactionAdapter);
     }
 
     private void allTransactionList() {
@@ -111,19 +112,36 @@ public class TransactionActivity extends AppCompatActivity {
      * Displays a success or failure message based on the operation result.
      */
     private void addNewTransaction() {
+        TransactionType type;
+        int selectedItemID = bottomNavigationView.getSelectedItemId();
+        String desc = "";
+        int amount = 0;
+        String category = "";
+
+        if (selectedItemID == R.id.nav_expense) {
+            type = TransactionType.EXPENSE;
+            desc = "Bought a gift card for girlfriend";
+            amount = 50;
+            category = "Misc Spending";
+        } else {
+            type = TransactionType.INCOME;
+            desc = "Income from job";
+            amount = 450;
+            category = "Salary";
+        }
         Transaction newTransaction = new Transaction(
                 currentUserID,
-                "",
-                50.00,
-                TransactionType.EXPENSE,
+                category,
+                amount,
+                type,
                 LocalDateTime.now(),
-                "Bought a gift card for girlfriend"
+                desc
         );
         newTransaction.setId(UUID.randomUUID());
 
         if (transactionService.addTransaction(newTransaction)) {
             Toast.makeText(this, "Transaction Added!", Toast.LENGTH_SHORT).show();
-            allTransactionList();
+            filterTransaction(type.name());
         } else {
             Toast.makeText(this, "Failed to add transaction!", Toast.LENGTH_SHORT).show();
         }
@@ -135,12 +153,20 @@ public class TransactionActivity extends AppCompatActivity {
      * Displays a success or failure message based on the operation result.
      */
     private void deleteNewTransaction() {
-        List<Transaction> transactionList = transactionService.getAccountTrans(currentUserID);
+        int selectedItemID = bottomNavigationView.getSelectedItemId();
+        TransactionType type;
+
+        if (selectedItemID == R.id.nav_expense) {
+            type = TransactionType.EXPENSE;
+        } else {
+            type = TransactionType.INCOME;
+        }
+        List<Transaction> transactionList = transactionService.getAccTransByType(currentUserID, type.name());
 
         if (!transactionList.isEmpty()) {
             if (transactionService.deleteTransaction(transactionList.get(transactionList.size() - 1).getTransactionId())) {
                 Toast.makeText(this, "Transaction Deleted!", Toast.LENGTH_SHORT).show();
-                allTransactionList();
+                filterTransaction(type.name());
             } else {
                 Toast.makeText(this, "Failed to delete transaction!", Toast.LENGTH_SHORT).show();
             }
