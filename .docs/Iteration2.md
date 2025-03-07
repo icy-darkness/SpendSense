@@ -3,21 +3,23 @@
 ## Finished
 
 ### Developer Tasks
-Saving Goal Page
-Saving Goal Page messages
-Create GoalsHSQLDB
-Set Up TransactionHSQLDB for Income/Expenses
-Expense Tracking
+- Saving Goal Page
+- Saving Goal Page messages
+- Create GoalsHSQLDB
+- Set Up TransactionHSQLDB for Income/Expenses
+- Expense Tracking
 
 ### Features
-Create Account
-Expense Tracking
-Saving Goal
+1. Create Account
+1. Expense Tracking
+1. Saving Goal
+
 
 ### User Stories
-Create Multiple Saving Goals
-Create Saving Goals
-Create Unique Account
+- Create Multiple Saving Goals
+- Create Saving Goals
+- Create Unique Account
+
 
 ## Tests
 ### Log In Credentials in the database
