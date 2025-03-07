@@ -28,6 +28,13 @@ public class GoalHSQLDB implements IGoalDatabase {
         }
     }
 
+    /**************************************************
+     * Converts data from the result set into a Goal object.
+     *
+     * @param rs  The result set containing goal data
+     * @return    A Goal object populated with result set data
+     * @throws SQLException if a database access error occurs
+     **************************************************/
     private Goal fromResultSet(final ResultSet rs) throws SQLException {
         final String accountID = rs.getString("account_ID");
         final String name = rs.getString("name");
@@ -43,6 +50,12 @@ public class GoalHSQLDB implements IGoalDatabase {
         return goal;
     }
 
+    /**************************************************
+     * Retrieves all goals associated with a specific account.
+     *
+     * @param accountId UUID of the account
+     * @return A list of Goal objects belonging to the specified account
+     **************************************************/
     @Override
     public List<Goal> getGoalsByAccount(UUID accountId) {
         List<Goal> goals = new ArrayList<>();
@@ -69,6 +82,12 @@ public class GoalHSQLDB implements IGoalDatabase {
         }
     }
 
+    /**************************************************
+     * Retrieves a goal by its unique goal ID.
+     *
+     * @param goalId UUID of the goal
+     * @return Goal object if found, otherwise null
+     **************************************************/
     @Override
     public Goal getGoalById(UUID goalId) {
         Goal goal;
@@ -97,6 +116,12 @@ public class GoalHSQLDB implements IGoalDatabase {
         return goal;
     }
 
+    /**************************************************
+     * Inserts a new goal into the database.
+     *
+     * @param goal Goal object to be inserted
+     * @return true if the insertion was successful, otherwise false
+     **************************************************/
     @Override
     public boolean insertGoal(Goal goal) {
         boolean inserted = false;
@@ -120,6 +145,12 @@ public class GoalHSQLDB implements IGoalDatabase {
         return inserted;
     }
 
+    /**************************************************
+     * Deletes a goal from the database based on its goal ID.
+     *
+     * @param goalId UUID of the goal to be deleted
+     * @return true if deletion was successful, otherwise false
+     **************************************************/
     @Override
     public boolean deleteGoal(UUID goalId) {
         try {

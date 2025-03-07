@@ -1,5 +1,7 @@
 package comp3350.spendsense.persistence.hsqldb;
 
+import android.util.Log;
+
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
@@ -10,7 +12,7 @@ import java.util.UUID;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.ArrayList;
-import android.util.Log;
+
 
 import comp3350.spendsense.objects.Account;
 import comp3350.spendsense.persistence.IAccountDatabase;
@@ -19,14 +21,28 @@ public class AccountHSQLDB implements IAccountDatabase {
 
     private final String dbPath;
 
+    /**************************************************
+     * Builds an instance of AccountHSQLDB
+     *
+     * @param dbPath path where the database is
+     **************************************************/
     public AccountHSQLDB(final String dbPath) {
         this.dbPath = dbPath;
     }
 
+    /**************************************************
+     * Gets connection to the HSQLDB
+     **************************************************/
     private Connection connection() throws SQLException {
         return DriverManager.getConnection("jdbc:hsqldb:file:" + dbPath + ";shutdown=true", "SA", "");
     }
 
+    /**************************************************
+     * Converts data from result set into an Account object
+     *
+     * @param rs  The result set given
+     * @return returns an Account object with result set data
+     **************************************************/
     private Account fromResultSet(final ResultSet rs) throws SQLException {
         final String username = rs.getString("username");
         final String password = rs.getString("password");
@@ -40,7 +56,12 @@ public class AccountHSQLDB implements IAccountDatabase {
         acc.setId(UUID.fromString(id));
         return acc;
     }
-
+    /**************************************************
+     * Attempts to log in a user with the provided credentials.
+     *
+     * @param id   userid
+     * @return     returns Account of id if successful, else null
+     **************************************************/
     @Override
     public Account getAccountById(UUID id) {
         final Account account;
@@ -69,6 +90,12 @@ public class AccountHSQLDB implements IAccountDatabase {
         }
     }
 
+    /**************************************************
+     * Attempts to log in a user with the provided credentials.
+     *
+     * @param username   username used to look for account
+     * @return     returns Account of username if successful, else null
+     **************************************************/
     @Override
     public Account getAccountByUsername(String username) {
         Account account;
@@ -97,6 +124,11 @@ public class AccountHSQLDB implements IAccountDatabase {
         }
     }
 
+    /**************************************************
+     * Gets a list of all Accounts in the database
+     *
+     * @return     returns a list of all accounts
+     **************************************************/
     @Override
     public List<Account> getAllAccounts() {
         final List<Account> accounts = new ArrayList<>();
@@ -120,6 +152,12 @@ public class AccountHSQLDB implements IAccountDatabase {
         }
     }
 
+    /**************************************************
+     * Inserts the account provided into the database
+     *
+     * @param account Account to be inserted
+     * @return        returns true if successful, else false
+     **************************************************/
     @Override
     public boolean insertAccount(Account account) {
         boolean inserted = true;
@@ -148,6 +186,12 @@ public class AccountHSQLDB implements IAccountDatabase {
         return inserted;
     }
 
+    /**************************************************
+     * Delete the account provided from the database
+     *
+     * @param id  id of account to be deleted
+     * @return    returns true if successful, else false
+     **************************************************/
     @Override
     public boolean deleteAccount(UUID id) {
         try (final Connection c = connection()) {

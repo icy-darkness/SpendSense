@@ -9,10 +9,12 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
+
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.InputStreamReader;
+
 import comp3350.spendsense.R;
 import comp3350.spendsense.business.UserService;
 import comp3350.spendsense.objects.LogInResult;
@@ -103,6 +105,9 @@ public class MainActivity extends Activity {
     }
 
 
+    /**
+     * Copies the database to the device
+     */
     private void copyDatabaseToDevice() {
         final String DB_PATH = "db";
 
@@ -127,6 +132,9 @@ public class MainActivity extends Activity {
         }
     }
 
+    /**
+     * Copies the files in the asset to directory
+     */
     public void copyAssetsToDirectory(String[] assets, File directory) throws IOException {
         AssetManager assetManager = getAssets();
 

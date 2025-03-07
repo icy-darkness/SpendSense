@@ -20,6 +20,11 @@ public class TransactionHSQLDB implements ITransactionDatabase {
     private final String dbPath;
     private Connection persistentConnection;
 
+    /**************************************************
+     * Constructs an instance of TransactionHSQLDB
+     *
+     * @param dbPath path where the database is stored
+     **************************************************/
     public TransactionHSQLDB(final String dbPath) {
         this.dbPath = dbPath;
 
@@ -30,6 +35,12 @@ public class TransactionHSQLDB implements ITransactionDatabase {
         }
     }
 
+    /**************************************************
+     * Converts data from a result set into a Transaction object
+     *
+     * @param rs The result set containing transaction data
+     * @return A Transaction object populated with result set data
+     **************************************************/
     private Transaction fromResultSet(final ResultSet rs) throws SQLException {
         final String accountID = rs.getString("account_ID");
         final String category = rs.getString("category");
@@ -53,6 +64,13 @@ public class TransactionHSQLDB implements ITransactionDatabase {
         return transaction;
 
     }
+
+    /**************************************************
+     * Retrieves all transactions associated with a specific account
+     *
+     * @param accountId The ID of the account
+     * @return A list of transactions associated with the given account
+     **************************************************/
     @Override
     public List<Transaction> getTransactionsByAccount(UUID accountId) {
         List<Transaction> transactions = new ArrayList<>();
@@ -79,8 +97,14 @@ public class TransactionHSQLDB implements ITransactionDatabase {
         }
     }
 
+    /**************************************************
+     * Retrieves transactions by account and transaction type
+     *
+     * @param accountId The ID of the account
+     * @param transactionType The type of transaction (INCOME or EXPENSE)
+     * @return A list of transactions filtered by the given account and type
+     **************************************************/
     @Override
-    //TO DO: getTransactions by account and transactionType;
     public List<Transaction> getTransactionsByType(UUID accountId, String transactionType) {
         List<Transaction> transactions = new ArrayList<>();
 
@@ -111,6 +135,12 @@ public class TransactionHSQLDB implements ITransactionDatabase {
         }
     }
 
+    /**************************************************
+     * Inserts a new transaction into the database
+     *
+     * @param transaction The transaction to insert
+     * @return True if the transaction was inserted successfully, else false
+     **************************************************/
     @Override
     public boolean insertTransaction(Transaction transaction) {
         boolean inserted = false;
@@ -141,6 +171,12 @@ public class TransactionHSQLDB implements ITransactionDatabase {
         return inserted;
     }
 
+    /**************************************************
+     * Deletes a transaction from the database
+     *
+     * @param transactionId The ID of the transaction to delete
+     * @return True if the transaction was deleted successfully, else false
+     **************************************************/
     @Override
     public boolean deleteTransaction(UUID transactionId) {
         try {

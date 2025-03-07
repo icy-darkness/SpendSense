@@ -4,24 +4,24 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.Toast;
+
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+
 import com.google.android.material.bottomnavigation.BottomNavigationView;
+
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
+
 import comp3350.spendsense.R;
 import comp3350.spendsense.business.ITransactionService;
 import comp3350.spendsense.business.IUserService;
 import comp3350.spendsense.business.TransactionService;
 import comp3350.spendsense.business.UserService;
-import comp3350.spendsense.objects.Goal;
 import comp3350.spendsense.objects.TransactionType;
 import comp3350.spendsense.objects.Transaction;
-import comp3350.spendsense.objects.TransactionType;
-
-
 
 public class TransactionActivity extends AppCompatActivity {
 
@@ -125,15 +125,6 @@ public class TransactionActivity extends AppCompatActivity {
         recyclerView.setAdapter(transactionAdapter);
     }
 
-
-    /**
-     * Retrieves all transactions for the logged-in user and updates the RecyclerView.
-     */
-    private void allTransactionList() {
-        List<Transaction> transactionList = transactionService.getAccountTrans(currentUserID);
-        transactionAdapter = new TransactionAdapter(transactionList);
-        recyclerView.setAdapter(transactionAdapter);
-    }
 
 
     /**

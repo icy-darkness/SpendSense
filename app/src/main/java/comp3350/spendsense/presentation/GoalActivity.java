@@ -20,12 +20,10 @@ import comp3350.spendsense.business.IGoalService;
 import comp3350.spendsense.business.IUserService;
 import comp3350.spendsense.business.GoalService;
 import comp3350.spendsense.business.UserService;
-//import comp3350.spendsense.objects.GoalType;
 import comp3350.spendsense.objects.Goal;
 
 public class GoalActivity extends AppCompatActivity {
 
-    protected BottomNavigationView bottomNavigationView;
     private RecyclerView recyclerView;
     private GoalAdapter goalAdapter;
     private IGoalService goalService;
@@ -63,28 +61,10 @@ public class GoalActivity extends AppCompatActivity {
         });
     }
 
-    private void setupBottomNavigation() {
-        bottomNavigationView = findViewById(R.id.bottomNav);
-        bottomNavigationView.setSelectedItemId(R.id.nav_goals);  // Ensure this ID matches your menu item
-        bottomNavigationView.setOnItemSelectedListener(item -> {
-            int itemId = item.getItemId();
-            if (itemId == R.id.nav_income) {
-                startActivity(new Intent(GoalActivity.this, TransactionActivity.class));
-                return true;
-            } else if (itemId == R.id.nav_expense) {
-                // If you have an expense page, navigate to it here
-                startActivity(new Intent(GoalActivity.this, TransactionActivity.class));
-                return true;
-            } else if (itemId == R.id.nav_goals) {
-                // Already on Goals, do nothing or refresh if needed
-                return true;
-            } else {
-                return false;
-            }
-        });
 
-    }
-
+    /**
+     * Sets up the layout for the page
+     */
     private void setupGoalList() {
         recyclerView = findViewById(R.id.recyclerViewGoals);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
@@ -100,6 +80,9 @@ public class GoalActivity extends AppCompatActivity {
         deleteGoalButton.setOnClickListener(v -> deleteNewGoal());
     }
 
+    /**
+     * Sets up services needed for goals and users
+     */
     private void setupUserAndGoalServices() {
         userService = UserService.getInstance();
         goalService = GoalService.getInstance();
@@ -113,6 +96,9 @@ public class GoalActivity extends AppCompatActivity {
         }
     }
 
+    /**
+     * Shows all the goals of the current user
+     */
     private void allGoalList() {
         List<Goal> goalList = goalService.getAccountGoals(currentUserID);
         goalAdapter = new GoalAdapter(goalList);

@@ -5,8 +5,10 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
+
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
+
 import java.text.SimpleDateFormat;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
@@ -14,6 +16,7 @@ import java.time.ZonedDateTime;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
+
 import comp3350.spendsense.objects.Goal;
 import comp3350.spendsense.R;
 
@@ -95,10 +98,6 @@ public class GoalAdapter extends RecyclerView.Adapter<GoalAdapter.GoalViewHolder
             tvDeadline = itemView.findViewById(R.id.tvDeadline);
         }
     }
-    public void updateData(List<Goal> newGoals) {
-        goalList.clear();
-        goalList.addAll(newGoals);
-        notifyDataSetChanged();
-    }
+
 
 }

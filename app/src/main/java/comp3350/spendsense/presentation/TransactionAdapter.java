@@ -7,6 +7,7 @@ import android.view.ViewGroup;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
+
 import java.text.SimpleDateFormat;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
@@ -14,6 +15,7 @@ import java.time.ZonedDateTime;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
+
 import comp3350.spendsense.objects.Transaction;
 import comp3350.spendsense.R;
 
@@ -103,18 +105,6 @@ public class TransactionAdapter extends RecyclerView.Adapter<TransactionAdapter.
         }
     }
 
-    /**
-     * Updates the transaction list with new data.
-     * Clears the existing transaction list and replaces it with the new list.
-     * Notifies the adapter to refresh the RecyclerView with the updated data.
-     *
-     * @param newTransactions The new list of transactions to be displayed.
-     */
-    public void updateData(List<Transaction> newTransactions) {
-        transactionList.clear();
-        transactionList.addAll(newTransactions);
-        notifyDataSetChanged();
-    }
 
 }
 
