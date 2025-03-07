@@ -54,7 +54,7 @@ public class MainActivity extends Activity {
                 switch (loginResult) {
                     case SUCCESS:
                         Toast.makeText(MainActivity.this, "Login Successful!", Toast.LENGTH_SHORT).show();
-                        Intent intent = new Intent(MainActivity.this, TransactionActivity.class);
+                        Intent intent = new Intent(MainActivity.this, HomepageActivity.class);
                         startActivity(intent);
                         break;
                     case ACC_NOT_FOUND:

@@ -7,6 +7,18 @@
     android:layout_height="match_parent">
 
     <!-- Content Area (where each activity's content will go) -->
+    <ImageButton
+        android:id="@+id/homeButton"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentStart="true"
+        android:src="@drawable/icon_homebutton"
+        android:background="?android:attr/selectableItemBackground"
+        android:contentDescription="Home" />
+
     <LinearLayout
         android:id="@+id/contentFrame"
         android:layout_width="match_parent"

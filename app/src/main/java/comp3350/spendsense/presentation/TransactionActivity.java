@@ -2,7 +2,9 @@ package comp3350.spendsense.presentation;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
+import android.widget.ImageButton;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -33,6 +35,7 @@ public class TransactionActivity extends AppCompatActivity {
     private ITransactionService transactionService;
     private IUserService userService;
     private UUID currentUserID;
+    private ImageButton homeButton;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -42,6 +45,23 @@ public class TransactionActivity extends AppCompatActivity {
         setupBottomNavigation();
         setupTransactionList();
         setupUserAndTransactionServices();
+        setUpHomeButton();
+    }
+    private void setUpHomeButton() {
+        homeButton = findViewById(R.id.homeButton);
+
+        homeButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                // Create an Intent to start the MainActivity (assuming it's your homepage)
+                Intent intent = new Intent(TransactionActivity.this, HomepageActivity.class);
+
+                // Clear the back stack and start the activity as a new task
+                intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(intent);
+
+            }
+        });
     }
 
     private void setupBottomNavigation() {
