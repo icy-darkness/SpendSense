@@ -1,15 +1,11 @@
 package comp3350.spendsense.business;
 
-//import java.util.List; ???
 import java.util.List;
 import java.util.UUID;
 
 import comp3350.spendsense.application.Services;
 import comp3350.spendsense.objects.Goal;
-//import comp3350.spendsense.objects.TransactionType; ???
-import comp3350.spendsense.objects.Transaction;
 import comp3350.spendsense.persistence.IGoalDatabase;
-import comp3350.spendsense.persistence.stubs.GoalStubDatabase;
 
 public class GoalService implements IGoalService{
     private final IGoalDatabase goalDB;
@@ -17,7 +13,7 @@ public class GoalService implements IGoalService{
     /**************************************************
      * Builds an instance of GoaLService
      **************************************************/
-    private GoalService(IGoalDatabase database) {
+    public GoalService(IGoalDatabase database) {
         this.goalDB = database;
     }
 
