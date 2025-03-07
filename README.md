@@ -4,23 +4,23 @@
 ## Tests
 ### Log In Credentials in the database
 
-** User: QuantumWanderer
-** Pass: quantumLeap42!
+**User:** QuantumWanderer
+**Pass:** quantumLeap42!
 
-** User: CodeAlchemist
-** Pass: compileMagic!
+**User:** CodeAlchemist
+**Pass:** compileMagic!
 
-** User: CyberNomad
-** Pass: glitchHacker007
+**User:** CyberNomad
+**Pass:** glitchHacker007
 
-** User: PixelPirate
-** Pass: arrMatey99
+**User:** PixelPirate
+**Pass:** arrMatey99
 
-** User: EchoPhantom
-** Pass: whisperInTheVoid
+**User:** EchoPhantom
+**Pass:** whisperInTheVoid
 
-** User: NeonSamurai
-** Pass: bladeRunner2049
+**User:** NeonSamurai
+**Pass:** bladeRunner2049
 
 ### Switching databases from StubDB to HSQLB or vice versa
 - This involves a line of code from databases, it can be found in the comp3350.spense/application/Services file
