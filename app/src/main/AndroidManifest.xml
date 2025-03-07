@@ -3,6 +3,8 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <application
+        android:largeHeap="true"
+        android:hardwareAccelerated="true"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -30,6 +32,12 @@
         <activity
             android:name=".presentation.DummyActivity"
             />
+        <activity
+            android:name="comp3350.spendsense.presentation.GoalActivity"
+            android:theme="@style/Theme.AppCompat.DayNight.NoActionBar"/>
+
     </application>
+
+
 
 </manifest>
