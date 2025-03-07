@@ -1,15 +1,55 @@
 # A01-G05-Ctrl+Alt+Invest
 
 
+## Tests
+### Log In Credentials in the database
+ In the format of: User, Password
+
+- 'NeonSamurai','bladeRunner2049'
+- 'CodeAlchemist','compileMagic!'
+- 'CyberNomad','glitchHacker007'
+- 'PixelPirate','arrMatey99'
+- 'EchoPhantom','whisperInTheVoid'
+- 'QuantumWanderer','quantumLeap42!'
+
+### Switching databases from StubDB to HSQLB or vice versa
+- This involves a line of code from databases, it can be found in the comp3350.spense/application/Services file
+    - " boolean forProduction ":
+        - if it is true then it uses HSQLDB, 
+        - if it is false then it uses StubDB
+
+## Iteration Documents 
+
+- For the markers:
+    - Iteration 1
+    - [Iteration 2](https://code.cs.umanitoba.ca/comp3350-winter2025/a01-g05-ctrl-alt-invest/-/blob/main/.docs/Iteration2.md)
+
 ## Vision Statement
-SpendSense is a simple and user-friendly personal finance tracker that will help people efficiently manage their finances by helping them track their income, spending and implementing budgets.  
 
-SpendSense provides users many features to help with their finances. With SpendSense users will be able to create, track and manage both saving goals and budgets. It will also provide a way to track and manage many forms of financial exchange, such as income, expenses, debt and recurring bills. SpendSense also offers the ability to manage shared expenses with other trusted users, give summarizations and suggestions of current financial states, as well as representing their data in many different visual forms like graphs and tables to fit the user’s needs, while also giving them many helpful tools to make it easier to use the app like currency conversion, notfications and dark mode.
+Our [Vision Statement](https://code.cs.umanitoba.ca/comp3350-winter2025/a01-g05-ctrl-alt-invest/-/blob/main/.docs/Vision_Statement.md) for Iteration 0
 
-The target audience includes a wide variety of groups: students, avid shoppers, high spenders, and average adults who want to keep track of their finances. SpendSense is an ideal solution for students looking to manage their finances effectively around their tuition, to help maintain a study and life balance. SpendSense will also help avid shoppers and high spenders track all their shopping. SpendSense will also enable adults to organize their expenses such as utility bills and groceries. Whether it’s for daily spending, budgeting, or planning for the future, SpendSense provides a simple yet powerful all-in-one tool for anyone looking to manage their finances easier and better.  
 
-The values and principles of SpendSense is in the financial aid and teaching it provides. SpendSense will provide people with a sense of awareness of their current financial situation so that they may make informed choices to meet their financial goals. SpendSense also supports users through insights into their spending habits and if needed, provide advice to get back on track. All the information is shown in a graph that tracks the progress to give people a simple and easy-to-digest summary in a manner that they would prefer. SpendSense will help reduce users’ stress on finances by tracking the dates of recurring bills as well as managing all their subscription services from one place.  
+## Features
 
-What sets SpendSense apart is its focus on flexibility and inclusivity. Unlike many existing personal finance apps that are designed with the assumption of fixed paychecks, SpendSense can help users with changing income, offering a solution that meets the challenges of financial changes. This feature, combined with a simple and easy-to-use interface, makes SpendSense uniquely positioned to address gaps in the personal finance app market. 
+Feature [List](https://code.cs.umanitoba.ca/comp3350-winter2025/a01-g05-ctrl-alt-invest/-/issues/?sort=closed_at_desc&state=all&label_name%5B%5D=Feature&first_page_size=100)
 
-Success will be defined by noticeable improvements in users’ financial situations. The vision of success for SpendSense can be measured using the following two outcomes. Firstly, by meeting at least 85% of their monthly financial target checklist which they have set for themselves. Second, by a survey targeting user satisfaction and progress that will aim for 80% of users reporting an easier time managing their finances and successfully reaching their goals after the first three months of using the app. SpendSense will be considered a success if it can meet both targets specified above. 
+
+## User Stories
+
+User Story [List](https://code.cs.umanitoba.ca/comp3350-winter2025/a01-g05-ctrl-alt-invest/-/issues/?sort=closed_at_desc&state=all&label_name%5B%5D=User%20Story&first_page_size=100)
+
+
+## Developer Tasks
+
+Developer Task [List](https://code.cs.umanitoba.ca/comp3350-winter2025/a01-g05-ctrl-alt-invest/-/issues/?sort=closed_at_desc&state=all&label_name%5B%5D=Developer%20Task&first_page_size=100)
+
+
+## Architecture
+
+The [Architecture](https://code.cs.umanitoba.ca/comp3350-winter2025/a01-g05-ctrl-alt-invest/-/blob/main/Architecture.md?ref_type=heads) for our project
+
+## Retrospective
+
+- The Retrospective Wiki
+    - [Retrospective1](https://code.cs.umanitoba.ca/comp3350-winter2025/a01-g05-ctrl-alt-invest/-/wikis/Relevant-Documents/Retrospective1)
+
