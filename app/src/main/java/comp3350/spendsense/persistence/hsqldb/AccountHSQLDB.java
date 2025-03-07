@@ -10,6 +10,7 @@ import java.util.UUID;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.ArrayList;
+import android.util.Log;
 
 import comp3350.spendsense.objects.Account;
 import comp3350.spendsense.persistence.IAccountDatabase;
@@ -122,26 +123,20 @@ public class AccountHSQLDB implements IAccountDatabase {
     @Override
     public boolean insertAccount(Account account) {
         boolean inserted = true;
-        final List<Account> accounts = getAllAccounts();
-
-        for(Account acc : accounts){
-            if (acc.getId().equals(account.getId())) {
-                inserted = false;
-                break;
-            }
-        }
 
         if(inserted) {
             try (final Connection c = connection()) {
                 final PreparedStatement st = c.prepareStatement("INSERT INTO accounts VALUES(?, ?, ?, ?, ?)");
 
-                st.setString(1, account.getUsername());
-                st.setString(2, account.getPassword());
-                st.setDouble(3, account.getBalance());
+                st.setString(1, account.getId().toString());
+                st.setString(2, account.getUsername());
+                st.setString(3, account.getPassword());
+                st.setDouble(4, account.getBalance());
                 DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
                 String formattedDate = LocalDateTime.now().format(formatter);
-                st.setString(4, formattedDate);
-                st.setString(5, account.toString());
+                Log.d("FormattedDate", "Formatted Date: " + formattedDate);  // Debugging line
+                st.setString(5, formattedDate);
+
 
                 st.executeUpdate();
 

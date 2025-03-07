@@ -1,5 +1,8 @@
 package comp3350.spendsense.business;
 
+import java.time.LocalDateTime;
+import java.util.UUID;
+
 import comp3350.spendsense.application.Services;
 import comp3350.spendsense.objects.Account;
 import comp3350.spendsense.objects.LogInResult;
@@ -75,5 +78,29 @@ public class UserService implements IUserService{
      **************************************************/
     public boolean isUserLoggedIn() {
         return loggedInUser != null;
+    }
+
+    /**************************************************
+     * Checks if a user already exists in the database
+     *
+     * @param username  The username to check for
+     * @return          True if the username already exists, false otherwise
+     **************************************************/
+    public boolean doesUserExist(String username) {
+        Account account = accountDB.getAccountByUsername(username);
+        return account != null;  // If account is found, return true
+    }
+
+    public boolean createUser(String username, String password) {
+        // Check if the username already exists
+        if (doesUserExist(username)) {
+            return false;  // Username already exists, return false
+        }
+
+        // Create a new account with the current time as createdAt and a balance of 0
+        Account newAccount = new Account(username, password, 0.0, LocalDateTime.now());
+        newAccount.setId(UUID.randomUUID());
+        // Save the new account to the database
+       return accountDB.insertAccount(newAccount);
     }
 }

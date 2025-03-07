@@ -35,6 +35,8 @@ public class MainActivity extends Activity {
         EditText userNameText = findViewById(R.id.username_input);
         EditText passwordText = findViewById(R.id.password_input);
         Button loginButton = findViewById(R.id.login_btn);
+        Button createAccountButton = findViewById(R.id.create_account_btn);
+
 
         // Initialize UserService with a stub database via DI
         userService = UserService.getInstance();
@@ -66,6 +68,38 @@ public class MainActivity extends Activity {
                 }
             }
         });
+
+        createAccountButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                // Retrieve the username and password from EditText
+                String username = userNameText.getText().toString().trim();
+                String password = passwordText.getText().toString().trim();
+
+                // Check if the password is at least 8 characters long
+                if (password.length() < 8) {
+                    Toast.makeText(MainActivity.this, "Password must be at least 8 characters long.", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+
+                // Check if the username already exists
+                if (userService.doesUserExist(username)) {
+                    Toast.makeText(MainActivity.this, "Username already exists. Try a different one.", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+
+                // Attempt to create the user via calling UserService
+                boolean accountCreated = userService.createUser(username, password);
+
+                // Handle account creation result
+                if (accountCreated) {
+                    Toast.makeText(MainActivity.this, "Account created successfully! Use your credentials and click log in now.", Toast.LENGTH_SHORT).show();
+                } else {
+                    Toast.makeText(MainActivity.this, "Failed to create account. Please try again.", Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
+
     }
     private void copyDatabaseToDevice() {
         final String DB_PATH = "db";
