@@ -4,17 +4,13 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.Toast;
-
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-
 import com.google.android.material.bottomnavigation.BottomNavigationView;
-
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
-
 import comp3350.spendsense.R;
 import comp3350.spendsense.business.ITransactionService;
 import comp3350.spendsense.business.IUserService;
@@ -25,6 +21,8 @@ import comp3350.spendsense.objects.TransactionType;
 import comp3350.spendsense.objects.Transaction;
 import comp3350.spendsense.objects.TransactionType;
 
+
+
 public class TransactionActivity extends AppCompatActivity {
 
     protected BottomNavigationView bottomNavigationView;
@@ -34,6 +32,13 @@ public class TransactionActivity extends AppCompatActivity {
     private IUserService userService;
     private UUID currentUserID;
 
+
+    /**
+     * Initializes the activity, sets up UI components, and loads initial transactions.
+     * Ensures a user is logged in before proceeding.
+     *
+     * @param savedInstanceState The saved instance state from a previous configuration.
+     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -44,6 +49,11 @@ public class TransactionActivity extends AppCompatActivity {
         setupUserAndTransactionServices();
     }
 
+
+    /**
+     * Configures the bottom navigation bar and sets up listeners for navigation items.
+     * Clicking on different tabs filters transactions or navigates to the goal activity.
+     */
     private void setupBottomNavigation() {
         bottomNavigationView = findViewById(R.id.bottomNav);
         bottomNavigationView.setSelectedItemId(R.id.nav_income);
@@ -66,6 +76,10 @@ public class TransactionActivity extends AppCompatActivity {
         });
     }
 
+
+    /**
+     * Sets up the RecyclerView for displaying transactions and initializes buttons for adding and deleting transactions.
+     */
     private void setupTransactionList() {
         recyclerView = findViewById(R.id.recyclerViewTransactions);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
@@ -81,6 +95,10 @@ public class TransactionActivity extends AppCompatActivity {
         deleteTransactionButton.setOnClickListener(v -> deleteNewTransaction());
     }
 
+
+    /**
+     * Sets up the RecyclerView for displaying transactions and initializes buttons for adding and deleting transactions.
+     */
     private void setupUserAndTransactionServices() {
         userService = UserService.getInstance();
         transactionService = TransactionService.getInstance();
@@ -93,6 +111,13 @@ public class TransactionActivity extends AppCompatActivity {
             finish();
         }
     }
+
+
+    /**
+     * Filters transactions based on the specified type and updates the RecyclerView.
+     *
+     * @param type The type of transaction to filter (INCOME or EXPENSE).
+     */
     private void filterTransaction(String type)
     {
         List<Transaction> transactionList = transactionService.getAccTransByType(currentUserID, type);
@@ -100,6 +125,10 @@ public class TransactionActivity extends AppCompatActivity {
         recyclerView.setAdapter(transactionAdapter);
     }
 
+
+    /**
+     * Retrieves all transactions for the logged-in user and updates the RecyclerView.
+     */
     private void allTransactionList() {
         List<Transaction> transactionList = transactionService.getAccountTrans(currentUserID);
         transactionAdapter = new TransactionAdapter(transactionList);

@@ -9,20 +9,20 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
-
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.InputStreamReader;
-
 import comp3350.spendsense.R;
 import comp3350.spendsense.business.UserService;
 import comp3350.spendsense.objects.LogInResult;
 import comp3350.spendsense.application.Main;
 
+
 public class MainActivity extends Activity {
     // Handles user authentication
     private UserService userService;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -101,6 +101,8 @@ public class MainActivity extends Activity {
         });
 
     }
+
+
     private void copyDatabaseToDevice() {
         final String DB_PATH = "db";
 

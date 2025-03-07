@@ -102,6 +102,14 @@ public class TransactionAdapter extends RecyclerView.Adapter<TransactionAdapter.
             tvDescription = itemView.findViewById(R.id.tvDescription);
         }
     }
+
+    /**
+     * Updates the transaction list with new data.
+     * Clears the existing transaction list and replaces it with the new list.
+     * Notifies the adapter to refresh the RecyclerView with the updated data.
+     *
+     * @param newTransactions The new list of transactions to be displayed.
+     */
     public void updateData(List<Transaction> newTransactions) {
         transactionList.clear();
         transactionList.addAll(newTransactions);
