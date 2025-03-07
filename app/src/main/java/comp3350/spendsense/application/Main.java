@@ -3,6 +3,11 @@ package comp3350.spendsense.application;
 public class Main {
     private static String dbName ="SpendSense";
 
+    /**************************************************
+     * Sets the DBPathName to name
+     *
+     * @param name new path name
+     **************************************************/
     public static void setDBPathName(final String name) {
         try {
             Class.forName("org.hsqldb.jdbcDriver").newInstance();
@@ -12,6 +17,11 @@ public class Main {
         dbName = name;
     }
 
+    /**************************************************
+     * Gets the DBPathName to name
+     *
+     * @retrun path name
+     **************************************************/
     public static String getDBPathName() {
         return dbName;
     }

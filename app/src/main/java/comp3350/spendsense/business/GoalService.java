@@ -28,18 +28,47 @@ public class GoalService implements IGoalService{
         }
         return inst;
     }
+
+    /**************************************************
+     * This method is used to add a goal
+     *
+     * @param goal  The goal to insert into the database
+     * @return          True if the goal inserted already exists, false otherwise
+     **************************************************/
     @Override
     public boolean addGoal(Goal goal) {
         return goalDB.insertGoal(goal);
     }
+
+    /**************************************************
+     * This method is used to delete a goal
+     *
+     * @param goalID  The goalID to delete into the database
+     * @return          True if the goal deleted already exists, false otherwise
+     **************************************************/
     @Override
     public boolean deleteGoal(UUID goalID) {
         return goalDB.deleteGoal(goalID);
     }
+
+    /**************************************************
+     * Gets all the goals for a specific user
+     *
+     * @param accountID The user for which we need the goals
+     * @return          List of goals if successful, null otherwise
+     **************************************************/
     @Override
     public List<Goal> getAccountGoals(UUID accountID) {
         return goalDB.getGoalsByAccount(accountID);
     }
+
+    /**************************************************
+     * Updates the current amount in a goal
+     *
+     * @param goalID  The goalID to update
+     * @param amount  The new amount to be updated
+     * @return          True if amount updated, false otherwise
+     **************************************************/
     @Override
     public boolean updateCurrentAmount(UUID goalID, double amount)
     {
@@ -51,12 +80,17 @@ public class GoalService implements IGoalService{
             search.setCurrentAmount(amount);
             result = true;
         }
-        else{
-            // message about no goal???
-        }
 
         return result;
     }
+
+    /**************************************************
+     * Updates the final amount in a goal
+     *
+     * @param goalID  The goalID to update
+     * @param amount  The amount to be updated
+     * @return        True if amount updated, false otherwise
+     **************************************************/
     @Override
     public boolean updateFinalGoalAmount(UUID goalID, double amount)
     {
@@ -64,21 +98,22 @@ public class GoalService implements IGoalService{
 
         boolean result = false;
 
-        if (amount >= 0){
-            if(search != null){
+        if (amount >= 0) {
+            if (search != null) {
                 search.setTargetAmount(amount);
                 result = true;
             }
-            else{
-                // message about no goal???
-            }
-        }
-        else{
-            // message about invalid goal???
         }
 
         return result;
     }
+
+    /**************************************************
+     * Used to check whether a goal has been achieved
+     *
+     * @param goalID  The goal to check
+     * @return          True if goal, false otherwise
+     **************************************************/
     @Override
     public boolean isGoalAchieved(UUID goalID)
     {
@@ -89,8 +124,6 @@ public class GoalService implements IGoalService{
 
         if(search != null) {
             result = search.getCurrentAmount() >= search.getTargetAmount();
-        } else {
-            // message about no goal???
         }
 
         return result;

@@ -7,7 +7,6 @@ import comp3350.spendsense.application.Services;
 import comp3350.spendsense.objects.Account;
 import comp3350.spendsense.objects.LogInResult;
 import comp3350.spendsense.persistence.IAccountDatabase;
-import comp3350.spendsense.persistence.ITransactionDatabase;
 
 public class UserService implements IUserService{
     // Database for account details
@@ -18,7 +17,7 @@ public class UserService implements IUserService{
     /**************************************************
      * Builds an instance of UserService
      *
-//   * @param database  The database to use for authentication
+     * @param database  The database to use for authentication
      **************************************************/
     public UserService(IAccountDatabase database)
     {
@@ -91,6 +90,13 @@ public class UserService implements IUserService{
         return account != null;  // If account is found, return true
     }
 
+    /**************************************************
+     * Creates a new account
+     *
+     * @param username  The username for the new account
+     * @param password  The password for the new account
+     * @return          True if account created successfully, false otherwise
+     **************************************************/
     public boolean createUser(String username, String password) {
         // Check if the username already exists
         if (doesUserExist(username)) {

@@ -4,7 +4,6 @@ import java.util.List;
 import java.util.UUID;
 
 import comp3350.spendsense.objects.Goal;
-import comp3350.spendsense.objects.Transaction;
 
 public interface IGoalService {
     static GoalService getInstance() { return GoalService.getInstance(); }

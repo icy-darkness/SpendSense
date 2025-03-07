@@ -1,7 +1,6 @@
 package comp3350.spendsense.objects;
 
 // Import Packages
-
 import java.util.UUID;
 import java.time.LocalDateTime;
 
@@ -30,6 +29,7 @@ public class Goal {
         this.deadline = deadline;
     }
 
+    /*Setter method to set goal ID */
     public void setId(UUID id) {
         if (this.id == null)
             this.id = id;
@@ -67,10 +67,12 @@ public class Goal {
         this.currentAmount = amount;
     }
 
+    /* Getter method to get name */
     public String getName() {
         return this.name;
     }
 
+    /*Getter method to get deadline */
     public LocalDateTime getDeadline() {
         return this.deadline;
     }

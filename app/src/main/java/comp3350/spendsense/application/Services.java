@@ -3,9 +3,11 @@ package comp3350.spendsense.application;
 import comp3350.spendsense.persistence.IAccountDatabase;
 import comp3350.spendsense.persistence.IGoalDatabase;
 import comp3350.spendsense.persistence.ITransactionDatabase;
+
 import comp3350.spendsense.persistence.hsqldb.AccountHSQLDB;
 import comp3350.spendsense.persistence.hsqldb.GoalHSQLDB;
 import comp3350.spendsense.persistence.hsqldb.TransactionHSQLDB;
+
 import comp3350.spendsense.persistence.stubs.AccountStubDatabase;
 import comp3350.spendsense.persistence.stubs.GoalStubDatabase;
 import comp3350.spendsense.persistence.stubs.TransactionStubDatabase;
@@ -14,8 +16,11 @@ public class Services {
     private static IAccountDatabase accountsDB = null;
     private static ITransactionDatabase transactionDB = null;
     private static IGoalDatabase goalDB = null;
-    private static boolean forProduction = true;
+    private static boolean forProduction = true; //Change to true to use HSQLDB, otherwise false for stubDB
 
+    /**************************************************
+     * Gets and initializes the accounts database
+     **************************************************/
     public static synchronized IAccountDatabase getAccountDatabase()
     {
         if (accountsDB == null) {
@@ -28,6 +33,9 @@ public class Services {
         return accountsDB;
     }
 
+    /**************************************************
+     * Gets and initializes the transactions database
+     **************************************************/
     public static synchronized ITransactionDatabase getTransactionDatabase()
     {
         if (transactionDB == null) {
@@ -40,6 +48,9 @@ public class Services {
         return transactionDB;
     }
 
+    /**************************************************
+     * Gets and initializes the goals database
+     **************************************************/
     public static synchronized IGoalDatabase getGoalDatabase()
     {
         if (goalDB == null) {

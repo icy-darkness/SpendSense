@@ -111,41 +111,6 @@ public class TransactionHSQLDB implements ITransactionDatabase {
         }
     }
 
-
-    @Override
-    //TODO:Finish
-    public List<Transaction> getTransactionsByCategory(UUID accountId, String category) {
-        return Collections.emptyList();
-    }
-
-    @Override
-    public Transaction getTransactionById(UUID transactionId) {
-        Transaction transaction;
-
-        try {
-            final PreparedStatement st = persistentConnection.prepareStatement("SELECT * FROM transactions WHERE transaction_id=?");
-            st.setString(1, transactionId.toString());
-
-            final ResultSet rs = st.executeQuery();
-            if(rs.next()){
-                transaction = fromResultSet(rs);
-            }else{
-                //Does not exist
-                transaction = null;
-            }
-
-            rs.close();
-            st.close();
-
-        }
-        catch (SQLException e)
-        {
-            e.printStackTrace();
-            transaction = null;
-        }
-        return transaction;
-    }
-
     @Override
     public boolean insertTransaction(Transaction transaction) {
         boolean inserted = false;

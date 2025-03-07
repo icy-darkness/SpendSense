@@ -38,6 +38,7 @@ public class Account {
     /* Getter method to retrieve userID */
     public UUID getId() { return id;}
 
+    /*Setter method to set userID */
     public void setId(UUID id) {
         if (this.id == null)
             this.id = id;

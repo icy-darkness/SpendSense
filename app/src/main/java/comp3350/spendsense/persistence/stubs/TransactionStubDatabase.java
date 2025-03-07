@@ -70,26 +70,6 @@ public class TransactionStubDatabase implements ITransactionDatabase {
     }
 
     /************************************************************
-     * Gets a list of transactions of a certain type associated with the account
-     *
-     * @param accountId Account the transactions are associated with
-     * @param category  Category of the transactions to look for
-     * @return          A list of the transactions of that category for the account
-     ************************************************************/
-    @Override
-    public List<Transaction> getTransactionsByCategory(UUID accountId, String category) {
-        List<Transaction> accTrans = new ArrayList<>();
-
-        // Iterate through all transactions to find the ones with the category and account
-        for (Transaction transaction : transactions)
-            if(transaction.getAccountID().equals(accountId) && transaction.getCategory().equalsIgnoreCase(category))
-                accTrans.add(transaction);
-
-        // Returns the list of transactions
-        return accTrans;
-    }
-
-    /************************************************************
      * Get the transactions for a certain transaction type
      *
      * @param accountId    The id of the transaction to look for
@@ -117,22 +97,6 @@ public class TransactionStubDatabase implements ITransactionDatabase {
         return accTrans;
     }
 
-    /************************************************************
-     * Get the transaction as specified by its id
-     *
-     * @param id    The id of the transaction to look for
-     * @return      The transaction if found, null otherwise
-     ************************************************************/
-    @Override
-    public Transaction getTransactionById(UUID id) {
-        // Iterate through all transactions until the specified transaction is found
-        for (Transaction transaction : transactions)
-            if (transaction.getTransactionId().equals(id))
-                return transaction;
-
-        // Return null if transaction is not found
-        return null;
-    }
 
     /************************************************************
      * Inserts a new transaction into list of transactions

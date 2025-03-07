@@ -61,6 +61,13 @@ public class TransactionService implements ITransactionService {
         return transactionDB.getTransactionsByAccount(accountID);
     }
 
+    /**************************************************
+     * Returns a list of transactions based on the type(INCOME or EXPENSE)
+     *
+     * @param accountID  account we want the transactions from
+     * @param type      transaction type we want to get
+     * @return          list of transactions by type if successful, null otherwise
+     **************************************************/
     @Override
     public List<Transaction> getAccTransByType(UUID accountID, String type)
     {

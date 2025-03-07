@@ -35,6 +35,7 @@ public class Transaction {
         this.description = description;
     }
 
+    /*Setter method to set transaction ID */
     public void setId(UUID id) {
         if (this.id == null)
             this.id = id;

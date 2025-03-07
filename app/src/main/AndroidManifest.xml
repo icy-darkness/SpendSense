@@ -30,9 +30,6 @@
             android:theme="@style/Theme.AppCompat.DayNight.NoActionBar"
         />
         <activity
-            android:name=".presentation.DummyActivity"
-            />
-        <activity
             android:name="comp3350.spendsense.presentation.GoalActivity"
             android:theme="@style/Theme.AppCompat.DayNight.NoActionBar"/>
 
