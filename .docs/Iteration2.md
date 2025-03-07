@@ -22,14 +22,4 @@
 - Create Unique Account
 
 
-## Tests
-### Log In Credentials in the database
- In the format of: User, Password
-
-- 'NeonSamurai','bladeRunner2049'
-- 'CodeAlchemist','compileMagic!'
-- 'CyberNomad','glitchHacker007'
-- 'PixelPirate','arrMatey99'
-- 'EchoPhantom','whisperInTheVoid'
-- 'QuantumWanderer','quantumLeap42!'
 
