@@ -18,8 +18,8 @@ public class GoalService implements IGoalService{
     /**************************************************
      * Builds an instance of GoaLService
      **************************************************/
-    private GoalService() {
-        this.goalDB = new GoalStubDatabase();
+    private GoalService(IGoalDatabase database) {
+        this.goalDB = database;
     }
 
     /**************************************************
@@ -29,7 +29,7 @@ public class GoalService implements IGoalService{
      **************************************************/
     public static GoalService getInstance(){
         if(inst == null){
-            inst = new GoalService();
+            inst = new GoalService(Services.getGoalDatabase(true));
         }
         return inst;
     }
@@ -56,9 +56,6 @@ public class GoalService implements IGoalService{
             search.setCurrentAmount(amount);
             result = true;
         }
-        else{
-            // message about no goal???
-        }
 
         return result;
     }
@@ -74,13 +71,8 @@ public class GoalService implements IGoalService{
                 search.setTargetAmount(amount);
                 result = true;
             }
-            else{
-                // message about no goal???
-            }
         }
-        else{
-            // message about invalid goal???
-        }
+        //all invalid goal updates will require 0 >
 
         return result;
     }
@@ -94,11 +86,7 @@ public class GoalService implements IGoalService{
 
         if(search != null) {
             result = search.getCurrentAmount() >= search.getTargetAmount();
-        } else {
-            // message about no goal???
         }
-
         return result;
     }
-
 }
