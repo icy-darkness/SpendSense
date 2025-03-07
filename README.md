@@ -1,5 +1,23 @@
 # A01-G05-Ctrl+Alt+Invest
 
+
+## Tests
+### Log In Credentials in the database
+ In the format of: User, Password
+
+- 'NeonSamurai','bladeRunner2049'
+- 'CodeAlchemist','compileMagic!'
+- 'CyberNomad','glitchHacker007'
+- 'PixelPirate','arrMatey99'
+- 'EchoPhantom','whisperInTheVoid'
+- 'QuantumWanderer','quantumLeap42!'
+
+### Switching databases from StubDB to HSQLB or vice versa
+- This involves a line of code from databases, it can be found in the comp3350.spense/application/Services file
+    - " boolean forProduction ":
+        - if it is true then it uses HSQLDB, 
+        - if it is false then it uses StubDB
+
 ## Iteration Documents 
 
 - For the markers:
