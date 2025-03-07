@@ -1,26 +1,26 @@
-#Iteration 2
+# Iteration 2
 
-##Finished
+## Finished
 
-###Developer Tasks
+### Developer Tasks
 Saving Goal Page
 Saving Goal Page messages
 Create GoalsHSQLDB
 Set Up TransactionHSQLDB for Income/Expenses
 Expense Tracking
 
-###Features
+### Features
 Create Account
 Expense Tracking
 Saving Goal
 
-###User Stories
+### User Stories
 Create Multiple Saving Goals
 Create Saving Goals
 Create Unique Account
 
-##Tests
-###Log In Credentials in the database
+## Tests
+### Log In Credentials in the database
 In the format of: User, Password
 'NeonSamurai','bladeRunner2049'
 'CodeAlchemist','compileMagic!'
