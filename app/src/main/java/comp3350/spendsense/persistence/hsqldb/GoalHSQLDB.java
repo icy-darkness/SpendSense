@@ -93,7 +93,7 @@ public class GoalHSQLDB implements IGoalDatabase {
         Goal goal;
 
         try {
-            final PreparedStatement st = persistentConnection.prepareStatement("SELECT * FROM goals WHERE transaction_id=?");
+            final PreparedStatement st = persistentConnection.prepareStatement("SELECT * FROM goals WHERE account_id=?");
             st.setString(1, goalId.toString());
 
             final ResultSet rs = st.executeQuery();

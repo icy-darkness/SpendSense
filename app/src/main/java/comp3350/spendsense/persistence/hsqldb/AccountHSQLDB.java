@@ -172,7 +172,7 @@ public class AccountHSQLDB implements IAccountDatabase {
                 st.setDouble(4, account.getBalance());
                 DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
                 String formattedDate = LocalDateTime.now().format(formatter);
-                Log.d("FormattedDate", "Formatted Date: " + formattedDate);  // Debugging line
+                //Log.d("FormattedDate", "Formatted Date: " + formattedDate);  // Debugging line
                 st.setString(5, formattedDate);
 
 

@@ -10,8 +10,5 @@ public interface IGoalService {
     boolean addGoal(Goal goal);
     boolean deleteGoal(UUID goalID);
     List<Goal> getAccountGoals(UUID accountID);
-    boolean updateCurrentAmount(UUID goalID, double amount);
-    boolean updateFinalGoalAmount(UUID goalID, double amount);
-    boolean isGoalAchieved(UUID goalID);
 
 }

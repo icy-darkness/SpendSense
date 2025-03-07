@@ -64,42 +64,4 @@ public class GoalServiceTest {
         List<Goal> goals = goalService.getAccountGoals(accountId);
         assertEquals(2, goals.size());
     }
-
-    @Test
-    public void testUpdateCurrentAmount() {
-        goalService.addGoal(testGoal1);
-
-        boolean updated = goalService.updateCurrentAmount(testGoal1.getGoalID(), 1200.00);
-        assertTrue(updated);
-
-        List<Goal> goals = goalService.getAccountGoals(accountId);
-        assertEquals(1200.00, goals.get(0).getCurrentAmount(), 0.01);
-    }
-
-    @Test
-    public void testUpdateFinalGoalAmount() {
-        goalService.addGoal(testGoal1);
-
-        boolean updated = goalService.updateFinalGoalAmount(testGoal1.getGoalID(), 6000.00);
-        assertTrue(updated);
-
-        List<Goal> goals = goalService.getAccountGoals(accountId);
-        assertEquals(6000.00, goals.get(0).getTargetAmount(), 0.01);
-    }
-
-    @Test
-    public void testIsGoalAchieved_False() {
-        goalService.addGoal(testGoal1);
-        boolean achieved = goalService.isGoalAchieved(testGoal1.getGoalID());
-        assertFalse(achieved);
-    }
-
-    @Test
-    public void testIsGoalAchieved_True() {
-        goalService.addGoal(testGoal1);
-        goalService.updateCurrentAmount(testGoal1.getGoalID(), 5000.00);
-
-        boolean achieved = goalService.isGoalAchieved(testGoal1.getGoalID());
-        assertTrue(achieved);
-    }
 }
