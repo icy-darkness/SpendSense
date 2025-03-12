@@ -1,4 +1,4 @@
-package comp3350.spendsense.objects;
+package comp3350.spendsense.objects.enums;
 
 /************************************************************
  * enum LogInResult is used to provide statuses for login

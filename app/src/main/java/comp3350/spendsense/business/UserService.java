@@ -5,7 +5,7 @@ import java.util.UUID;
 
 import comp3350.spendsense.application.Services;
 import comp3350.spendsense.objects.Account;
-import comp3350.spendsense.objects.LogInResult;
+import comp3350.spendsense.objects.enums.LogInResult;
 import comp3350.spendsense.persistence.IAccountDatabase;
 
 public class UserService implements IUserService{

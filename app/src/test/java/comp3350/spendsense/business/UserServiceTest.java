@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 import java.util.UUID;
 
 import comp3350.spendsense.objects.Account;
-import comp3350.spendsense.objects.LogInResult;
+import comp3350.spendsense.objects.enums.LogInResult;
 import comp3350.spendsense.persistence.stubs.AccountStubDatabase;
 
 public class UserServiceTest {

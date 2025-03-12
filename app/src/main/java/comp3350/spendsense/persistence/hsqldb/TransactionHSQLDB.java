@@ -8,12 +8,11 @@ import java.sql.SQLException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
 
 import comp3350.spendsense.objects.Transaction;
-import comp3350.spendsense.objects.TransactionType;
+import comp3350.spendsense.objects.enums.TransactionType;
 import comp3350.spendsense.persistence.ITransactionDatabase;
 
 public class TransactionHSQLDB implements ITransactionDatabase {

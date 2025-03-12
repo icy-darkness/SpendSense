@@ -5,7 +5,7 @@ package comp3350.spendsense.objects;
 import java.util.UUID;
 import java.time.LocalDateTime;
 
-import comp3350.spendsense.objects.TransactionType;
+import comp3350.spendsense.objects.enums.TransactionType;
 
 public class Transaction {
     private UUID id;

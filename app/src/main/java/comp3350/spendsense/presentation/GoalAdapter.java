@@ -63,7 +63,7 @@ public class GoalAdapter extends RecyclerView.Adapter<GoalAdapter.GoalViewHolder
 
         ZonedDateTime zonedDateTime = localDateTime.atZone(ZoneId.systemDefault());
         Date date = Date.from(zonedDateTime.toInstant());
-        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault());
+        SimpleDateFormat sdf = new SimpleDateFormat(StringLiteralsPresentation.DATE_FORMAT, Locale.getDefault());
         String formattedDate = sdf.format(date);
 
         holder.tvDeadline.setText(context.getString(R.string.date_label, formattedDate));

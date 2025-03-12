@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.UUID;
 
 import comp3350.spendsense.objects.Transaction;
-import comp3350.spendsense.objects.TransactionType;
+import comp3350.spendsense.objects.enums.TransactionType;
 import comp3350.spendsense.persistence.ITransactionDatabase;
 
 public class TransactionStubDatabase implements ITransactionDatabase {

@@ -15,7 +15,7 @@ import comp3350.spendsense.business.UserService;
 import comp3350.spendsense.objects.Account;
 import comp3350.spendsense.persistence.IAccountDatabase;
 import comp3350.spendsense.persistence.hsqldb.AccountHSQLDB;
-import comp3350.spendsense.objects.LogInResult;
+import comp3350.spendsense.objects.enums.LogInResult;
 
 public class AccountIntegration {
     private IAccountDatabase accountDatabase;

@@ -17,7 +17,7 @@ import java.io.InputStreamReader;
 
 import comp3350.spendsense.R;
 import comp3350.spendsense.business.UserService;
-import comp3350.spendsense.objects.LogInResult;
+import comp3350.spendsense.objects.enums.LogInResult;
 import comp3350.spendsense.application.Main;
 
 
@@ -57,15 +57,16 @@ public class MainActivity extends Activity {
                 // Handle login result and tell the user the outcome
                 switch (loginResult) {
                     case SUCCESS:
-                        Toast.makeText(MainActivity.this, "Login Successful!", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(MainActivity.this, StringLiteralsPresentation.LOGIN_SUCCESS, Toast.LENGTH_SHORT).show();
                         Intent intent = new Intent(MainActivity.this, TransactionActivity.class);
+                        intent.putExtra(StringLiteralsPresentation.TRANSACTION, StringLiteralsPresentation.INCOME);
                         startActivity(intent);
                         break;
                     case ACC_NOT_FOUND:
-                        Toast.makeText(MainActivity.this, "No account found with that username.", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(MainActivity.this, StringLiteralsPresentation.NO_ACCOUNT, Toast.LENGTH_SHORT).show();
                         break;
                     case WRONG_PASSWORD:
-                        Toast.makeText(MainActivity.this, "Password is incorrect, try again.", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(MainActivity.this, StringLiteralsPresentation.INCORRECT_PASSWORD, Toast.LENGTH_SHORT).show();
                         break;
                 }
             }
@@ -80,13 +81,13 @@ public class MainActivity extends Activity {
 
                 // Check if the password is at least 8 characters long
                 if (password.length() < 8) {
-                    Toast.makeText(MainActivity.this, "Password must be at least 8 characters long.", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(MainActivity.this, StringLiteralsPresentation.PASSWORD_LENGTH, Toast.LENGTH_SHORT).show();
                     return;
                 }
 
                 // Check if the username already exists
                 if (userService.doesUserExist(username)) {
-                    Toast.makeText(MainActivity.this, "Username already exists. Try a different one.", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(MainActivity.this, StringLiteralsPresentation.USER_EXISTS, Toast.LENGTH_SHORT).show();
                     return;
                 }
 
@@ -95,21 +96,20 @@ public class MainActivity extends Activity {
 
                 // Handle account creation result
                 if (accountCreated) {
-                    Toast.makeText(MainActivity.this, "Account created successfully! Use your credentials and click log in now.", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(MainActivity.this, StringLiteralsPresentation.ACCOUNT_SUCCESS, Toast.LENGTH_SHORT).show();
                 } else {
-                    Toast.makeText(MainActivity.this, "Failed to create account. Please try again.", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(MainActivity.this, StringLiteralsPresentation.ACCOUNT_FAIL, Toast.LENGTH_SHORT).show();
                 }
             }
         });
 
     }
 
-
     /**
      * Copies the database to the device
      */
     private void copyDatabaseToDevice() {
-        final String DB_PATH = "db";
+        final String DB_PATH = StringLiteralsPresentation.DB_PATH;
 
         String[] assetNames;
         Context context = getApplicationContext();
@@ -120,15 +120,15 @@ public class MainActivity extends Activity {
 
             assetNames = assetManager.list(DB_PATH);
             for (int i = 0; i < assetNames.length; i++) {
-                assetNames[i] = DB_PATH + "/" + assetNames[i];
+                assetNames[i] = DB_PATH + StringLiteralsPresentation.FORWARD_SLASH + assetNames[i];
             }
 
             copyAssetsToDirectory(assetNames, dataDirectory);
 
-            Main.setDBPathName(dataDirectory.toString() + "/" + Main.getDBPathName());
+            Main.setDBPathName(dataDirectory.toString() + StringLiteralsPresentation.FORWARD_SLASH + Main.getDBPathName());
 
         } catch (final IOException ioe) {
-            System.out.println("Error");
+            System.out.println(StringLiteralsPresentation.ASSETS_FAIL);
         }
     }
 
@@ -139,8 +139,8 @@ public class MainActivity extends Activity {
         AssetManager assetManager = getAssets();
 
         for (String asset : assets) {
-            String[] components = asset.split("/");
-            String copyPath = directory.toString() + "/" + components[components.length - 1];
+            String[] components = asset.split(StringLiteralsPresentation.FORWARD_SLASH);
+            String copyPath = directory.toString() + StringLiteralsPresentation.FORWARD_SLASH + components[components.length - 1];
 
             char[] buffer = new char[1024];
             int count;

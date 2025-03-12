@@ -1,4 +1,4 @@
-package comp3350.spendsense.objects;
+package comp3350.spendsense.objects.enums;
 
 /************************************************************
  * Enum that represents the type of a financial transaction

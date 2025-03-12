@@ -12,7 +12,7 @@ import java.util.UUID;
 
 import comp3350.spendsense.business.TransactionService;
 import comp3350.spendsense.objects.Transaction;
-import comp3350.spendsense.objects.TransactionType;
+import comp3350.spendsense.objects.enums.TransactionType;
 import comp3350.spendsense.persistence.ITransactionDatabase;
 import comp3350.spendsense.persistence.hsqldb.TransactionHSQLDB;
 

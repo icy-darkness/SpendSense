@@ -46,11 +46,15 @@ public class GoalActivity extends AppCompatActivity {
             int itemId = item.getItemId();
             if (itemId == R.id.nav_income) {
                 // Navigate to the Income/Transactions page
-                startActivity(new Intent(GoalActivity.this, TransactionActivity.class));
+                Intent intent = new Intent(GoalActivity.this, TransactionActivity.class);
+                intent.putExtra(StringLiteralsPresentation.TRANSACTION, StringLiteralsPresentation.INCOME);
+                startActivity(intent);
                 return true;
             } else if (itemId == R.id.nav_expense) {
                 // Navigate to the Expense page if available (or handle accordingly)
-                startActivity(new Intent(GoalActivity.this, TransactionActivity.class));
+                Intent intent = new Intent(GoalActivity.this, TransactionActivity.class);
+                intent.putExtra(StringLiteralsPresentation.TRANSACTION, StringLiteralsPresentation.EXPENSE);
+                startActivity(intent);
                 return true;
             } else if (itemId == R.id.nav_goals) {
                 // You are already in the Goals tab; you can refresh if needed
@@ -91,7 +95,7 @@ public class GoalActivity extends AppCompatActivity {
             currentUserID = userService.getLoggedInUser().getId();
             allGoalList();
         } else {
-            Toast.makeText(this, "No user logged in!", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, StringLiteralsPresentation.NO_USER, Toast.LENGTH_SHORT).show();
             finish();
         }
     }

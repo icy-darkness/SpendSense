@@ -20,7 +20,7 @@ import comp3350.spendsense.business.ITransactionService;
 import comp3350.spendsense.business.IUserService;
 import comp3350.spendsense.business.TransactionService;
 import comp3350.spendsense.business.UserService;
-import comp3350.spendsense.objects.TransactionType;
+import comp3350.spendsense.objects.enums.TransactionType;
 import comp3350.spendsense.objects.Transaction;
 
 public class TransactionActivity extends AppCompatActivity {
@@ -44,9 +44,12 @@ public class TransactionActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_transaction_list);
 
-        setupBottomNavigation();
+        Intent intent = getIntent();
+        String trans = intent.getStringExtra(StringLiteralsPresentation.TRANSACTION);
+
+        setupBottomNavigation(trans);
         setupTransactionList();
-        setupUserAndTransactionServices();
+        setupUserAndTransactionServices(trans);
     }
 
 
@@ -54,17 +57,22 @@ public class TransactionActivity extends AppCompatActivity {
      * Configures the bottom navigation bar and sets up listeners for navigation items.
      * Clicking on different tabs filters transactions or navigates to the goal activity.
      */
-    private void setupBottomNavigation() {
+    private void setupBottomNavigation(String trans) {
         bottomNavigationView = findViewById(R.id.bottomNav);
-        bottomNavigationView.setSelectedItemId(R.id.nav_income);
+        if(trans.equals(StringLiteralsPresentation.INCOME)){
+            bottomNavigationView.setSelectedItemId(R.id.nav_income);
+        }else{
+            bottomNavigationView.setSelectedItemId(R.id.nav_expense);
+        }
+
         bottomNavigationView.setOnItemSelectedListener(item -> {
             int itemId = item.getItemId();
             if (itemId == R.id.nav_income)
             {
-                filterTransaction("INCOME");
+                filterTransaction(StringLiteralsPresentation.INC);
                 return true;
             } else if (itemId == R.id.nav_expense) {
-                filterTransaction("EXPENSE");
+                filterTransaction(StringLiteralsPresentation.EXP);
                 return true;
             } else if (itemId == R.id.nav_goals) {
                 Intent intent = new Intent(TransactionActivity.this, GoalActivity.class);
@@ -99,15 +107,19 @@ public class TransactionActivity extends AppCompatActivity {
     /**
      * Sets up the RecyclerView for displaying transactions and initializes buttons for adding and deleting transactions.
      */
-    private void setupUserAndTransactionServices() {
+    private void setupUserAndTransactionServices(String trans) {
         userService = UserService.getInstance();
         transactionService = TransactionService.getInstance();
 
         if (userService.isUserLoggedIn()) {
             currentUserID = userService.getLoggedInUser().getId();
-            filterTransaction("INCOME");
+            if(trans.equals(StringLiteralsPresentation.INCOME)){
+                filterTransaction(StringLiteralsPresentation.INC);
+            }else{
+                filterTransaction(StringLiteralsPresentation.EXP);
+            }
         } else {
-            Toast.makeText(this, "No user logged in!", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, StringLiteralsPresentation.NO_USER, Toast.LENGTH_SHORT).show();
             finish();
         }
     }

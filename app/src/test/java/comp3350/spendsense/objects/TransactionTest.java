@@ -6,6 +6,8 @@ import static org.junit.Assert.*;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
+import comp3350.spendsense.objects.enums.TransactionType;
+
 public class TransactionTest {
     @Test
     public void testTransaction(){

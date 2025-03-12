@@ -1,0 +1,24 @@
+package comp3350.spendsense.presentation;
+
+public class StringLiteralsPresentation {
+
+    public static final String INCOME = "Income";
+    public static final String EXPENSE = "Expense";
+    public static final String TRANSACTION = "Transaction";
+    public static final String NO_USER = "No user logged in!";
+    public static final String DATE_FORMAT = "yyyy-MM-dd HH:mm";
+    public static final String INC = "INCOME";
+    public static final String EXP = "EXPENSE";
+    public static final String NO_ACCOUNT = "No account found with that username.";
+    public static final String INCORRECT_PASSWORD = "Password is incorrect, try again.";
+    public static final String LOGIN_SUCCESS = "Login Successful!";
+    public static final String PASSWORD_LENGTH = "Password must be at least 8 characters long.";
+    public static final String USER_EXISTS = "Username already exists. Try a different one.";
+    public static final String ACCOUNT_SUCCESS = "Account created successfully! Use your credentials and click log in now.";
+    public static final String ACCOUNT_FAIL = "Failed to create account. Please try again.";
+    public static final String DB_PATH = "db";
+    public static final String FORWARD_SLASH = "/";
+    public static final String ASSETS_FAIL = "Failed to copy assets";
+
+
+}
