@@ -144,39 +144,8 @@ public class TransactionActivity extends AppCompatActivity {
      * Displays a success or failure message based on the operation result.
      */
     private void addNewTransaction() {
-        TransactionType type;
-        int selectedItemID = bottomNavigationView.getSelectedItemId();
-        String desc = "";
-        int amount = 0;
-        String category = "";
-
-        if (selectedItemID == R.id.nav_expense) {
-            type = TransactionType.EXPENSE;
-            desc = "Bought a gift card for girlfriend";
-            amount = 50;
-            category = "Misc Spending";
-        } else {
-            type = TransactionType.INCOME;
-            desc = "Income from job";
-            amount = 450;
-            category = "Salary";
-        }
-        Transaction newTransaction = new Transaction(
-                currentUserID,
-                category,
-                amount,
-                type,
-                LocalDateTime.now(),
-                desc
-        );
-        newTransaction.setId(UUID.randomUUID());
-
-        if (transactionService.addTransaction(newTransaction)) {
-            Toast.makeText(this, "Transaction Added!", Toast.LENGTH_SHORT).show();
-            filterTransaction(type.name());
-        } else {
-            Toast.makeText(this, "Failed to add transaction!", Toast.LENGTH_SHORT).show();
-        }
+        Intent intent = new Intent(TransactionActivity.this, AddTransactionActivity.class);
+        startActivity(intent);
     }
 
 

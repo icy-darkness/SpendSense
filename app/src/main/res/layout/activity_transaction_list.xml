@@ -22,7 +22,7 @@
             android:id="@+id/tvTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Transaction List"
+            android:text="@string/transaction_list"
             android:textSize="26sp"
             android:textStyle="bold"
             android:gravity="center"
@@ -40,7 +40,7 @@
             android:id="@+id/buttonAddTransaction"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Add New Sample Transaction"
+            android:text="@string/add_new_transaction"
             android:layout_marginTop="10dp" />
 
         <Button

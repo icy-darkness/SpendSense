@@ -8,5 +8,11 @@
     <string name="income">Incomes</string>
     <string name="expense">Expenses</string>
     <string name="goal">Goals</string>
+    <string name="description">Description</string>
+    <string name="submit">Submit</string>
+    <string name="amount">Amount</string>
+    <string name="category">Category</string>
+    <string name="add_new_transaction">Add New Transaction</string>
+    <string name="transaction_list">Transaction List</string>
 
 </resources>
