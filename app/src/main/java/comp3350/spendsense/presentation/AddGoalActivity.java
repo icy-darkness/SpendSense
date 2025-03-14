@@ -10,6 +10,7 @@ import android.widget.Toast;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.UUID;
 
 import comp3350.spendsense.R;
@@ -36,7 +37,6 @@ public class AddGoalActivity extends Activity {
         EditText deadlineText = findViewById(R.id.getDeadline);
         Button submitButton = findViewById(R.id.buttonSubmitGoal);
 
-        //TODO: Check validity of dates
         submitButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -44,15 +44,25 @@ public class AddGoalActivity extends Activity {
                 String name = nameText.getText().toString().trim();
                 double target = 0.00;
                 double current = 0.00;
-                String deadline = "";
+
+                String deadline = deadlineText.getText().toString().trim();;
                 LocalDateTime date = LocalDateTime.now();
-                if(!targetText.getText().toString().trim().isEmpty() && !currentText.getText().toString().trim().isEmpty() && !deadlineText.getText().toString().trim().isEmpty()){
-                    target = Double.parseDouble(targetText.getText().toString().trim());
-                    current = Double.parseDouble(currentText.getText().toString().trim());
-                    deadline = deadlineText.getText().toString().trim();
+
+                try {
                     DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
                     date = LocalDateTime.parse(deadline + " 00:00:00", formatter);
+                } catch (DateTimeParseException e) {
+                    added = false;
+                }
+
+                if(added && !targetText.getText().toString().trim().isEmpty() && !currentText.getText().toString().trim().isEmpty()){
+                    target = Double.parseDouble(targetText.getText().toString().trim());
+                    current = Double.parseDouble(currentText.getText().toString().trim());
                 }else{
+                    added = false;
+                }
+
+                if(added && target<=current){
                     added = false;
                 }
 

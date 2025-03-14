@@ -55,13 +55,20 @@ public class AddTransactionActivity extends Activity{
                 // Optional: Handle case where nothing is selected
             }
         });
-        //TODO: Ensure fields are not left blank or invalid
+
         submitButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                boolean added = true;
+
                 String category = catText.getText().toString().trim();
                 String amt = amtText.getText().toString().trim();
-                double amount = Double.parseDouble(amt);
+                double amount = 0.00;
+                if(!amt.isEmpty() && !category.isEmpty()){
+                    amount = Double.parseDouble(amt);
+                }else{
+                    added = false;
+                }
                 String description = descText.getText().toString().trim();
                 LocalDateTime time = LocalDateTime.now();
 
@@ -79,10 +86,11 @@ public class AddTransactionActivity extends Activity{
                     currentUserID = userService.getLoggedInUser().getId();
                 }
 
-                Transaction transaction = new Transaction(currentUserID, category, amount, type, time, description);
-                transaction.setId(UUID.randomUUID());
 
-                if (transactionService.addTransaction(transaction)) {
+                if (added) {
+                    Transaction transaction = new Transaction(currentUserID, category, amount, type, time, description);
+                    transaction.setId(UUID.randomUUID());
+                    transactionService.addTransaction(transaction);
                     Toast.makeText(AddTransactionActivity.this, "Transaction added!", Toast.LENGTH_SHORT).show();
                     if(type.name().equals(StringLiteralsPresentation.INC)){
                         Intent intent = new Intent(AddTransactionActivity.this, TransactionActivity.class);

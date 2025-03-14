@@ -8,7 +8,7 @@
     <string name="income">Incomes</string>
     <string name="expense">Expenses</string>
     <string name="goal">Goals</string>
-    <string name="description">Description</string>
+    <string name="description">Description (Optional)</string>
     <string name="submit">Submit</string>
     <string name="amount">Amount</string>
     <string name="category">Category</string>
