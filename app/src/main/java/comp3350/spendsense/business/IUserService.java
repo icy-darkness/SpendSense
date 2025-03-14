@@ -8,4 +8,6 @@ public interface IUserService {
     LogInResult logIn(String user, String pass);
     Account getLoggedInUser();
     boolean isUserLoggedIn();
+    boolean doesUserExist(String username);
+    boolean createUser(String username, String password);
 }

@@ -16,6 +16,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 
 import comp3350.spendsense.R;
+import comp3350.spendsense.business.IUserService;
 import comp3350.spendsense.business.UserService;
 import comp3350.spendsense.objects.enums.LogInResult;
 import comp3350.spendsense.application.Main;
@@ -23,7 +24,7 @@ import comp3350.spendsense.application.Main;
 
 public class MainActivity extends Activity {
     // Handles user authentication
-    private UserService userService;
+    private IUserService userService;
 
 
     @Override
