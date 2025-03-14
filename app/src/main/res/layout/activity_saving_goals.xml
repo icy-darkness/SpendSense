@@ -20,7 +20,7 @@
             android:id="@+id/tvTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Goal List"
+            android:text="@string/goal_list"
             android:textSize="26sp"
             android:textStyle="bold"
             android:gravity="center"
@@ -38,14 +38,14 @@
             android:id="@+id/buttonAddGoal"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Add New Sample Goal"
+            android:text="@string/add_new_goal"
             android:layout_marginTop="10dp" />
 
         <Button
             android:id="@+id/buttonDeleteGoal"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Delete Last Goal"
+            android:text="@string/delete_last_goal"
             android:layout_marginTop="10dp" />
 
     </LinearLayout>

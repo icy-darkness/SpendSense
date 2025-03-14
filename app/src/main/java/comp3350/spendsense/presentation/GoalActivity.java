@@ -115,21 +115,8 @@ public class GoalActivity extends AppCompatActivity {
      * Displays a success or failure message based on the operation result.
      */
     private void addNewGoal() {
-        Goal newGoal = new Goal(
-                currentUserID,
-                "Sample Goal",
-                100,
-                10,
-                LocalDateTime.now()
-        );
-        newGoal.setId(UUID.randomUUID());
-
-        if (goalService.addGoal(newGoal)) {
-            Toast.makeText(this, "Goal Added!", Toast.LENGTH_SHORT).show();
-            allGoalList();
-        } else {
-            Toast.makeText(this, "Failed to add Goal!", Toast.LENGTH_SHORT).show();
-        }
+        Intent intent = new Intent(GoalActivity.this, AddGoalActivity.class);
+        startActivity(intent);
     }
 
 

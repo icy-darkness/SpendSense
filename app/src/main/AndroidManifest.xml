@@ -35,7 +35,11 @@
             android:theme="@style/Theme.SpendSense"
             android:exported="true"
             />
-
+        <activity
+            android:name="comp3350.spendsense.presentation.AddGoalActivity"
+            android:theme="@style/Theme.SpendSense"
+            android:exported="true"
+            />
         <activity
             android:name="comp3350.spendsense.presentation.GoalActivity"
             android:theme="@style/Theme.SpendSense"

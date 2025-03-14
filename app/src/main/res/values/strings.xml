@@ -14,5 +14,13 @@
     <string name="category">Category</string>
     <string name="add_new_transaction">Add New Transaction</string>
     <string name="transaction_list">Transaction List</string>
+    <string name="add_new_goal">Add New Goal</string>
+    <string name="goal_name">Goal Name</string>
+    <string name="target_amount">Target Amount</string>
+    <string name="current_amount">Current Amount</string>
+    <string name="deadline">Deadline (YYYY-MM-DD)</string>
+    <string name="submit_goal">Submit Goal</string>
+    <string name="goal_list">Goal List</string>
+    <string name="delete_last_goal">Delete Last Goal</string>
 
 </resources>
