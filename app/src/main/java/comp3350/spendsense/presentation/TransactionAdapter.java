@@ -1,7 +1,9 @@
 package comp3350.spendsense.presentation;
 
 import android.content.Context;
+import android.graphics.Color;
 import android.view.LayoutInflater;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
@@ -26,9 +28,17 @@ import comp3350.spendsense.R;
  */
 public class TransactionAdapter extends RecyclerView.Adapter<TransactionAdapter.TransactionViewHolder> {
     private List<Transaction> transactionList;
+    private OnTransactionClickListener listener;
+    private int selectedPosition = RecyclerView.NO_POSITION; // Track selected position
+    private Transaction selectedTransaction = null; // Store selected transaction
 
-    public TransactionAdapter(List<Transaction> transactionList) {
+    public interface OnTransactionClickListener {
+        void onTransactionClick(Transaction transaction);
+    }
+
+    public TransactionAdapter(List<Transaction> transactionList, OnTransactionClickListener listener) {
         this.transactionList = transactionList;
+        this.listener = listener;
     }
 
     /**
@@ -68,8 +78,55 @@ public class TransactionAdapter extends RecyclerView.Adapter<TransactionAdapter.
         String formattedDate = sdf.format(date);
 
         holder.tvDate.setText(context.getString(R.string.date_label, formattedDate));
+
+        // Apply background color based on selection
+        if (position == selectedPosition) {
+            holder.itemView.setBackgroundColor(Color.parseColor("#DDDDDD")); // Highlight selected item
+        } else {
+            holder.itemView.setBackgroundColor(Color.WHITE); // Default background
+        }
+
+        // Set click listener
+        holder.itemView.setOnClickListener(v -> {
+            if (listener != null) {
+                listener.onTransactionClick(transaction);
+            }
+
+            int newPosition = holder.getBindingAdapterPosition(); // Use getBindingAdapterPosition()
+            if (newPosition == RecyclerView.NO_POSITION) return; // Ensure valid position
+
+            // Update selected position and refresh UI
+            int previousPosition = selectedPosition;
+            selectedPosition = newPosition;
+            selectedTransaction = transaction; // Store selected transaction
+
+            notifyItemChanged(previousPosition); // Refresh previously selected item
+            notifyItemChanged(selectedPosition); // Refresh newly selected item
+        });
+
+        holder.itemView.setOnTouchListener((v, event) -> {
+            switch (event.getAction()) {
+                case MotionEvent.ACTION_DOWN:  // When the user touches the item
+                    holder.itemView.setBackgroundColor(Color.parseColor("#EEEEEE"));
+                    break;
+                case MotionEvent.ACTION_UP:    // When the user lifts their finger
+                    holder.itemView.setBackgroundColor(Color.WHITE); // Reset to default
+                    v.performClick(); // Call performClick() to handle actual click event
+                    break;
+                case MotionEvent.ACTION_CANCEL:
+                    holder.itemView.setBackgroundColor(Color.WHITE); // Reset to default
+                    break;
+            }
+            return true; // Return true to consume the event
+        });
     }
 
+    /**
+     * Returns the currently selected transaction.
+     */
+    public Transaction getSelectedTransaction() {
+        return selectedTransaction;
+    }
 
     /**
      * Returns the total number of items in the transaction list.
@@ -104,7 +161,5 @@ public class TransactionAdapter extends RecyclerView.Adapter<TransactionAdapter.
             tvDescription = itemView.findViewById(R.id.tvDescription);
         }
     }
-
-
 }
 

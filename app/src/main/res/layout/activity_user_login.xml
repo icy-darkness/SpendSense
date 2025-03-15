@@ -23,7 +23,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@drawable/rounded_corner"
-            android:hint="Username"
+            android:hint="@string/username"
             android:inputType="text"
             android:padding="16dp"
             android:textColor="#F2F16A"
@@ -36,7 +36,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:background="@drawable/rounded_corner"
-            android:hint="Password"
+            android:hint="@string/password"
             android:inputType="textPassword"
             android:padding="16dp"
             android:textColor="#F2F16A"
@@ -50,7 +50,7 @@
             android:layout_marginTop="30dp"
             android:background="#F4D862"
             android:padding="18dp"
-            android:text="Create Account"
+            android:text="@string/create_account"
             android:textColor="@color/black"
             android:textSize="20sp"/>
 
@@ -61,7 +61,7 @@
             android:layout_marginTop="30dp"
             android:background="#F4D862"
             android:padding="18dp"
-            android:text="Login"
+            android:text="@string/login"
             android:textColor="@color/black"
             android:textSize="20sp"/>
 

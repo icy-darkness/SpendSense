@@ -45,7 +45,7 @@
             android:id="@+id/buttonDeleteGoal"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/delete_last_goal"
+            android:text="@string/delete_selected_goal"
             android:layout_marginTop="10dp" />
 
     </LinearLayout>

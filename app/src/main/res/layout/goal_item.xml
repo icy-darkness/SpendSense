@@ -12,7 +12,7 @@
         android:id="@+id/tvGoalName"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Goal: "
+        android:text="@string/g"
         android:textSize="18sp"
         android:textStyle="bold"
         android:textColor="@android:color/black"/>
@@ -22,7 +22,7 @@
         android:id="@+id/tvTargetAmount"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Target: "
+        android:text="@string/targ"
         android:textSize="16sp"
         android:textColor="@android:color/holo_green_dark"/>
 
@@ -31,7 +31,7 @@
         android:id="@+id/tvCurrentAmount"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Current: "
+        android:text="@string/current"
         android:textSize="16sp"
         android:textColor="@android:color/holo_blue_dark"/>
 
@@ -40,7 +40,7 @@
         android:id="@+id/tvDeadline"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Deadline: "
+        android:text="@string/dead"
         android:textSize="16sp"
         android:textColor="@android:color/black"/>
 </LinearLayout>

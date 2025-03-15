@@ -21,6 +21,20 @@
     <string name="deadline">Deadline (YYYY-MM-DD)</string>
     <string name="submit_goal">Submit Goal</string>
     <string name="goal_list">Goal List</string>
-    <string name="delete_last_goal">Delete Last Goal</string>
+    <string name="delete_selected_goal">Delete Selected Goal</string>
+    <string name="delete_selected_transaction">Delete Selected Transaction</string>
+    <string name="cat">Category:</string>
+    <string name="amt">Amount:</string>
+    <string name="type">Type:</string>
+    <string name="date">Date:</string>
+    <string name="desc">Description:</string>
+    <string name="username">Username</string>
+    <string name="password">Password</string>
+    <string name="create_account">Create Account</string>
+    <string name="login">Login</string>
+    <string name="g">Goal:</string>
+    <string name="targ">Target:</string>
+    <string name="current">Current:</string>
+    <string name="dead">Deadline:</string>
 
 </resources>
