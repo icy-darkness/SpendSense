@@ -21,6 +21,8 @@ import comp3350.spendsense.business.IUserService;
 import comp3350.spendsense.business.GoalService;
 import comp3350.spendsense.business.UserService;
 import comp3350.spendsense.objects.Goal;
+import comp3350.spendsense.objects.Transaction;
+import comp3350.spendsense.objects.enums.TransactionType;
 
 public class GoalActivity extends AppCompatActivity {
 
@@ -105,7 +107,10 @@ public class GoalActivity extends AppCompatActivity {
      */
     private void allGoalList() {
         List<Goal> goalList = goalService.getAccountGoals(currentUserID);
-        goalAdapter = new GoalAdapter(goalList);
+        goalAdapter = new GoalAdapter(goalList, goal -> {
+            // Handle item click
+            Toast.makeText(this, "Clicked: " + goal.getName(), Toast.LENGTH_SHORT).show();
+        });
         recyclerView.setAdapter(goalAdapter);
     }
 
@@ -125,17 +130,17 @@ public class GoalActivity extends AppCompatActivity {
      * Displays a success or failure message based on the operation result.
      */
     private void deleteNewGoal() {
-        List<Goal> goalList = goalService.getAccountGoals(currentUserID);
-
-        if (!goalList.isEmpty()) {
-            if (goalService.deleteGoal(goalList.get(goalList.size() - 1).getGoalID())) {
+        Goal selectedGoal = goalAdapter.getSelectedGoal();
+        if (selectedGoal != null) {
+            Toast.makeText(this, "Selected: " + selectedGoal.getName(), Toast.LENGTH_SHORT).show();
+            if (goalService.deleteGoal(selectedGoal.getGoalID())) {
                 Toast.makeText(this, "Goal Deleted!", Toast.LENGTH_SHORT).show();
                 allGoalList();
             } else {
-                Toast.makeText(this, "Failed to delete Goal!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Failed to delete goal!", Toast.LENGTH_SHORT).show();
             }
         } else {
-            Toast.makeText(this, "No Goals to delete.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "No goal selected!", Toast.LENGTH_SHORT).show();
         }
     }
 }

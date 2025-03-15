@@ -55,6 +55,10 @@ public class AddGoalActivity extends Activity {
                     added = false;
                 }
 
+                if(date.isBefore(LocalDateTime.now())){
+                    added = false;
+                }
+
                 if(added && !targetText.getText().toString().trim().isEmpty() && !currentText.getText().toString().trim().isEmpty()){
                     target = Double.parseDouble(targetText.getText().toString().trim());
                     current = Double.parseDouble(currentText.getText().toString().trim());
