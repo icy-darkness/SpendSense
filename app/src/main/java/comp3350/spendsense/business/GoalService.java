@@ -1,5 +1,8 @@
 package comp3350.spendsense.business;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.List;
 import java.util.UUID;
 
@@ -60,5 +63,24 @@ public class GoalService implements IGoalService{
     @Override
     public List<Goal> getAccountGoals(UUID accountID) {
         return goalDB.getGoalsByAccount(accountID);
+    }
+
+    @Override
+    public LocalDateTime convertDate(String deadline) {
+        LocalDateTime date = null;
+
+        try {
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+            date = LocalDateTime.parse(deadline + " 00:00:00", formatter);
+        } catch (DateTimeParseException e) {
+            e.printStackTrace();
+        }
+
+        //Ensure deadline is a future date
+        if(date != null && date.isBefore(LocalDateTime.now())){
+            date = null;
+        }
+
+        return date;
     }
 }

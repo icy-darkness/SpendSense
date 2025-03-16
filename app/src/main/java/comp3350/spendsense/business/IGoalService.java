@@ -1,5 +1,6 @@
 package comp3350.spendsense.business;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 
@@ -10,5 +11,6 @@ public interface IGoalService {
     boolean addGoal(Goal goal);
     boolean deleteGoal(UUID goalID);
     List<Goal> getAccountGoals(UUID accountID);
+    LocalDateTime convertDate (String deadline);
 
 }
