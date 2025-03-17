@@ -11,4 +11,5 @@ public interface ITransactionService {
     boolean deleteTransaction(UUID transactionID);
     List<Transaction> getAccountTrans(UUID accountID);
     List<Transaction> getAccTransByType(UUID accountID,String type);
+    Transaction getTransaction (UUID userID, String category, String amt, String t, String description);
 }

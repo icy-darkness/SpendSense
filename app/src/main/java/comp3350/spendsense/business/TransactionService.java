@@ -1,11 +1,14 @@
 package comp3350.spendsense.business;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 
 import comp3350.spendsense.application.Services;
 import comp3350.spendsense.objects.Transaction;
+import comp3350.spendsense.objects.enums.TransactionType;
 import comp3350.spendsense.persistence.ITransactionDatabase;
+import comp3350.spendsense.presentation.StringLiteralsPresentation;
 
 public class TransactionService implements ITransactionService {
     private final ITransactionDatabase transactionDB;
@@ -71,5 +74,43 @@ public class TransactionService implements ITransactionService {
     public List<Transaction> getAccTransByType(UUID accountID, String type)
     {
         return transactionDB.getTransactionsByType(accountID, type);
+    }
+
+    /**************************************************
+     * Returns a transaction if all input passed in is valid
+     *
+     * @param userID        userID of current logged in account
+     * @param category      category of transaction
+     * @param amt           amount of transaction
+     * @param t             type of transaction
+     * @param description   description of transaction
+     * @return              Transaction object if all inputs are valid, else null
+     **************************************************/
+    @Override
+    public Transaction getTransaction(UUID userID, String category, String amt, String t, String description) {
+        Transaction transaction = null;
+        boolean added = true;
+
+        double amount = 0.00;
+        if(!amt.isEmpty() && !category.isEmpty()){
+            amount = Double.parseDouble(amt);
+        }else{
+            added = false;
+        }
+        LocalDateTime time = LocalDateTime.now();
+
+
+        TransactionType type;
+        if(t.equals(StringLiteralsPresentation.INCOME)){
+            type = TransactionType.INCOME;
+        }else{
+            type = TransactionType.EXPENSE;
+        }
+
+        if (added) {
+            transaction = new Transaction(userID, category, amount, type, time, description);
+            transaction.setId(UUID.randomUUID());
+        }
+        return transaction;
     }
 }

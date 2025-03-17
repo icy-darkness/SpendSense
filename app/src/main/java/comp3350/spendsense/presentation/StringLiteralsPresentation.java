@@ -19,6 +19,12 @@ public class StringLiteralsPresentation {
     public static final String DB_PATH = "db";
     public static final String FORWARD_SLASH = "/";
     public static final String ASSETS_FAIL = "Failed to copy assets";
+    public static final String SELECTED = "Selected: ";
+    public static final String NO_SELECTION = "No selection made";
+    public static final String TRANS_ADDED = "Transaction added!";
+    public static final String TRANS_FAILED = "Failed to add transaction!";
+    public static final String GOAL_ADDED = "Goal Added!";
+    public static final String GOAL_FAILED = "Failed to add goal";
 
 
 }

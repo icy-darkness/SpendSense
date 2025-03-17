@@ -11,7 +11,6 @@ import android.widget.EditText;
 import android.widget.Spinner;
 import android.widget.Toast;
 
-import java.time.LocalDateTime;
 import java.util.UUID;
 
 import comp3350.spendsense.R;
@@ -20,7 +19,6 @@ import comp3350.spendsense.business.IUserService;
 import comp3350.spendsense.business.TransactionService;
 import comp3350.spendsense.business.UserService;
 import comp3350.spendsense.objects.Transaction;
-import comp3350.spendsense.objects.enums.TransactionType;
 
 public class AddTransactionActivity extends Activity{
 
@@ -33,14 +31,15 @@ public class AddTransactionActivity extends Activity{
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_add_transaction);
 
+        // Initialize UI elements
         EditText catText = findViewById(R.id.getCategory);
         EditText amtText = findViewById(R.id.getAmount);
         EditText descText = findViewById(R.id.getDescription);
         Button submitButton = findViewById(R.id.buttonSubmit);
 
-        // Initialize Spinner
+        // Initialize Spinner for selecting transaction type
         Spinner spinnerTransactionType = findViewById(R.id.spinnerTransactionType);
-        String[] transactionTypes = {"Income", "Expense"};
+        String[] transactionTypes = {StringLiteralsPresentation.INCOME, StringLiteralsPresentation.EXPENSE};
         ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, transactionTypes);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spinnerTransactionType.setAdapter(adapter);
@@ -48,51 +47,41 @@ public class AddTransactionActivity extends Activity{
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
                 String selectedType = parent.getItemAtPosition(position).toString();
-                Toast.makeText(AddTransactionActivity.this, "Selected: " + selectedType, Toast.LENGTH_SHORT).show();
+                Toast.makeText(AddTransactionActivity.this, StringLiteralsPresentation.SELECTED + selectedType, Toast.LENGTH_SHORT).show();
             }
             @Override
             public void onNothingSelected(AdapterView<?> parent) {
-                // Optional: Handle case where nothing is selected
+                Toast.makeText(AddTransactionActivity.this, StringLiteralsPresentation.NO_SELECTION, Toast.LENGTH_SHORT).show();
             }
         });
 
+        // Set click listener for the submit button
         submitButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                boolean added = true;
-
-                String category = catText.getText().toString().trim();
-                String amt = amtText.getText().toString().trim();
-                double amount = 0.00;
-                if(!amt.isEmpty() && !category.isEmpty()){
-                    amount = Double.parseDouble(amt);
-                }else{
-                    added = false;
-                }
-                String description = descText.getText().toString().trim();
-                LocalDateTime time = LocalDateTime.now();
-
-                String t = spinnerTransactionType.getSelectedItem().toString();
-                TransactionType type;
-                if(t.equals(StringLiteralsPresentation.INCOME)){
-                    type = TransactionType.INCOME;
-                }else{
-                    type = TransactionType.EXPENSE;
-                }
-
                 transactionService = TransactionService.getInstance();
                 userService = UserService.getInstance();
+
+                // Check if a user is logged in and retrieve their ID
                 if (userService.isUserLoggedIn()) {
                     currentUserID = userService.getLoggedInUser().getId();
                 }
 
+                // Retrieve user input from fields
+                String category = catText.getText().toString().trim();
+                String amt = amtText.getText().toString().trim();
+                String description = descText.getText().toString().trim();
+                String t = spinnerTransactionType.getSelectedItem().toString();
 
-                if (added) {
-                    Transaction transaction = new Transaction(currentUserID, category, amount, type, time, description);
-                    transaction.setId(UUID.randomUUID());
+                // Create a new transaction
+                Transaction transaction = transactionService.getTransaction(currentUserID,category,amt,t,description);
+
+                if (transaction != null) {
+                    // Add transaction to service
                     transactionService.addTransaction(transaction);
-                    Toast.makeText(AddTransactionActivity.this, "Transaction added!", Toast.LENGTH_SHORT).show();
-                    if(type.name().equals(StringLiteralsPresentation.INC)){
+                    Toast.makeText(AddTransactionActivity.this, StringLiteralsPresentation.TRANS_ADDED, Toast.LENGTH_SHORT).show();
+
+                    if(transaction.getTransactionType().name().equals(StringLiteralsPresentation.INC)){
                         Intent intent = new Intent(AddTransactionActivity.this, TransactionActivity.class);
                         intent.putExtra(StringLiteralsPresentation.TRANSACTION, StringLiteralsPresentation.INCOME);
                         startActivity(intent);
@@ -102,7 +91,7 @@ public class AddTransactionActivity extends Activity{
                         startActivity(intent);
                     }
                 } else {
-                    Toast.makeText(AddTransactionActivity.this, "Failed to add transaction!", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(AddTransactionActivity.this, StringLiteralsPresentation.TRANS_FAILED, Toast.LENGTH_SHORT).show();
                 }
             }
         });

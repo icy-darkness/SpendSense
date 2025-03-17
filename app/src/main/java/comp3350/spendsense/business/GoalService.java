@@ -65,6 +65,12 @@ public class GoalService implements IGoalService{
         return goalDB.getGoalsByAccount(accountID);
     }
 
+    /**************************************************
+     * Converts passed in string to LocalDateTime
+     *
+     * @param deadline  string we want to convert
+     * @return          LocalDateTime object if string is valid, else null
+     **************************************************/
     @Override
     public LocalDateTime convertDate(String deadline) {
         LocalDateTime date = null;
@@ -84,6 +90,12 @@ public class GoalService implements IGoalService{
         return date;
     }
 
+    /**************************************************
+     * Converts the given string into a double
+     *
+     * @param num      string to convert
+     * @return         positive double if valid, else -1
+     **************************************************/
     @Override
     public double convertDouble(String num) {
         double converted = -1;
@@ -93,6 +105,16 @@ public class GoalService implements IGoalService{
         return converted;
     }
 
+    /**************************************************
+     * Returns a goal object if all input passed in is valid
+     *
+     * @param userID        userID of current logged in account
+     * @param name          name of savings goal
+     * @param targ          target amount of savings
+     * @param curr          current amount of savings
+     * @param deadline      deadline of goal
+     * @return              Goal object if all inputs are valid, else null
+     **************************************************/
     @Override
     public Goal getGoal(UUID userID, String name, String targ, String curr, String deadline) {
         Goal goal = null;
@@ -107,6 +129,10 @@ public class GoalService implements IGoalService{
         double current = convertDouble(curr);
 
         if(target <= 0 || current <= 0){
+            added = false;
+        }
+
+        if(current > target){
             added = false;
         }
 
