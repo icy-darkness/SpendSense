@@ -12,5 +12,7 @@ public interface IGoalService {
     boolean deleteGoal(UUID goalID);
     List<Goal> getAccountGoals(UUID accountID);
     LocalDateTime convertDate (String deadline);
+    double convertDouble (String num);
+    Goal getGoal(UUID userID, String name, String targ, String curr, String deadline);
 
 }

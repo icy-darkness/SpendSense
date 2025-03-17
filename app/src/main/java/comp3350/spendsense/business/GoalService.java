@@ -83,4 +83,37 @@ public class GoalService implements IGoalService{
 
         return date;
     }
+
+    @Override
+    public double convertDouble(String num) {
+        double converted = -1;
+        if(!num.isEmpty()){
+            converted = Double.parseDouble(num);
+        }
+        return converted;
+    }
+
+    @Override
+    public Goal getGoal(UUID userID, String name, String targ, String curr, String deadline) {
+        Goal goal = null;
+        boolean added = true;
+
+        LocalDateTime date = convertDate(deadline);
+        if(date == null || name.isEmpty()){
+            added = false;
+        }
+
+        double target = convertDouble(targ);
+        double current = convertDouble(curr);
+
+        if(target <= 0 || current <= 0){
+            added = false;
+        }
+
+        if (added) {
+            goal = new Goal(userID, name, target, current, date);
+            goal.setId(UUID.randomUUID());
+        }
+        return goal;
+    }
 }

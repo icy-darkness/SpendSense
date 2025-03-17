@@ -8,7 +8,6 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
 
-import java.time.LocalDateTime;
 import java.util.UUID;
 
 import comp3350.spendsense.R;
@@ -37,10 +36,9 @@ public class AddGoalActivity extends Activity {
         submitButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                boolean added = true;
-
                 goalService = GoalService.getInstance();
                 userService = UserService.getInstance();
+
                 if (userService.isUserLoggedIn()) {
                     currentUserID = userService.getLoggedInUser().getId();
                 }
@@ -48,29 +46,12 @@ public class AddGoalActivity extends Activity {
                 String name = nameText.getText().toString().trim();
                 String targ = targetText.getText().toString().trim();
                 String curr = currentText.getText().toString().trim();
-                double target = 0.00;
-                double current = 0.00;
-
                 String deadline = deadlineText.getText().toString().trim();
-                LocalDateTime date = goalService.convertDate(deadline);
-                if(date == null || name.isEmpty()){
-                    added = false;
-                }
 
-                if(added && !targ.isEmpty() && !curr.isEmpty()){
-                    target = Double.parseDouble(targ);
-                    current = Double.parseDouble(curr);
-                    if(target <= current){
-                        added = false;
-                    }
-                }else{
-                    added = false;
-                }
-
-                if (added) {
-                    Goal goal = new Goal(currentUserID, name, target, current, date);
-                    goal.setId(UUID.randomUUID());
+                Goal goal = goalService.getGoal(currentUserID, name, targ, curr, deadline);
+                if (goal != null) {
                     goalService.addGoal(goal);
+
                     Toast.makeText(AddGoalActivity.this, "Goal Added!", Toast.LENGTH_SHORT).show();
                     Intent intent = new Intent(AddGoalActivity.this, GoalActivity.class);
                     startActivity(intent);
