@@ -107,15 +107,18 @@ public class TransactionStubDatabase implements ITransactionDatabase {
     @Override
     public boolean insertTransaction(Transaction transaction) {
         // Check if the given transaction is not null and that the transaction doesn't already exist.
-        if (transaction == null)
-            return false;
+        boolean result = false;
 
-        if (transaction.getTransactionId() == null)
-            transaction.setId(UUID.randomUUID());
+        if (transaction != null) {
+            if (transaction.getTransactionId() == null)
+                transaction.setId(UUID.randomUUID());
 
-        // Add transaction to list of transactions
-        transactions.add(transaction);
-        return true;
+            transactions.add(transaction);
+
+            result = true;
+        }
+
+        return result;
     }
 
     /************************************************************
@@ -127,13 +130,15 @@ public class TransactionStubDatabase implements ITransactionDatabase {
     @Override
     public boolean deleteTransaction(UUID id) {
         // Iterate through all transactions until the specified transaction if found
-        for (int i = 0; i < transactions.size(); i++)
+        boolean result = false;
+
+        for (int i = 0; i < transactions.size(); i++) {
             if (transactions.get(i).getTransactionId().equals(id)) {
                 transactions.remove(i);
-                return true;
+                result = true;
             }
+        }
 
-        // If the transaction is not found
-        return false;
+        return result;
     }
 }
