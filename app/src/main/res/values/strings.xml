@@ -2,6 +2,9 @@
     <string name="app_name">SpendSense</string>
     <string name="category_label">Category: %1$s</string>
     <string name="amount_label">Amount: $%1$.2f</string>
+    <string name="target_label">Target: $%1$.2f</string>
+    <string name="current_label">Amount: $%1$.2f</string>
+    <string name="deadline_label">Deadline: %1$s</string>
     <string name="transaction_type_label">Type: %1$s</string>
     <string name="date_label">Date: %1$s</string>
     <string name="description_label">Description: %1$s</string>

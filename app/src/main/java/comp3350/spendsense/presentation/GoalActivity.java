@@ -11,7 +11,6 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
-import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 
@@ -21,8 +20,6 @@ import comp3350.spendsense.business.IUserService;
 import comp3350.spendsense.business.GoalService;
 import comp3350.spendsense.business.UserService;
 import comp3350.spendsense.objects.Goal;
-import comp3350.spendsense.objects.Transaction;
-import comp3350.spendsense.objects.enums.TransactionType;
 
 public class GoalActivity extends AppCompatActivity {
 
@@ -109,7 +106,7 @@ public class GoalActivity extends AppCompatActivity {
         List<Goal> goalList = goalService.getAccountGoals(currentUserID);
         goalAdapter = new GoalAdapter(goalList, goal -> {
             // Handle item click
-            Toast.makeText(this, "Clicked: " + goal.getName(), Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, StringLiteralsPresentation.SELECTED + goal.getName(), Toast.LENGTH_SHORT).show();
         });
         recyclerView.setAdapter(goalAdapter);
     }
@@ -132,15 +129,15 @@ public class GoalActivity extends AppCompatActivity {
     private void deleteNewGoal() {
         Goal selectedGoal = goalAdapter.getSelectedGoal();
         if (selectedGoal != null) {
-            Toast.makeText(this, "Selected: " + selectedGoal.getName(), Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, StringLiteralsPresentation.SELECTED + selectedGoal.getName(), Toast.LENGTH_SHORT).show();
             if (goalService.deleteGoal(selectedGoal.getGoalID())) {
-                Toast.makeText(this, "Goal Deleted!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, StringLiteralsPresentation.GOAL_DELETED, Toast.LENGTH_SHORT).show();
                 allGoalList();
             } else {
-                Toast.makeText(this, "Failed to delete goal!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, StringLiteralsPresentation.GOAL_DELETE_FAILED, Toast.LENGTH_SHORT).show();
             }
         } else {
-            Toast.makeText(this, "No goal selected!", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, StringLiteralsPresentation.NO_GOAL_SELECTED, Toast.LENGTH_SHORT).show();
         }
     }
 }

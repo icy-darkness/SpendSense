@@ -1,9 +1,7 @@
 package comp3350.spendsense.presentation;
 
 import android.content.Intent;
-import android.graphics.Color;
 import android.os.Bundle;
-import android.view.View;
 import android.widget.Button;
 import android.widget.Toast;
 
@@ -13,7 +11,6 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
-import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 
@@ -137,7 +134,7 @@ public class TransactionActivity extends AppCompatActivity {
         List<Transaction> transactionList = transactionService.getAccTransByType(currentUserID, type);
         transactionAdapter = new TransactionAdapter(transactionList, transaction -> {
             // Handle item click
-            Toast.makeText(this, "Clicked: " + transaction.getCategory(), Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, StringLiteralsPresentation.SELECTED + transaction.getCategory(), Toast.LENGTH_SHORT).show();
         });
         recyclerView.setAdapter(transactionAdapter);
     }
@@ -161,16 +158,16 @@ public class TransactionActivity extends AppCompatActivity {
     private void deleteNewTransaction() {
         Transaction selectedTransaction = transactionAdapter.getSelectedTransaction();
         if (selectedTransaction != null) {
-            Toast.makeText(this, "Selected: " + selectedTransaction.getCategory(), Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, StringLiteralsPresentation.SELECTED + selectedTransaction.getCategory(), Toast.LENGTH_SHORT).show();
             TransactionType type = selectedTransaction.getTransactionType();
             if (transactionService.deleteTransaction(selectedTransaction.getTransactionId())) {
-                Toast.makeText(this, "Transaction Deleted!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, StringLiteralsPresentation.TRANS_DELETED, Toast.LENGTH_SHORT).show();
                 filterTransaction(type.name());
             } else {
-                Toast.makeText(this, "Failed to delete transaction!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, StringLiteralsPresentation.TRANS_DELETE_FAILED, Toast.LENGTH_SHORT).show();
             }
         } else {
-            Toast.makeText(this, "No transaction selected!", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, StringLiteralsPresentation.NO_TRANS_SELECTED, Toast.LENGTH_SHORT).show();
         }
     }
 }

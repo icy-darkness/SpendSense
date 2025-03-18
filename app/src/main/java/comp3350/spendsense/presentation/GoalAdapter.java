@@ -21,7 +21,6 @@ import java.util.Locale;
 
 import comp3350.spendsense.objects.Goal;
 import comp3350.spendsense.R;
-import comp3350.spendsense.objects.Transaction;
 
 
 /**
@@ -67,22 +66,22 @@ public class GoalAdapter extends RecyclerView.Adapter<GoalAdapter.GoalViewHolder
         Context context = holder.itemView.getContext();
 
         holder.tvGoalName.setText(context.getString(R.string.category_label, goal.getName()));
-        holder.tvTargetAmount.setText(context.getString(R.string.amount_label, goal.getTargetAmount()));
-        holder.tvCurrentAmount.setText(context.getString(R.string.amount_label, goal.getCurrentAmount()));
+        holder.tvTargetAmount.setText(context.getString(R.string.target_label, goal.getTargetAmount()));
+        holder.tvCurrentAmount.setText(context.getString(R.string.current_label, goal.getCurrentAmount()));
 
         // Format the deadline from LocalDateTime to a readable string
         LocalDateTime localDateTime = goal.getDeadline();
 
         ZonedDateTime zonedDateTime = localDateTime.atZone(ZoneId.systemDefault());
         Date date = Date.from(zonedDateTime.toInstant());
-        SimpleDateFormat sdf = new SimpleDateFormat(StringLiteralsPresentation.DATE_FORMAT, Locale.getDefault());
+        SimpleDateFormat sdf = new SimpleDateFormat(StringLiteralsPresentation.DATE_FORMAT_2, Locale.getDefault());
         String formattedDate = sdf.format(date);
 
-        holder.tvDeadline.setText(context.getString(R.string.date_label, formattedDate));
+        holder.tvDeadline.setText(context.getString(R.string.deadline_label, formattedDate));
 
         // Apply background color based on selection
         if (position == selectedPosition) {
-            holder.itemView.setBackgroundColor(Color.parseColor("#DDDDDD")); // Highlight selected item
+            holder.itemView.setBackgroundColor(Color.parseColor(StringLiteralsPresentation.GREEN)); // Highlight selected item
         } else {
             holder.itemView.setBackgroundColor(Color.WHITE); // Default background
         }
@@ -108,7 +107,7 @@ public class GoalAdapter extends RecyclerView.Adapter<GoalAdapter.GoalViewHolder
         holder.itemView.setOnTouchListener((v, event) -> {
             switch (event.getAction()) {
                 case MotionEvent.ACTION_DOWN:  // When the user touches the item
-                    holder.itemView.setBackgroundColor(Color.parseColor("#EEEEEE"));
+                    holder.itemView.setBackgroundColor(Color.parseColor(StringLiteralsPresentation.DARK_GREEN));
                     break;
                 case MotionEvent.ACTION_UP:    // When the user lifts their finger
                     holder.itemView.setBackgroundColor(Color.WHITE); // Reset to default

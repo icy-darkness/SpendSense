@@ -7,6 +7,7 @@ public class StringLiteralsPresentation {
     public static final String TRANSACTION = "Transaction";
     public static final String NO_USER = "No user logged in!";
     public static final String DATE_FORMAT = "yyyy-MM-dd HH:mm";
+    public static final String DATE_FORMAT_2 = "yyyy-MM-dd";
     public static final String INC = "INCOME";
     public static final String EXP = "EXPENSE";
     public static final String NO_ACCOUNT = "No account found with that username.";
@@ -25,6 +26,14 @@ public class StringLiteralsPresentation {
     public static final String TRANS_FAILED = "Failed to add transaction!";
     public static final String GOAL_ADDED = "Goal Added!";
     public static final String GOAL_FAILED = "Failed to add goal";
+    public static final String GOAL_DELETED = "Goal Deleted!";
+    public static final String GOAL_DELETE_FAILED = "Failed to delete goal";
+    public static final String NO_GOAL_SELECTED = "No goal selected!";
+    public static final String TRANS_DELETED = "Transaction Deleted!";
+    public static final String TRANS_DELETE_FAILED = "Failed to delete transaction!";
+    public static final String NO_TRANS_SELECTED = "No transaction selected!";
+    public static final String GREEN = "#A9FFA9";
+    public static final String DARK_GREEN = "#DDFFDD";
 
 
 }

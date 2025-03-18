@@ -81,7 +81,7 @@ public class TransactionAdapter extends RecyclerView.Adapter<TransactionAdapter.
 
         // Apply background color based on selection
         if (position == selectedPosition) {
-            holder.itemView.setBackgroundColor(Color.parseColor("#DDDDDD")); // Highlight selected item
+            holder.itemView.setBackgroundColor(Color.parseColor(StringLiteralsPresentation.GREEN)); // Highlight selected item
         } else {
             holder.itemView.setBackgroundColor(Color.WHITE); // Default background
         }
@@ -107,7 +107,7 @@ public class TransactionAdapter extends RecyclerView.Adapter<TransactionAdapter.
         holder.itemView.setOnTouchListener((v, event) -> {
             switch (event.getAction()) {
                 case MotionEvent.ACTION_DOWN:  // When the user touches the item
-                    holder.itemView.setBackgroundColor(Color.parseColor("#EEEEEE"));
+                    holder.itemView.setBackgroundColor(Color.parseColor(StringLiteralsPresentation.DARK_GREEN));
                     break;
                 case MotionEvent.ACTION_UP:    // When the user lifts their finger
                     holder.itemView.setBackgroundColor(Color.WHITE); // Reset to default
