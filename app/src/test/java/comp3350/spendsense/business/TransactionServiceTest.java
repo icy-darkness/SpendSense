@@ -11,10 +11,11 @@ import java.util.UUID;
 import comp3350.spendsense.objects.Transaction;
 import comp3350.spendsense.objects.enums.TransactionType;
 import comp3350.spendsense.persistence.stubs.TransactionStubDatabase;
+import comp3350.spendsense.presentation.StringLiteralsPresentation;
 
 public class TransactionServiceTest {
 
-    private TransactionService transactionService;
+    private ITransactionService transactionService;
     private UUID accountId;
     private Transaction testTransaction1, testTransaction2;
 
@@ -32,6 +33,15 @@ public class TransactionServiceTest {
                 accountId, "Salary", 500.00, TransactionType.INCOME, LocalDateTime.now(), "Monthly salary"
         );
         testTransaction2.setId(UUID.randomUUID());
+    }
+
+    @Test
+    public void testGetInstance() {
+        TransactionService instance1 = TransactionService.getInstance();
+        TransactionService instance2 = TransactionService.getInstance();
+        assertNotNull(instance1);
+        assertNotNull(instance2);
+        assertSame("getInstance() should return the same instance each time", instance1, instance2);
     }
 
     @Test
@@ -78,5 +88,49 @@ public class TransactionServiceTest {
         List<Transaction> incomes = transactionService.getAccTransByType(accountId, "INCOME");
         assertEquals(1, incomes.size());
         assertEquals(testTransaction2, incomes.get(0));
+    }
+
+    @Test
+    public void testGetTransaction_ValidIncomeTransaction() {
+        UUID userID = UUID.randomUUID();
+        String category = "Salary";
+        String amount = "1000";
+        String type = "Income";
+        String description = "Monthly salary";
+
+        Transaction transaction = transactionService.getTransaction(userID, category, amount, type, description);
+        assertNotNull(transaction);
+        assertEquals(category, transaction.getCategory());
+        assertEquals(1000.0, transaction.getAmount(), 0.0001);
+        assertEquals(TransactionType.INCOME, transaction.getTransactionType());
+        assertEquals(description, transaction.getDescription());
+    }
+
+    @Test
+    public void testGetTransaction_ValidExpenseTransaction() {
+        UUID userID = UUID.randomUUID();
+        String category = "Groceries";
+        String amount = "200.50";
+        String type = "Expense";
+        String description = "Weekly grocery shopping";
+
+        Transaction transaction = transactionService.getTransaction(userID, category, amount, type, description);
+        assertNotNull(transaction);
+        assertEquals(category, transaction.getCategory());
+        assertEquals(200.50, transaction.getAmount(), 0.0001);
+        assertEquals(TransactionType.EXPENSE, transaction.getTransactionType());
+        assertEquals(description, transaction.getDescription());
+    }
+
+    @Test
+    public void testGetTransaction_EmptyAmount() {
+        Transaction transaction = transactionService.getTransaction(accountId, "Groceries", "", StringLiteralsPresentation.EXPENSE, "Shopping");
+        assertNull(transaction);
+    }
+
+    @Test
+    public void testGetTransaction_EmptyCategory() {
+        Transaction transaction = transactionService.getTransaction(accountId, "", "100", StringLiteralsPresentation.EXPENSE, "Test");
+        assertNull(transaction);
     }
 }

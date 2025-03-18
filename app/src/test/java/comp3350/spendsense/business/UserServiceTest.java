@@ -13,7 +13,7 @@ import comp3350.spendsense.persistence.stubs.AccountStubDatabase;
 
 public class UserServiceTest {
 
-    private UserService userService;
+    private IUserService userService;
     private Account testAccount1, testAccount2;
 
     @Before
@@ -28,6 +28,15 @@ public class UserServiceTest {
 
         userService.createUser(testAccount1.getUsername(), testAccount1.getPassword());
         userService.createUser(testAccount2.getUsername(), testAccount2.getPassword());
+    }
+
+    @Test
+    public void testGetInstance() {
+        UserService instance1 = UserService.getInstance();
+        UserService instance2 = UserService.getInstance();
+        assertNotNull(instance1);
+        assertNotNull(instance2);
+        assertSame("getInstance() should return the same instance each time", instance1, instance2);
     }
 
     @Test
