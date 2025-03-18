@@ -39,5 +39,6 @@
     <string name="targ">Target:</string>
     <string name="current">Current:</string>
     <string name="dead">Deadline:</string>
+    <string name="savings">Savings</string>
 
 </resources>
