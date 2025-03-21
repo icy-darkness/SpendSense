@@ -86,14 +86,14 @@ public class TransactionHSQLDB implements ITransactionDatabase {
 
             rs.close();
             st.close();
-
-            return transactions;
         }
         catch (SQLException e)
         {
             e.printStackTrace();
-            return null;
+            transactions = null;
         }
+
+        return transactions;
     }
 
     /**************************************************
@@ -124,14 +124,14 @@ public class TransactionHSQLDB implements ITransactionDatabase {
 
             rs.close();
             st.close();
-
-            return transactions;
         }
         catch (SQLException e)
         {
             e.printStackTrace();
-            return null;
+            transactions = null;
         }
+
+        return transactions;
     }
 
     /**************************************************
@@ -178,14 +178,17 @@ public class TransactionHSQLDB implements ITransactionDatabase {
      **************************************************/
     @Override
     public boolean deleteTransaction(UUID transactionId) {
+        boolean result = false;
+
         try {
             final PreparedStatement sc = persistentConnection.prepareStatement("DELETE FROM transactions WHERE transaction_id = ?");
             sc.setString(1, transactionId.toString());
             sc.executeUpdate();
-            return true;
+            result = true;
         } catch (SQLException e) {
             e.printStackTrace();
-            return false;
         }
+
+        return result;
     }
 }

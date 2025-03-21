@@ -72,14 +72,14 @@ public class GoalHSQLDB implements IGoalDatabase {
 
             rs.close();
             st.close();
-
-            return goals;
         }
         catch (SQLException e)
         {
             e.printStackTrace();
-            return null;
+            goals = null;
         }
+
+        return goals;
     }
 
     /**************************************************
@@ -90,7 +90,7 @@ public class GoalHSQLDB implements IGoalDatabase {
      **************************************************/
     @Override
     public Goal getGoalById(UUID goalId) {
-        Goal goal;
+        Goal goal = null;
 
         try {
             final PreparedStatement st = persistentConnection.prepareStatement("SELECT * FROM goals WHERE account_id=?");
@@ -113,6 +113,7 @@ public class GoalHSQLDB implements IGoalDatabase {
             e.printStackTrace();
             goal = null;
         }
+
         return goal;
     }
 
@@ -153,14 +154,17 @@ public class GoalHSQLDB implements IGoalDatabase {
      **************************************************/
     @Override
     public boolean deleteGoal(UUID goalId) {
+        boolean result = false;
+
         try {
             final PreparedStatement sc = persistentConnection.prepareStatement("DELETE FROM goals WHERE goal_id = ?");
             sc.setString(1, goalId.toString());
             sc.executeUpdate();
-            return true;
+            result = true;
         } catch (SQLException e) {
             e.printStackTrace();
-            return false;
         }
+
+        return result;
     }
 }

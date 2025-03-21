@@ -64,7 +64,7 @@ public class AccountHSQLDB implements IAccountDatabase {
      **************************************************/
     @Override
     public Account getAccountById(UUID id) {
-        final Account account;
+        Account account = null;
 
         try (final Connection c = connection()) {
             final PreparedStatement st = c.prepareStatement("SELECT * FROM accounts WHERE id=?");
@@ -80,14 +80,14 @@ public class AccountHSQLDB implements IAccountDatabase {
 
             rs.close();
             st.close();
-
-            return account;
         }
         catch (SQLException e)
         {
             e.printStackTrace();
-            return null;
+            account = null;
         }
+
+        return account;
     }
 
     /**************************************************
@@ -98,7 +98,7 @@ public class AccountHSQLDB implements IAccountDatabase {
      **************************************************/
     @Override
     public Account getAccountByUsername(String username) {
-        Account account;
+        Account account = null;
 
         try (Connection c = connection()) {
             PreparedStatement st = c.prepareStatement("SELECT * FROM accounts WHERE username = ?");
@@ -106,7 +106,7 @@ public class AccountHSQLDB implements IAccountDatabase {
 
             ResultSet rs = st.executeQuery();
             if(rs.next()){
-                account =fromResultSet(rs);
+                account = fromResultSet(rs);
             }else{
                 //Does not exist
                 account = null;
@@ -114,14 +114,14 @@ public class AccountHSQLDB implements IAccountDatabase {
 
             rs.close();
             st.close();
-
-            return account;
         }
         catch (SQLException e)
         {
            e.printStackTrace();
-           return null;
+           account = null;
         }
+
+        return account;
     }
 
     /**************************************************
@@ -131,7 +131,7 @@ public class AccountHSQLDB implements IAccountDatabase {
      **************************************************/
     @Override
     public List<Account> getAllAccounts() {
-        final List<Account> accounts = new ArrayList<>();
+        List<Account> accounts = new ArrayList<>();
 
         try (final Connection c = connection()) {
             final PreparedStatement st = c.prepareStatement("SELECT * FROM accounts");
@@ -142,14 +142,14 @@ public class AccountHSQLDB implements IAccountDatabase {
             }
             rs.close();
             st.close();
-
-            return accounts;
         }
         catch (SQLException e)
         {
             e.printStackTrace();
-            return null;
+            accounts = null;
         }
+
+        return accounts;
     }
 
     /**************************************************
@@ -194,14 +194,17 @@ public class AccountHSQLDB implements IAccountDatabase {
      **************************************************/
     @Override
     public boolean deleteAccount(UUID id) {
+        boolean result = false;
+
         try (final Connection c = connection()) {
             final PreparedStatement sc = c.prepareStatement("DELETE FROM accounts WHERE id = ?");
             sc.setString(1, id.toString());
             sc.executeUpdate();
-            return true;
+            result = true;
         } catch (SQLException e) {
             e.printStackTrace();
-            return false;
         }
+
+        return result;
     }
 }

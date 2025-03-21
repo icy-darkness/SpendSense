@@ -42,25 +42,26 @@ public class GoalActivity extends AppCompatActivity {
         bottomNavigationView.setSelectedItemId(R.id.nav_goals); // Highlights the Goals tab
 
         bottomNavigationView.setOnItemSelectedListener(item -> {
+            boolean result = false;
             int itemId = item.getItemId();
             if (itemId == R.id.nav_income) {
                 // Navigate to the Income/Transactions page
                 Intent intent = new Intent(GoalActivity.this, TransactionActivity.class);
                 intent.putExtra(StringLiteralsPresentation.TRANSACTION, StringLiteralsPresentation.INCOME);
                 startActivity(intent);
-                return true;
+                result = true;
             } else if (itemId == R.id.nav_expense) {
                 // Navigate to the Expense page if available (or handle accordingly)
                 Intent intent = new Intent(GoalActivity.this, TransactionActivity.class);
                 intent.putExtra(StringLiteralsPresentation.TRANSACTION, StringLiteralsPresentation.EXPENSE);
                 startActivity(intent);
-                return true;
+                result = true;
             } else if (itemId == R.id.nav_goals) {
                 // You are already in the Goals tab; you can refresh if needed
-                return true;
-            } else {
-                return false;
+                result = true;
             }
+
+            return result;
         });
     }
 
