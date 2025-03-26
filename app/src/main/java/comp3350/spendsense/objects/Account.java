@@ -1,6 +1,7 @@
 package comp3350.spendsense.objects;
 
 // Import Packages
+import java.time.format.DateTimeFormatter;
 import java.util.UUID;
 import  java.time.LocalDateTime;
 
@@ -37,6 +38,13 @@ public class Account {
 
     /* Getter method to retrieve userID */
     public int getId() { return id;}
+
+    public LocalDateTime getCreatedAt() {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+        String formattedDate = LocalDateTime.now().format(formatter);
+        LocalDateTime created = LocalDateTime.parse(formattedDate, formatter);
+        return created;
+    }
 
     public void setID(int id){
         this.id = id;

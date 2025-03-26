@@ -36,15 +36,19 @@ public class GoalIntegration {
 //        testGoal2.setId(UUID.randomUUID());
 
         // Clean up any previous test data
-        goalDatabase.deleteGoal(testGoal1.getGoalID());
-        goalDatabase.deleteGoal(testGoal2.getGoalID());
+//        goalDatabase.deleteGoal(12);
+//        goalDatabase.deleteGoal(13);
+//        goalDatabase.deleteGoal(14);
+//        goalDatabase.deleteGoal(15);
     }
 
     @After
     public void tearDown() {
         // Clean up test data after each test
-        goalDatabase.deleteGoal(testGoal1.getGoalID());
-        goalDatabase.deleteGoal(testGoal2.getGoalID());
+        goalDatabase.deleteGoal(12);
+        goalDatabase.deleteGoal(13);
+        goalDatabase.deleteGoal(14);
+        goalDatabase.deleteGoal(15);
     }
 
     @Test
@@ -65,7 +69,7 @@ public class GoalIntegration {
         assertNotNull(list);
         assertEquals(3, list.size());
 
-        boolean deleted = goalService.deleteGoal(testGoal1.getGoalID());
+        boolean deleted = goalService.deleteGoal(15);
         assertTrue(deleted);
 
         List<Goal> goals = goalService.getAccountGoals(accountID);

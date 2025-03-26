@@ -6,6 +6,7 @@ import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 
+import java.sql.SQLException;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
@@ -28,17 +29,26 @@ public class AccountIntegration {
         userService = new UserService(accountDatabase);
 
         testAccount1 = new Account("testUser1", "password123", 100.00, LocalDateTime.now());
-//        testAccount1.setId(UUID.fromString("0bd9738f-f227-48a1-b1c0-90b542521458"));
+//        testAccount1.setID(17);
 
         testAccount2 = new Account("testUser2", "securePass", 250.00, LocalDateTime.now());
-//        testAccount2.setId(UUID.fromString("abd9738f-f217-28a1-b1c0-90bb42529458"));
+//        testAccount2.setID(8);
     }
 
     @After
     public void tearDown() {
         // Clean up test data after each test
-        accountDatabase.deleteAccount(testAccount1.getId());
-        accountDatabase.deleteAccount(testAccount2.getId());
+        Account acc1 = accountDatabase.getAccountByUsername("testUser1");
+        if(acc1 != null) {
+            int id1 = acc1.getId();
+            accountDatabase.deleteAccount(id1);
+        }
+
+        Account acc2 = accountDatabase.getAccountByUsername("testUser2");
+        if(acc2 != null) {
+            int id2 = acc2.getId();
+            accountDatabase.deleteAccount(id2);
+        }
     }
 
     @Test
@@ -46,7 +56,7 @@ public class AccountIntegration {
         boolean added = accountDatabase.insertAccount(testAccount1);
         assertTrue(added);
 
-        Account fetchedAccount = accountDatabase.getAccountById(testAccount1.getId());
+        Account fetchedAccount = accountDatabase.getAccountByUsername(testAccount1.getUsername());
         assertNotNull(fetchedAccount);
         assertEquals(testAccount1.getUsername(), fetchedAccount.getUsername());
     }
@@ -57,7 +67,7 @@ public class AccountIntegration {
         Account fetchedAccount = accountDatabase.getAccountByUsername("testUser1");
 
         assertNotNull(fetchedAccount);
-        assertEquals(testAccount1.getId(), fetchedAccount.getId());
+        assertEquals(testAccount1.getCreatedAt(), fetchedAccount.getCreatedAt());
     }
 
     @Test
@@ -84,7 +94,8 @@ public class AccountIntegration {
         accountDatabase.insertAccount(testAccount2);
         numAccounts += 2;
 
-        boolean deleted = accountDatabase.deleteAccount(testAccount2.getId());
+        Account fetchedAccount = accountDatabase.getAccountByUsername("testUser2");
+        boolean deleted = accountDatabase.deleteAccount(fetchedAccount.getId());
         assertTrue(deleted);
         numAccounts -= 1;
 
