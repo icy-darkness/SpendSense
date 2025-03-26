@@ -96,9 +96,22 @@ public class BudgetActivity extends AppCompatActivity {
             finish();
         }
     }
-
     private void loadAllBudgets() {
+        //This is the original list
         List<Budget> budgets = budgetService.getAccountBudgets(currentUserID);
+
+        //We update the list to get all the remaining amount values
+        boolean updated = budgetService.updateRemaining(budgets);
+
+        if(updated) // if it happens
+        {
+            // then the budgets list will become a list that includes remaining amount
+            budgets = budgetService.getAccountBudgets(currentUserID);
+        }
+        else {
+            Toast.makeText(this, "Not able to update list to add remaining", Toast.LENGTH_SHORT).show();
+        }
+        //then the list gets updated
         budgetAdapter = new BudgetAdapter(budgets, budget -> {
             // Handle item click
             Toast.makeText(this, StringLiteralsPresentation.SELECTED, Toast.LENGTH_SHORT).show();
@@ -107,20 +120,8 @@ public class BudgetActivity extends AppCompatActivity {
     }
 
     private void addNewBudget() {
-        Budget newBudget = new Budget(
-                currentUserID,
-                "Groceries",
-                500.00,
-                LocalDateTime.now(),
-                LocalDateTime.now().plusDays(30)
-        );
-        newBudget.setId(UUID.randomUUID());
-        if (budgetService.addBudget(newBudget)) {
-            Toast.makeText(this, "Budget Added!", Toast.LENGTH_SHORT).show();
-            loadAllBudgets();
-        } else {
-            Toast.makeText(this, "Failed to add budget!", Toast.LENGTH_SHORT).show();
-        }
+        Intent intent = new Intent(BudgetActivity.this, AddBudgetActivity.class);
+        startActivity(intent);
     }
 
     private void deleteBudget() {

@@ -11,4 +11,6 @@ public interface IBudgetDatabase {
     List<Budget> getBudgetsByAccount(UUID accountID);
     Budget getBudgetById(UUID budgetID);
     List<Budget> getBudgetsByCategory(UUID accountID, String category);
+
+    boolean setRemainingBudgetVar(List<Budget> allBudgets);
 }

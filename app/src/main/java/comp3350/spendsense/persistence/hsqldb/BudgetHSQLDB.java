@@ -195,4 +195,29 @@ public class BudgetHSQLDB implements IBudgetDatabase {
         }
         return result;
     }
+    @Override
+    /**************************************************
+     * Sets the remaining variable from a budget from the database on all budgets by a specified user.
+     *
+     * @param budgetList list of budgets that have the remaining variable updated
+     * @return true if the setting was successful
+     **************************************************/
+    public boolean setRemainingBudgetVar(List <Budget> budgetList) {
+        boolean result = false;
+
+        try (PreparedStatement st = persistentConnection.prepareStatement("UPDATE budgets SET remaining = ? WHERE budget_id = ?")) {
+            for (Budget curr : budgetList)
+            {
+
+                st.setDouble(1, curr.getRemainingAmount());
+                st.setString(2, curr.getBudgetID().toString());
+                st.executeUpdate();
+            }
+            result = true;
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return result;
+    }
+
 }

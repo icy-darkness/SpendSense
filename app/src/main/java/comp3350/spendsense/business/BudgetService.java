@@ -13,7 +13,8 @@ import comp3350.spendsense.persistence.IBudgetDatabase;
 
 public class BudgetService implements IBudgetService {
     private final IBudgetDatabase budgetDB;
-    private static BudgetService inst = null;
+    private static BudgetService instBD = null;
+    private static TransactionService instTD = null;
 
     /**************************************************
      * Builds an instance of BudgetService
@@ -25,13 +26,17 @@ public class BudgetService implements IBudgetService {
     }
 
     /**************************************************
-     * Returns the singleton instance of BudgetService
+     * Returns the singleton instance of BudgetService and TransactionService.
      **************************************************/
     public static BudgetService getInstance() {
-        if (inst == null) {
-            inst = new BudgetService(Services.getBudgetDatabase());
+        if (instBD == null) {
+            instBD = new BudgetService(Services.getBudgetDatabase());
         }
-        return inst;
+        else if(instTD == null)
+        {
+            instTD = new TransactionService(Services.getTransactionDatabase());
+        }
+        return instBD;
     }
     /**************************************************
      * Returns the underlying database instance
@@ -67,17 +72,20 @@ public class BudgetService implements IBudgetService {
     @Override
     public double getRemainingBudget(UUID budgetID) {
         Budget budget = budgetDB.getBudgetById(budgetID);
-        if (budget == null) return 0.0;
+        double totalSpent = 0.0;
+        if (budget == null) return totalSpent;
 
         // Get related transactions from TransactionService
-        List<Transaction> transactions = TransactionService.getInstance()
-                .getAccTransByType(budget.getAccountID(), budget.getCategory());
+        List<Transaction> transactions = instTD.getAccTransByType(budget.getAccountID(), budget.getCategory());
 
-        // Calculate total spent in budget period
-        double totalSpent = transactions.stream()
-                .filter(t -> isWithinDateRange(t.getDate(), budget.getStartDate(), budget.getEndDate()))
-                .mapToDouble(Transaction::getAmount)
-                .sum();
+
+        for (Transaction transaction : transactions) {
+            // Check if the transaction is within the budget's date range
+            if (isWithinDateRange(transaction.getDate(), budget.getStartDate(), budget.getEndDate())) {
+                // Add the transaction's amount to the total spent
+                totalSpent += transaction.getAmount();
+            }
+        }
 
         return budget.getAmount() - totalSpent;
     }
@@ -161,18 +169,17 @@ public class BudgetService implements IBudgetService {
 
         if (isValid) {
             budget = new Budget(userID,category,amount, startDate, endDate);
-
+            budget.setId(UUID.randomUUID());
             // Set remaining amount equal to initial amount
             budget.setRemainingAmount(amount);
         }
-
         return budget;
     }
 
     /**************************************************
      * Converts passed in string to LocalDateTime
      *
-     * @param deadline  string we want to convert
+     * @param deadline  string we want to convert, this will be in LocalDate format
      * @return          LocalDateTime object if string is valid, else null
      **************************************************/
     @Override
@@ -183,7 +190,7 @@ public class BudgetService implements IBudgetService {
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
             date = LocalDateTime.parse(deadline + " 00:00:00", formatter);
         } catch (DateTimeParseException e) {
-            e.printStackTrace();
+            //then this happens
         }
 
         //Ensure deadline is a future date
@@ -219,4 +226,21 @@ public class BudgetService implements IBudgetService {
     private boolean isWithinDateRange(LocalDateTime date, LocalDateTime start, LocalDateTime end) {
         return !date.isBefore(start) && !date.isAfter(end);
     }
+    /**************************************************
+     * Updates all the remaining amount values
+     *
+     * @param allBudgets     list of all the budgets of a certain user that has a newly updated remainder amount
+     * @return              true if so, false if not
+     **************************************************/
+    @Override
+    public boolean updateRemaining(List<Budget> allBudgets)
+    {
+        for(Budget curr: allBudgets)
+        {
+            UUID budgetID  = curr.getBudgetID();
+            curr.setRemainingAmount(this.getRemainingBudget(budgetID));
+        }
+        return budgetDB.setRemainingBudgetVar(allBudgets);
+    }
+
 }

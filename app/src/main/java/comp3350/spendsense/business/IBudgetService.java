@@ -17,4 +17,6 @@ public interface IBudgetService {
     Budget getBudget(UUID userID, String category, String amountStr, String startDateStr, String endDateStr);
     LocalDateTime convertDate(String deadline);
     double convertDouble(String num);
+
+    boolean updateRemaining(List<Budget> allBudgets);
 }

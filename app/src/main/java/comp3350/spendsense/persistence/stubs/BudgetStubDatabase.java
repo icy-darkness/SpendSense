@@ -77,7 +77,13 @@ public class BudgetStubDatabase implements IBudgetDatabase {
         // Return null if budget is not found
         return null;
     }
-
+    /************************************************************
+     * Get a filtered list of budgets specified by category
+     *
+     * @param accountID     id of the account to be found
+     * @param category      the category that the user wants to filter with
+     * @return              The list of budgets of a specific category
+     ************************************************************/
     @Override
     public List<Budget> getBudgetsByCategory(UUID accountID, String category) {
         ArrayList<Budget> result = new ArrayList<Budget>();
@@ -86,6 +92,26 @@ public class BudgetStubDatabase implements IBudgetDatabase {
                 result.add(budget);
 
         return result;
+    }
+    /************************************************************
+     * Inserts a new budget into list of budgets
+     *
+     * @param allBudgets    The budget list that has all the updated remaining amount
+     * @return              True if all the list get updated
+     ************************************************************/
+    @Override
+    public boolean setRemainingBudgetVar(List<Budget> allBudgets) {
+         for(Budget allCurr: allBudgets)
+         {
+             for (Budget listCurr: budgets)
+             {
+                 if(listCurr.getBudgetID() == allCurr.getBudgetID())
+                 {
+                     listCurr.setRemainingAmount(allCurr.getRemainingAmount());
+                 }
+             }
+         }
+        return true;
     }
 
     /************************************************************
