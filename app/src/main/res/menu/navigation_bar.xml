@@ -15,5 +15,9 @@
         android:id="@+id/nav_goals"
         android:icon="@drawable/icon_savings"
         android:title="@string/savings" />
+    <item
+        android:id="@+id/nav_budgets"
+        android:icon="@drawable/icon_savings"
+        android:title="Budgets" />
 
 </menu>

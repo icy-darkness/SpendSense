@@ -18,6 +18,11 @@ public class GoalHSQLDB implements IGoalDatabase {
     private final String dbPath;
     private Connection persistentConnection;
 
+    /**************************************************
+     * Constructs an instance of GoalHSQLDB
+     *
+     * @param dbPath path where the database is stored
+     **************************************************/
     public GoalHSQLDB(final String dbPath) {
         this.dbPath = dbPath;
 

@@ -1,0 +1,17 @@
+Index: app/src/main/java/comp3350/spendsense/objects/Budget.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package comp3350.spendsense.objects;\r\n\r\n// Import Packages\r\nimport java.util.UUID;\r\nimport  java.time.LocalDateTime;\r\n\r\npublic class Budget {\r\n    private final UUID id; //BudgetID\r\n    private final UUID accountID;\r\n    private String category;\r\n    private double amount; //Amount allocated to budget\r\n    private LocalDateTime startDate;\r\n    private LocalDateTime endDate;\r\n\r\n    /************************************************************\r\n     * Constructs a new Budget object\r\n     *\r\n     * @param accountID     Account the budget is associated with\r\n     * @param category      Category of the budget\r\n     * @param amount        Amount available for the budget\r\n     * @param startDate     Start date of the budget\r\n     * @param endDate       End date of the budget\r\n     ************************************************************/\r\n    public Budget(UUID id,UUID accountID, String category, double amount, LocalDateTime startDate, LocalDateTime endDate){\r\n        this.id = id;\r\n        this.accountID = accountID;\r\n        this.category = category;\r\n        this.amount = amount;\r\n        this.startDate = startDate;\r\n        this.endDate = endDate;\r\n    }\r\n\r\n    /* Getter method to retrieve budget amount*/\r\n    public double getAmount() {return amount;}\r\n\r\n    /* Getter method to retrieve budgetID */\r\n    public UUID getBudgetID() {return id;}\r\n\r\n    /* Getter method to retrieve accountID*/\r\n    public UUID getAccountID() {return accountID;}\r\n\r\n    /* Getter method to retrieve budget category*/\r\n    public String getCategory() {return category;}\r\n\r\n    /* Getter method to retrieve when the budget was created */\r\n    public LocalDateTime getStartDate() { return startDate;}\r\n\r\n    /* Getter method to retrieve when budget was closed */\r\n    public LocalDateTime getEndDate(){ return endDate; }\r\n\r\n}\r\n
+===================================================================
+diff --git a/app/src/main/java/comp3350/spendsense/objects/Budget.java b/app/src/main/java/comp3350/spendsense/objects/Budget.java
+--- a/app/src/main/java/comp3350/spendsense/objects/Budget.java	(revision 1092571ba152398ca0bcae8d3bbae91bdca5d895)
++++ b/app/src/main/java/comp3350/spendsense/objects/Budget.java	(date 1742264972775)
+@@ -4,7 +4,7 @@
+ import java.util.UUID;
+ import  java.time.LocalDateTime;
+ 
+-public class Budget {
++public class Budget { 
+     private final UUID id; //BudgetID
+     private final UUID accountID;
+     private String category;

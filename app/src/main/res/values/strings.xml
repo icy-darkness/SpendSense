@@ -40,5 +40,12 @@
     <string name="current">Current:</string>
     <string name="dead">Deadline:</string>
     <string name="savings">Savings</string>
+    <string name="budget_list">Budget List</string>
+    <string name="add_new_budget">Add New Budget</string>
+    <string name="delete_selected_budget">Delete Selected Budget</string>
+    <string name="total_amount_label">Total Amount: $%.2f</string>
+    <string name="remaining_label">Remaining: $%.2f</string>
+    <string name="daily_label">Daily Allowance: $%.2f</string>
+    <string name="date_range_label">From %s to %s</string>
 
 </resources>

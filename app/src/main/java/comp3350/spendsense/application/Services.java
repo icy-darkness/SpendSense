@@ -1,14 +1,17 @@
 package comp3350.spendsense.application;
 
 import comp3350.spendsense.persistence.IAccountDatabase;
+import comp3350.spendsense.persistence.IBudgetDatabase;
 import comp3350.spendsense.persistence.IGoalDatabase;
 import comp3350.spendsense.persistence.ITransactionDatabase;
 
 import comp3350.spendsense.persistence.hsqldb.AccountHSQLDB;
+import comp3350.spendsense.persistence.hsqldb.BudgetHSQLDB;
 import comp3350.spendsense.persistence.hsqldb.GoalHSQLDB;
 import comp3350.spendsense.persistence.hsqldb.TransactionHSQLDB;
 
 import comp3350.spendsense.persistence.stubs.AccountStubDatabase;
+import comp3350.spendsense.persistence.stubs.BudgetStubDatabase;
 import comp3350.spendsense.persistence.stubs.GoalStubDatabase;
 import comp3350.spendsense.persistence.stubs.TransactionStubDatabase;
 
@@ -16,6 +19,7 @@ public class Services {
     private static IAccountDatabase accountsDB = null;
     private static ITransactionDatabase transactionDB = null;
     private static IGoalDatabase goalDB = null;
+    private static IBudgetDatabase budgetDB = null;
     private static boolean forProduction = true; //Change to true to use HSQLDB, otherwise false for stubDB
 
     /**************************************************
@@ -61,5 +65,19 @@ public class Services {
             }
         }
         return goalDB;
+    }
+    /**************************************************
+     * Gets and initializes the budgets database
+     **************************************************/
+    public static synchronized IBudgetDatabase getBudgetDatabase()
+    {
+        if (budgetDB == null) {
+            if(forProduction){
+                budgetDB = new BudgetHSQLDB(Main.getDBPathName());
+            }else{
+                budgetDB = new BudgetStubDatabase();
+            }
+        }
+        return budgetDB;
     }
 }

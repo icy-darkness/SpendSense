@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Add New Budget"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="20dp" />
+
+    <EditText
+        android:id="@+id/getCategory"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/category"
+        app:layout_constraintTop_toBottomOf="@id/tvTitle"
+        android:layout_marginTop="20dp" />
+
+    <EditText
+        android:id="@+id/getAmount"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/amount"
+        android:inputType="numberDecimal"
+        app:layout_constraintTop_toBottomOf="@id/getCategory"
+        android:layout_marginTop="10dp" />
+
+    <EditText
+        android:id="@+id/getStartDate"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Start date"
+        android:inputType="date"
+        app:layout_constraintTop_toBottomOf="@id/getAmount"
+        android:layout_marginTop="10dp" />
+
+    <EditText
+        android:id="@+id/getEndDate"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="End date"
+        android:inputType="date"
+        app:layout_constraintTop_toBottomOf="@id/getStartDate"
+        android:layout_marginTop="10dp" />
+
+    <Button
+        android:id="@+id/buttonSubmitBudget"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Add Budget"
+        app:layout_constraintTop_toBottomOf="@id/getEndDate"
+        android:layout_marginTop="20dp" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

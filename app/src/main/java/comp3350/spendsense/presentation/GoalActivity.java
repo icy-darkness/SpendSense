@@ -58,6 +58,10 @@ public class GoalActivity extends AppCompatActivity {
             } else if (itemId == R.id.nav_goals) {
                 // You are already in the Goals tab; you can refresh if needed
                 return true;
+            } else if (itemId == R.id.nav_budgets) {
+                Intent intent = new Intent(GoalActivity.this, BudgetActivity.class);
+                startActivity(intent);
+                return true;
             } else {
                 return false;
             }
@@ -104,10 +108,14 @@ public class GoalActivity extends AppCompatActivity {
      */
     private void allGoalList() {
         List<Goal> goalList = goalService.getAccountGoals(currentUserID);
-        goalAdapter = new GoalAdapter(goalList, goal -> {
-            // Handle item click
-            Toast.makeText(this, StringLiteralsPresentation.SELECTED + goal.getName(), Toast.LENGTH_SHORT).show();
-        });
+        goalAdapter = new GoalAdapter(goalList);
+
+
+        //-------------------------------------------------------
+//                goal -> {
+//            // Handle item click
+//            Toast.makeText(this, StringLiteralsPresentation.SELECTED + goal.getName(), Toast.LENGTH_SHORT).show();
+//        });
         recyclerView.setAdapter(goalAdapter);
     }
 

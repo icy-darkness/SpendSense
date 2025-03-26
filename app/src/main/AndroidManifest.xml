@@ -46,6 +46,17 @@
             android:exported="true"
             />
 
+        <activity
+            android:name="comp3350.spendsense.presentation.AddBudgetActivity"
+            android:theme="@style/Theme.SpendSense"
+            android:exported="true"
+            />
+        <activity
+            android:name="comp3350.spendsense.presentation.BudgetActivity"
+            android:theme="@style/Theme.SpendSense"
+            android:exported="true"
+            />
+
     </application>
 
 

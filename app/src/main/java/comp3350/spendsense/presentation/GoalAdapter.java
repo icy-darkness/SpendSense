@@ -1,16 +1,12 @@
 package comp3350.spendsense.presentation;
 
 import android.content.Context;
-import android.graphics.Color;
 import android.view.LayoutInflater;
-import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
-
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
-
 import java.text.SimpleDateFormat;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
@@ -18,7 +14,6 @@ import java.time.ZonedDateTime;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
-
 import comp3350.spendsense.objects.Goal;
 import comp3350.spendsense.R;
 
@@ -29,18 +24,9 @@ import comp3350.spendsense.R;
  */
 public class GoalAdapter extends RecyclerView.Adapter<GoalAdapter.GoalViewHolder> {
     private List<Goal> goalList;
-    private OnGoalClickListener listener;
-    private int selectedPosition = RecyclerView.NO_POSITION; // Track selected position
-    private Goal selectedGoal = null; // Store selected transaction
 
-    public interface OnGoalClickListener {
-        void onGoalClick(Goal goal);
-    }
-
-    public GoalAdapter(List<Goal> goalList, OnGoalClickListener listener)
-    {
+    public GoalAdapter(List<Goal> goalList) {
         this.goalList = goalList;
-        this.listener = listener;
     }
 
     /**
@@ -66,67 +52,20 @@ public class GoalAdapter extends RecyclerView.Adapter<GoalAdapter.GoalViewHolder
         Context context = holder.itemView.getContext();
 
         holder.tvGoalName.setText(context.getString(R.string.category_label, goal.getName()));
-        holder.tvTargetAmount.setText(context.getString(R.string.target_label, goal.getTargetAmount()));
-        holder.tvCurrentAmount.setText(context.getString(R.string.current_label, goal.getCurrentAmount()));
+        holder.tvTargetAmount.setText(context.getString(R.string.amount_label, goal.getTargetAmount()));
+        holder.tvCurrentAmount.setText(context.getString(R.string.amount_label, goal.getCurrentAmount()));
 
         // Format the deadline from LocalDateTime to a readable string
         LocalDateTime localDateTime = goal.getDeadline();
 
         ZonedDateTime zonedDateTime = localDateTime.atZone(ZoneId.systemDefault());
         Date date = Date.from(zonedDateTime.toInstant());
-        SimpleDateFormat sdf = new SimpleDateFormat(StringLiteralsPresentation.DATE_FORMAT_2, Locale.getDefault());
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault());
         String formattedDate = sdf.format(date);
 
-        holder.tvDeadline.setText(context.getString(R.string.deadline_label, formattedDate));
-
-        // Apply background color based on selection
-        if (position == selectedPosition) {
-            holder.itemView.setBackgroundColor(Color.parseColor(StringLiteralsPresentation.GREEN)); // Highlight selected item
-        } else {
-            holder.itemView.setBackgroundColor(Color.WHITE); // Default background
-        }
-
-        // Set click listener
-        holder.itemView.setOnClickListener(v -> {
-            if (listener != null) {
-                listener.onGoalClick(goal);
-            }
-
-            int newPosition = holder.getBindingAdapterPosition(); // Use getBindingAdapterPosition()
-            if (newPosition == RecyclerView.NO_POSITION) return; // Ensure valid position
-
-            // Update selected position and refresh UI
-            int previousPosition = selectedPosition;
-            selectedPosition = newPosition;
-            selectedGoal = goal; // Store selected transaction
-
-            notifyItemChanged(previousPosition); // Refresh previously selected item
-            notifyItemChanged(selectedPosition); // Refresh newly selected item
-        });
-
-        holder.itemView.setOnTouchListener((v, event) -> {
-            switch (event.getAction()) {
-                case MotionEvent.ACTION_DOWN:  // When the user touches the item
-                    holder.itemView.setBackgroundColor(Color.parseColor(StringLiteralsPresentation.DARK_GREEN));
-                    break;
-                case MotionEvent.ACTION_UP:    // When the user lifts their finger
-                    holder.itemView.setBackgroundColor(Color.WHITE); // Reset to default
-                    v.performClick(); // Call performClick() to handle actual click event
-                    break;
-                case MotionEvent.ACTION_CANCEL:
-                    holder.itemView.setBackgroundColor(Color.WHITE); // Reset to default
-                    break;
-            }
-            return true; // Return true to consume the event
-        });
+        holder.tvDeadline.setText(context.getString(R.string.date_label, formattedDate));
     }
 
-    /**
-     * Returns the currently selected goal.
-     */
-    public Goal getSelectedGoal() {
-        return selectedGoal;
-    }
 
     /**
      * Returns the total number of items in the Goal list.
@@ -138,6 +77,12 @@ public class GoalAdapter extends RecyclerView.Adapter<GoalAdapter.GoalViewHolder
             size = goalList.size();
         }
         return size;
+    }
+
+
+    //NEED TO DO
+    public Goal getSelectedGoal() {
+        return null;
     }
 
 
@@ -156,6 +101,10 @@ public class GoalAdapter extends RecyclerView.Adapter<GoalAdapter.GoalViewHolder
             tvDeadline = itemView.findViewById(R.id.tvDeadline);
         }
     }
-
+    public void updateData(List<Goal> newGoals) {
+        goalList.clear();
+        goalList.addAll(newGoals);
+        notifyDataSetChanged();
+    }
 
 }

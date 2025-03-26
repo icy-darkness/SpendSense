@@ -39,6 +39,7 @@ public class TransactionHSQLDB implements ITransactionDatabase {
      *
      * @param rs The result set containing transaction data
      * @return A Transaction object populated with result set data
+     * @throws SQLException if a database access error occurs
      **************************************************/
     private Transaction fromResultSet(final ResultSet rs) throws SQLException {
         final String accountID = rs.getString("account_ID");

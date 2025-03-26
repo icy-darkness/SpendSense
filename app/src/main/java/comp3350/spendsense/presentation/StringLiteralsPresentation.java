@@ -35,5 +35,9 @@ public class StringLiteralsPresentation {
     public static final String GREEN = "#A9FFA9";
     public static final String DARK_GREEN = "#DDFFDD";
 
-
+    public static final String BUDGET_ADDED = "Budget added!";
+    public static final String BUDGET_FAILED = "Failed to add Budget!";
+    public static final String BUDGET_DELETED = "Budget Deleted!";
+    public static final String BUDGET_DELETE_FAILED = "Failed to delete Budget";
+    public static final String NO_BUDGET_SELECTED = "No budget selected!";
 }
