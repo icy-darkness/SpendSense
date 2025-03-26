@@ -29,7 +29,7 @@ public class TransactionActivity extends AppCompatActivity {
     private TransactionAdapter transactionAdapter;
     private ITransactionService transactionService;
     private IUserService userService;
-    private UUID currentUserID;
+    private int currentUserID;
 
 
     /**

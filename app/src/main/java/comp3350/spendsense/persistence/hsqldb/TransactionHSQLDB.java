@@ -9,7 +9,6 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
 
 import comp3350.spendsense.objects.Transaction;
 import comp3350.spendsense.objects.enums.TransactionType;
@@ -41,13 +40,13 @@ public class TransactionHSQLDB implements ITransactionDatabase {
      * @return A Transaction object populated with result set data
      **************************************************/
     private Transaction fromResultSet(final ResultSet rs) throws SQLException {
-        final String accountID = rs.getString("account_ID");
+        final int accountID = rs.getInt("account_ID");
         final String category = rs.getString("category");
         final double amount = rs.getDouble("amount");
         final String transactionType = rs.getString("transaction_Type");
         final String date = rs.getString("date");
         final String description = rs.getString("description");
-        final String transactionID = rs.getString("transaction_ID");
+        final int transactionID = rs.getInt("transaction_ID");
         //Change format depending on what we want
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
         LocalDateTime created = LocalDateTime.parse(date, formatter);
@@ -58,8 +57,8 @@ public class TransactionHSQLDB implements ITransactionDatabase {
         }else{
             type = TransactionType.EXPENSE;
         }
-        Transaction transaction = new Transaction(UUID.fromString(accountID), category, amount, type, created, description);
-        transaction.setId(UUID.fromString(transactionID));
+        Transaction transaction = new Transaction(accountID, category, amount, type, created, description);
+        transaction.setId(transactionID);
         return transaction;
 
     }
@@ -71,12 +70,12 @@ public class TransactionHSQLDB implements ITransactionDatabase {
      * @return A list of transactions associated with the given account
      **************************************************/
     @Override
-    public List<Transaction> getTransactionsByAccount(UUID accountId) {
+    public List<Transaction> getTransactionsByAccount(int accountId) {
         List<Transaction> transactions = new ArrayList<>();
 
         try {
             final PreparedStatement st = persistentConnection.prepareStatement("SELECT * FROM transactions WHERE account_id=?");
-            st.setString(1, accountId.toString());
+            st.setInt(1, accountId);
 
             final ResultSet rs = st.executeQuery();
             while(rs.next()) {
@@ -104,12 +103,12 @@ public class TransactionHSQLDB implements ITransactionDatabase {
      * @return A list of transactions filtered by the given account and type
      **************************************************/
     @Override
-    public List<Transaction> getTransactionsByType(UUID accountId, String transactionType) {
+    public List<Transaction> getTransactionsByType(int accountId, String transactionType) {
         List<Transaction> transactions = new ArrayList<>();
 
         try {
             final PreparedStatement st = persistentConnection.prepareStatement("SELECT * FROM transactions WHERE account_id=? AND transaction_type=?");
-            st.setString(1, accountId.toString());
+            st.setInt(1, accountId);
             st.setString(2,transactionType);
 
             final ResultSet rs = st.executeQuery();
@@ -144,23 +143,22 @@ public class TransactionHSQLDB implements ITransactionDatabase {
     public boolean insertTransaction(Transaction transaction) {
         boolean inserted = false;
         try {
-            final PreparedStatement st = persistentConnection.prepareStatement("INSERT INTO transactions VALUES(?, ?, ?, ?, ?, ?, ?)");
+            final PreparedStatement st = persistentConnection.prepareStatement("INSERT INTO transactions (ACCOUNT_ID, CATEGORY, AMOUNT, TRANSACTION_TYPE, DATE, DESCRIPTION) VALUES(?, ?, ?, ?, ?, ?)");
 
-            st.setString(1, transaction.getTransactionId().toString());
-            st.setString(2, transaction.getAccountID().toString());
-            st.setString(3, transaction.getCategory());
-            st.setDouble(4,transaction.getAmount());
+            st.setInt(1, transaction.getAccountID());
+            st.setString(2, transaction.getCategory());
+            st.setDouble(3,transaction.getAmount());
             String type;
             if(transaction.getTransactionType().equals(TransactionType.INCOME)){
                 type = "INCOME";
             }else{
                 type = "EXPENSE";
             }
-            st.setString(5, type);
+            st.setString(4, type);
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
             String formattedDate = transaction.getDate().format(formatter);
-            st.setString(6, formattedDate);
-            st.setString(7, transaction.getDescription());
+            st.setString(5, formattedDate);
+            st.setString(6, transaction.getDescription());
 
             st.executeUpdate();
             inserted = true;
@@ -177,12 +175,12 @@ public class TransactionHSQLDB implements ITransactionDatabase {
      * @return True if the transaction was deleted successfully, else false
      **************************************************/
     @Override
-    public boolean deleteTransaction(UUID transactionId) {
+    public boolean deleteTransaction(int transactionId) {
         boolean result = false;
 
         try {
             final PreparedStatement sc = persistentConnection.prepareStatement("DELETE FROM transactions WHERE transaction_id = ?");
-            sc.setString(1, transactionId.toString());
+            sc.setInt(1, transactionId);
             sc.executeUpdate();
             result = true;
         } catch (SQLException e) {

@@ -8,8 +8,8 @@ import comp3350.spendsense.objects.Transaction;
 public interface ITransactionService {
     static TransactionService getInstance() { return TransactionService.getInstance();}
     boolean addTransaction(Transaction trans);
-    boolean deleteTransaction(UUID transactionID);
-    List<Transaction> getAccountTrans(UUID accountID);
-    List<Transaction> getAccTransByType(UUID accountID,String type);
-    Transaction getTransaction (UUID userID, String category, String amt, String t, String description);
+    boolean deleteTransaction(int transactionID);
+    List<Transaction> getAccountTrans(int accountID);
+    List<Transaction> getAccTransByType(int accountID,String type);
+    Transaction getTransaction (int userID, String category, String amt, String t, String description);
 }

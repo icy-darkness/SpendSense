@@ -12,9 +12,9 @@ public class GoalTest {
         Goal goal;
         System.out.println("\nStarting testGoal");
 
-        goal = new Goal(UUID.fromString("f8c3de3d-1fea-4d7c-a8b0-29f63c4c3454"), "Spending on a fragrance", 500.00, 250.00, LocalDateTime.of(2021, 12, 31, 23, 59));
+        goal = new Goal(2, "Spending on a fragrance", 500.00, 250.00, LocalDateTime.of(2021, 12, 31, 23, 59));
         assertNotNull(goal);
-        assertTrue("f8c3de3d-1fea-4d7c-a8b0-29f63c4c3454".equals((goal.getAccountID().toString())));
+        assertTrue(2 == goal.getAccountID());
         assertTrue(500 == goal.getTargetAmount());
         assertTrue(250 == goal.getCurrentAmount());
 

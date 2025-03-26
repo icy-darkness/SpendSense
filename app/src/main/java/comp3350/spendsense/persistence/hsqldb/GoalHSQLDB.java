@@ -36,17 +36,17 @@ public class GoalHSQLDB implements IGoalDatabase {
      * @throws SQLException if a database access error occurs
      **************************************************/
     private Goal fromResultSet(final ResultSet rs) throws SQLException {
-        final String accountID = rs.getString("account_ID");
+        final int accountID = rs.getInt("account_ID");
         final String name = rs.getString("name");
         final double targetAmount = rs.getDouble("target_amount");
         final double currentAmount = rs.getDouble("current_amount");
         final String deadline = rs.getString("deadline");
-        final String goalID = rs.getString("goal_ID");
+        final int goalID = rs.getInt("goal_ID");
         //Change format depending on what we want
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
         LocalDateTime date = LocalDateTime.parse(deadline, formatter);
-        Goal goal = new Goal(UUID.fromString(accountID), name, targetAmount, currentAmount, date);
-        goal.setId(UUID.fromString(goalID));
+        Goal goal = new Goal(accountID, name, targetAmount, currentAmount, date);
+        goal.setId(goalID);
         return goal;
     }
 
@@ -57,12 +57,12 @@ public class GoalHSQLDB implements IGoalDatabase {
      * @return A list of Goal objects belonging to the specified account
      **************************************************/
     @Override
-    public List<Goal> getGoalsByAccount(UUID accountId) {
+    public List<Goal> getGoalsByAccount(int accountId) {
         List<Goal> goals = new ArrayList<>();
 
         try {
             final PreparedStatement st = persistentConnection.prepareStatement("SELECT * FROM goals WHERE account_id=?");
-            st.setString(1, accountId.toString());
+            st.setInt(1, accountId);
 
             final ResultSet rs = st.executeQuery();
             while(rs.next()) {
@@ -89,12 +89,12 @@ public class GoalHSQLDB implements IGoalDatabase {
      * @return Goal object if found, otherwise null
      **************************************************/
     @Override
-    public Goal getGoalById(UUID goalId) {
+    public Goal getGoalById(int goalId) {
         Goal goal = null;
 
         try {
             final PreparedStatement st = persistentConnection.prepareStatement("SELECT * FROM goals WHERE account_id=?");
-            st.setString(1, goalId.toString());
+            st.setInt(1, goalId);
 
             final ResultSet rs = st.executeQuery();
             if(rs.next()){
@@ -127,16 +127,16 @@ public class GoalHSQLDB implements IGoalDatabase {
     public boolean insertGoal(Goal goal) {
         boolean inserted = false;
         try {
-            final PreparedStatement st = persistentConnection.prepareStatement("INSERT INTO goals VALUES(?, ?, ?, ?, ?, ?)");
+            final PreparedStatement st = persistentConnection.prepareStatement("INSERT INTO GOALS (ACCOUNT_ID, NAME, TARGET_AMOUNT, CURRENT_AMOUNT, DEADLINE) VALUES(?, ?, ?, ?, ?)");
 
-            st.setString(1, goal.getGoalID().toString());
-            st.setString(2, goal.getAccountID().toString());
-            st.setString(3, goal.getName());
-            st.setDouble(4, goal.getTargetAmount());
-            st.setDouble(5, goal.getCurrentAmount());
+//            st.setInt(1, goal.getGoalID());
+            st.setInt(1, goal.getAccountID());
+            st.setString(2, goal.getName());
+            st.setDouble(3, goal.getTargetAmount());
+            st.setDouble(4, goal.getCurrentAmount());
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
             String formattedDate = goal.getDeadline().format(formatter);
-            st.setString(6, formattedDate);
+            st.setString(5, formattedDate);
 
             st.executeUpdate();
             inserted = true;
@@ -153,12 +153,12 @@ public class GoalHSQLDB implements IGoalDatabase {
      * @return true if deletion was successful, otherwise false
      **************************************************/
     @Override
-    public boolean deleteGoal(UUID goalId) {
+    public boolean deleteGoal(int goalId) {
         boolean result = false;
 
         try {
             final PreparedStatement sc = persistentConnection.prepareStatement("DELETE FROM goals WHERE goal_id = ?");
-            sc.setString(1, goalId.toString());
+            sc.setInt(1, goalId);
             sc.executeUpdate();
             result = true;
         } catch (SQLException e) {

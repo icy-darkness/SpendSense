@@ -20,14 +20,14 @@ public class TransactionIntegration {
 
     private TransactionService transactionService;
     private ITransactionDatabase transactionDatabase;
-    private UUID accountId;
+    private int accountId;
     private Transaction testTransaction1, testTransaction2;
 
     @Before
     public void setUp() {
         transactionDatabase = new TransactionHSQLDB("SpendSense");
         transactionService = new TransactionService(transactionDatabase);
-        accountId = UUID.fromString("00da8a4a-3bab-4591-a5f0-8f644a6b8f7f");
+        accountId = 3;
 
         // Ensure we start fresh
         List<Transaction> existingTransactions = transactionService.getAccountTrans(accountId);
@@ -38,12 +38,12 @@ public class TransactionIntegration {
         testTransaction1 = new Transaction(
                 accountId, "Groceries", 30.00, TransactionType.EXPENSE, LocalDateTime.now(), "Bought food"
         );
-        testTransaction1.setId(UUID.randomUUID());
+//        testTransaction1.setId(UUID.randomUUID());
 
         testTransaction2 = new Transaction(
                 accountId, "Salary", 500.00, TransactionType.INCOME, LocalDateTime.now(), "Monthly salary"
         );
-        testTransaction2.setId(UUID.randomUUID());
+//        testTransaction2.setId(UUID.randomUUID());
     }
 
 

@@ -28,10 +28,10 @@ public class AccountIntegration {
         userService = new UserService(accountDatabase);
 
         testAccount1 = new Account("testUser1", "password123", 100.00, LocalDateTime.now());
-        testAccount1.setId(UUID.fromString("0bd9738f-f227-48a1-b1c0-90b542521458"));
+//        testAccount1.setId(UUID.fromString("0bd9738f-f227-48a1-b1c0-90b542521458"));
 
         testAccount2 = new Account("testUser2", "securePass", 250.00, LocalDateTime.now());
-        testAccount2.setId(UUID.fromString("abd9738f-f217-28a1-b1c0-90bb42529458"));
+//        testAccount2.setId(UUID.fromString("abd9738f-f217-28a1-b1c0-90bb42529458"));
     }
 
     @After

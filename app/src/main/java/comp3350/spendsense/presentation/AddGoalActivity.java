@@ -20,7 +20,7 @@ import comp3350.spendsense.objects.Goal;
 public class AddGoalActivity extends Activity {
     private IGoalService goalService;
     private IUserService userService;
-    private UUID currentUserID;
+    private int currentUserID;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

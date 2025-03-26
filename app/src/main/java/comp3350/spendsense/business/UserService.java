@@ -98,15 +98,19 @@ public class UserService implements IUserService{
      * @return          True if account created successfully, false otherwise
      **************************************************/
     public boolean createUser(String username, String password) {
+        boolean created = true;
+        Account newAccount = null;
+
         // Check if the username already exists
         if (doesUserExist(username)) {
-            return false;  // Username already exists, return false
+            created = false;  // Username already exists, return false
+        }else{
+            // Create a new account with the current time as createdAt and a balance of 0
+            newAccount = new Account(username, password, 0.0, LocalDateTime.now());
+            created = accountDB.insertAccount(newAccount);
         }
 
-        // Create a new account with the current time as createdAt and a balance of 0
-        Account newAccount = new Account(username, password, 0.0, LocalDateTime.now());
-        newAccount.setId(UUID.randomUUID());
         // Save the new account to the database
-       return accountDB.insertAccount(newAccount);
+       return created;
     }
 }

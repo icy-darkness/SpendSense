@@ -4,7 +4,6 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.List;
-import java.util.UUID;
 
 import comp3350.spendsense.application.Services;
 import comp3350.spendsense.objects.Goal;
@@ -50,7 +49,7 @@ public class GoalService implements IGoalService{
      * @return          True if the goal deleted already exists, false otherwise
      **************************************************/
     @Override
-    public boolean deleteGoal(UUID goalID) {
+    public boolean deleteGoal(int goalID) {
         return goalDB.deleteGoal(goalID);
     }
 
@@ -61,7 +60,7 @@ public class GoalService implements IGoalService{
      * @return          List of goals if successful, null otherwise
      **************************************************/
     @Override
-    public List<Goal> getAccountGoals(UUID accountID) {
+    public List<Goal> getAccountGoals(int accountID) {
         return goalDB.getGoalsByAccount(accountID);
     }
 
@@ -116,7 +115,7 @@ public class GoalService implements IGoalService{
      * @return              Goal object if all inputs are valid, else null
      **************************************************/
     @Override
-    public Goal getGoal(UUID userID, String name, String targ, String curr, String deadline) {
+    public Goal getGoal(int userID, String name, String targ, String curr, String deadline) {
         Goal goal = null;
         boolean added = true;
 
@@ -138,7 +137,7 @@ public class GoalService implements IGoalService{
 
         if (added) {
             goal = new Goal(userID, name, target, current, date);
-            goal.setId(UUID.randomUUID());
+//            goal.setId(UUID.randomUUID());
         }
         return goal;
     }

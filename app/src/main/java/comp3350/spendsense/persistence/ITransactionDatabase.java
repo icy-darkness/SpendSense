@@ -6,8 +6,8 @@ import java.util.UUID;
 import comp3350.spendsense.objects.Transaction;
 
 public interface ITransactionDatabase {
-    List<Transaction> getTransactionsByAccount(UUID accountId);
-    List<Transaction> getTransactionsByType(UUID accountId, String type);
+    List<Transaction> getTransactionsByAccount(int accountId);
+    List<Transaction> getTransactionsByType(int accountId, String type);
     boolean insertTransaction(Transaction transaction);
-    boolean deleteTransaction(UUID transactionId);
+    boolean deleteTransaction(int transactionId);
 }

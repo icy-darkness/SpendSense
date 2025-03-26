@@ -1,12 +1,11 @@
 package comp3350.spendsense.objects;
 
 // Import Packages
-import java.util.UUID;
 import java.time.LocalDateTime;
 
 public class Goal {
-    private final UUID accountID;
-    private UUID id; //GoalID
+    private final int accountID;
+    private int id; //GoalID
     private String name;
     private double targetAmount;
     private double currentAmount;
@@ -21,7 +20,7 @@ public class Goal {
      * @param currentAmount     Amount currently saved
      * @param deadline          Date to achieve goal by
      ************************************************************/
-    public Goal(UUID accountID, String name, double targetAmount, double currentAmount, LocalDateTime deadline) {
+    public Goal(int accountID, String name, double targetAmount, double currentAmount, LocalDateTime deadline) {
         this.accountID = accountID;
         this.name = name;
         this.targetAmount = targetAmount;
@@ -30,20 +29,17 @@ public class Goal {
     }
 
     /*Setter method to set goal ID */
-    public void setId(UUID id) {
-        if (this.id == null)
-            this.id = id;
-        else
-            throw new IllegalStateException("ID has already been set.");
+    public void setId(int id) {
+        this.id = id;
     }
 
     /* Getter method to retrieve accountID*/
-    public UUID getAccountID() {
+    public int getAccountID() {
         return accountID;
     }
 
     /* Getter method to retrieve goalID*/
-    public UUID getGoalID() {
+    public int getGoalID() {
         return id;
     }
 

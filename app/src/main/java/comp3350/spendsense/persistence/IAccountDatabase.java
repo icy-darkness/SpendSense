@@ -6,9 +6,9 @@ import java.util.UUID;
 import comp3350.spendsense.objects.Account;
 
 public interface IAccountDatabase {
-    Account getAccountById(UUID id);
+    Account getAccountById(int id);
     Account getAccountByUsername(String username);
     List<Account> getAllAccounts();
     boolean insertAccount(Account account);
-    boolean deleteAccount(UUID id);
+    boolean deleteAccount(int id);
 }

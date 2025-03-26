@@ -24,7 +24,7 @@ public class AddTransactionActivity extends Activity{
 
     private ITransactionService transactionService;
     private IUserService userService;
-    private UUID currentUserID;
+    private int currentUserID;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

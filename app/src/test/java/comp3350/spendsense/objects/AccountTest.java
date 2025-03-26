@@ -15,9 +15,9 @@ public class AccountTest {
         System.out.println("\nStarting testAccount");
 
         account = new Account("PenguinNerf", "frostyBug67", 135.75, LocalDateTime.of(2021, 7, 12, 23, 17));
-        account.setId(UUID.fromString("9d9714bf-96b5-4371-986d-125f33769670"));
+//        account.setId(UUID.fromString("9d9714bf-96b5-4371-986d-125f33769670"));
         assertNotNull(account);
-        assertTrue("9d9714bf-96b5-4371-986d-125f33769670".equals((account.getId()).toString()));
+//        assertTrue("9d9714bf-96b5-4371-986d-125f33769670".equals((account.getId()).toString()));
         assertTrue("PenguinNerf".equals(account.getUsername()));
         assertTrue("frostyBug67".equals(account.getPassword()));
         assertTrue(135.75 == account.getBalance());

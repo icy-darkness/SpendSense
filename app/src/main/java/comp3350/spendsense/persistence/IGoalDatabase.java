@@ -6,8 +6,8 @@ import java.util.UUID;
 import comp3350.spendsense.objects.Goal;
 
 public interface IGoalDatabase {
-    List<Goal> getGoalsByAccount(UUID accountId);
-    Goal getGoalById(UUID goalId);
+    List<Goal> getGoalsByAccount(int accountId);
+    Goal getGoalById(int goalId);
     boolean insertGoal(Goal goal);
-    boolean deleteGoal(UUID goalId);
+    boolean deleteGoal(int goalId);
 }

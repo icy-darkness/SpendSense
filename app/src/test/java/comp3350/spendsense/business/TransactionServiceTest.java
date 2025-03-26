@@ -16,23 +16,23 @@ import comp3350.spendsense.presentation.StringLiteralsPresentation;
 public class TransactionServiceTest {
 
     private ITransactionService transactionService;
-    private UUID accountId;
+    private int accountId;
     private Transaction testTransaction1, testTransaction2;
 
     @Before
     public void setUp() {
         transactionService = new TransactionService(new TransactionStubDatabase());
-        accountId = UUID.randomUUID();
+        accountId = 1;
 
         testTransaction1 = new Transaction(
                 accountId, "Groceries", 30.00, TransactionType.EXPENSE, LocalDateTime.now(), "Bought food"
         );
-        testTransaction1.setId(UUID.randomUUID());
+//        testTransaction1.setId(UUID.randomUUID());
 
         testTransaction2 = new Transaction(
                 accountId, "Salary", 500.00, TransactionType.INCOME, LocalDateTime.now(), "Monthly salary"
         );
-        testTransaction2.setId(UUID.randomUUID());
+//        testTransaction2.setId(UUID.randomUUID());
     }
 
     @Test
@@ -92,7 +92,7 @@ public class TransactionServiceTest {
 
     @Test
     public void testGetTransaction_ValidIncomeTransaction() {
-        UUID userID = UUID.randomUUID();
+        int userID = 2;
         String category = "Salary";
         String amount = "1000";
         String type = "Income";
@@ -108,7 +108,7 @@ public class TransactionServiceTest {
 
     @Test
     public void testGetTransaction_ValidExpenseTransaction() {
-        UUID userID = UUID.randomUUID();
+        int userID = 2;
         String category = "Groceries";
         String amount = "200.50";
         String type = "Expense";

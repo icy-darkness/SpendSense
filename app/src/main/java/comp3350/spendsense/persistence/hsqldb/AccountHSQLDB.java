@@ -1,14 +1,11 @@
 package comp3350.spendsense.persistence.hsqldb;
 
-import android.util.Log;
-
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
-import java.util.UUID;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.ArrayList;
@@ -48,12 +45,12 @@ public class AccountHSQLDB implements IAccountDatabase {
         final String password = rs.getString("password");
         final String createdAt = rs.getString("createdAt");
         final double balance = rs.getDouble("balance");
-        final String id = rs.getString("id");
+        final int id = rs.getInt("id");
         //Change format depending on what we want
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
         LocalDateTime created = LocalDateTime.parse(createdAt, formatter);
         Account acc = new Account(username, password, balance, created);
-        acc.setId(UUID.fromString(id));
+        acc.setID(id);
         return acc;
     }
     /**************************************************
@@ -63,19 +60,16 @@ public class AccountHSQLDB implements IAccountDatabase {
      * @return     returns Account of id if successful, else null
      **************************************************/
     @Override
-    public Account getAccountById(UUID id) {
+    public Account getAccountById(int id) {
         Account account = null;
 
         try (final Connection c = connection()) {
             final PreparedStatement st = c.prepareStatement("SELECT * FROM accounts WHERE id=?");
-            st.setString(1, id.toString());
+            st.setInt(1, id);
 
             final ResultSet rs = st.executeQuery();
             if(rs.next()){
-                account =fromResultSet(rs);
-            }else{
-                //Does not exist
-                account = null;
+                account = fromResultSet(rs);
             }
 
             rs.close();
@@ -84,7 +78,6 @@ public class AccountHSQLDB implements IAccountDatabase {
         catch (SQLException e)
         {
             e.printStackTrace();
-            account = null;
         }
 
         return account;
@@ -164,16 +157,16 @@ public class AccountHSQLDB implements IAccountDatabase {
 
         if(inserted) {
             try (final Connection c = connection()) {
-                final PreparedStatement st = c.prepareStatement("INSERT INTO accounts VALUES(?, ?, ?, ?, ?)");
+                final PreparedStatement st = c.prepareStatement("INSERT INTO accounts (USERNAME, PASSWORD, BALANCE, CREATEDAT) VALUES(?, ?, ?, ?)");
 
-                st.setString(1, account.getId().toString());
-                st.setString(2, account.getUsername());
-                st.setString(3, account.getPassword());
-                st.setDouble(4, account.getBalance());
+//                st.setInt(1, account.getId());
+                st.setString(1, account.getUsername());
+                st.setString(2, account.getPassword());
+                st.setDouble(3, account.getBalance());
                 DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
                 String formattedDate = LocalDateTime.now().format(formatter);
                 //Log.d("FormattedDate", "Formatted Date: " + formattedDate);  // Debugging line
-                st.setString(5, formattedDate);
+                st.setString(4, formattedDate);
 
 
                 st.executeUpdate();
@@ -193,12 +186,12 @@ public class AccountHSQLDB implements IAccountDatabase {
      * @return    returns true if successful, else false
      **************************************************/
     @Override
-    public boolean deleteAccount(UUID id) {
+    public boolean deleteAccount(int id) {
         boolean result = false;
 
         try (final Connection c = connection()) {
             final PreparedStatement sc = c.prepareStatement("DELETE FROM accounts WHERE id = ?");
-            sc.setString(1, id.toString());
+            sc.setInt(1, id);
             sc.executeUpdate();
             result = true;
         } catch (SQLException e) {

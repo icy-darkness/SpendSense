@@ -48,7 +48,7 @@ public class TransactionService implements ITransactionService {
      * @return True if deletion worked, false otherwise
      **************************************************/
     @Override
-    public boolean deleteTransaction(UUID transactionID) {
+    public boolean deleteTransaction(int transactionID) {
         return transactionDB.deleteTransaction(transactionID);
     }
 
@@ -59,7 +59,7 @@ public class TransactionService implements ITransactionService {
      * @return The list of transactions
      **************************************************/
     @Override
-    public List<Transaction> getAccountTrans(UUID accountID) {
+    public List<Transaction> getAccountTrans(int accountID) {
         return transactionDB.getTransactionsByAccount(accountID);
     }
 
@@ -71,7 +71,7 @@ public class TransactionService implements ITransactionService {
      * @return          list of transactions by type if successful, null otherwise
      **************************************************/
     @Override
-    public List<Transaction> getAccTransByType(UUID accountID, String type)
+    public List<Transaction> getAccTransByType(int accountID, String type)
     {
         return transactionDB.getTransactionsByType(accountID, type);
     }
@@ -87,7 +87,7 @@ public class TransactionService implements ITransactionService {
      * @return              Transaction object if all inputs are valid, else null
      **************************************************/
     @Override
-    public Transaction getTransaction(UUID userID, String category, String amt, String t, String description) {
+    public Transaction getTransaction(int userID, String category, String amt, String t, String description) {
         Transaction transaction = null;
         boolean added = true;
 
@@ -109,7 +109,7 @@ public class TransactionService implements ITransactionService {
 
         if (added) {
             transaction = new Transaction(userID, category, amount, type, time, description);
-            transaction.setId(UUID.randomUUID());
+//            transaction.setId(UUID.randomUUID());
         }
         return transaction;
     }

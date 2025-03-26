@@ -12,7 +12,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import java.util.List;
-import java.util.UUID;
 
 import comp3350.spendsense.R;
 import comp3350.spendsense.business.IGoalService;
@@ -27,7 +26,7 @@ public class GoalActivity extends AppCompatActivity {
     private GoalAdapter goalAdapter;
     private IGoalService goalService;
     private IUserService userService;
-    private UUID currentUserID;
+    private int currentUserID;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

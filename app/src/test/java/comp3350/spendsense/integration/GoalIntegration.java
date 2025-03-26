@@ -20,20 +20,20 @@ public class GoalIntegration {
     private IGoalService goalService;
     private IGoalDatabase goalDatabase;
     private Goal testGoal1, testGoal2;
-    private UUID accountID;
+    private int accountID;
 
     @Before
     public void setUp() {
         goalDatabase = new GoalHSQLDB("SpendSense");
         goalService = new GoalService(goalDatabase);
 
-        accountID = UUID.fromString("f8c3de3d-1fea-4d7c-a8b0-29f63c4c3454");
+        accountID = 2;
 
         testGoal1 = new Goal(accountID, "Vacation", 5000.0, 1000.0, LocalDateTime.now().plusMonths(6));
-        testGoal1.setId(UUID.randomUUID());
+//        testGoal1.setId(UUID.randomUUID());
 
         testGoal2 = new Goal(accountID, "New Laptop", 2000.0, 500.0, LocalDateTime.now().plusMonths(3));
-        testGoal2.setId(UUID.randomUUID());
+//        testGoal2.setId(UUID.randomUUID());
 
         // Clean up any previous test data
         goalDatabase.deleteGoal(testGoal1.getGoalID());
@@ -49,19 +49,19 @@ public class GoalIntegration {
 
     @Test
     public void testAddGoal() {
-        List<Goal> list = goalService.getAccountGoals(UUID.fromString("f8c3de3d-1fea-4d7c-a8b0-29f63c4c3454"));
+        List<Goal> list = goalService.getAccountGoals(accountID);
         assertNotNull(list);
         assertEquals(2, list.size());
 
         goalService.addGoal(testGoal1);
-        list = goalService.getAccountGoals(UUID.fromString("f8c3de3d-1fea-4d7c-a8b0-29f63c4c3454"));
+        list = goalService.getAccountGoals(accountID);
         assertEquals(3, list.size());
     }
 
     @Test
     public void testDeleteGoal() {
         goalService.addGoal(testGoal1);
-        List<Goal> list = goalService.getAccountGoals(UUID.fromString("f8c3de3d-1fea-4d7c-a8b0-29f63c4c3454"));
+        List<Goal> list = goalService.getAccountGoals(accountID);
         assertNotNull(list);
         assertEquals(3, list.size());
 

@@ -2,14 +2,13 @@ package comp3350.spendsense.objects;
 
 // Import Packages
 
-import java.util.UUID;
 import java.time.LocalDateTime;
 
 import comp3350.spendsense.objects.enums.TransactionType;
 
 public class Transaction {
-    private UUID id;
-    private final UUID accountID;
+    private int id;
+    private final int accountID;
     private String category;
     private double amount;
     private TransactionType transactionType;
@@ -26,7 +25,7 @@ public class Transaction {
      * @param date              The timestamp of the transaction
      * @param description       Description or note for the transaction
      ************************************************************/
-    public Transaction(UUID accountID, String category, double amount, TransactionType transactionType, LocalDateTime date, String description) {
+    public Transaction(int accountID, String category, double amount, TransactionType transactionType, LocalDateTime date, String description) {
         this.accountID = accountID;
         this.category = category;
         this.amount = amount;
@@ -36,20 +35,17 @@ public class Transaction {
     }
 
     /*Setter method to set transaction ID */
-    public void setId(UUID id) {
-        if (this.id == null)
-            this.id = id;
-        else
-            throw new IllegalStateException("ID has already been set.");
+    public void setId(int id) {
+        this.id = id;
     }
 
     /* Getter method to retrieve transactionID*/
-    public UUID getTransactionId() {
+    public int getTransactionId() {
         return id;
     }
 
     /* Getter method to retrieve accountID*/
-    public UUID getAccountID() {
+    public int getAccountID() {
         return accountID;
     }
 
