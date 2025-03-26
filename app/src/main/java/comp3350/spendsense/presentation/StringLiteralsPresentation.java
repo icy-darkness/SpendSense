@@ -5,6 +5,7 @@ public class StringLiteralsPresentation {
     public static final String INCOME = "Income";
     public static final String EXPENSE = "Expense";
     public static final String TRANSACTION = "Transaction";
+    public static final String BUDGET = "Budget";
     public static final String NO_USER = "No user logged in!";
     public static final String DATE_FORMAT = "yyyy-MM-dd HH:mm";
     public static final String DATE_FORMAT_2 = "yyyy-MM-dd";
