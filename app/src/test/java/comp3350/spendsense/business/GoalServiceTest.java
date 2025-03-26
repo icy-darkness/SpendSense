@@ -7,7 +7,6 @@ import org.junit.Test;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
-import java.util.UUID;
 
 import comp3350.spendsense.objects.Goal;
 import comp3350.spendsense.persistence.stubs.GoalStubDatabase;
@@ -27,12 +26,10 @@ public class GoalServiceTest {
         testGoal1 = new Goal(
                 accountId, "New Car", 5000.00, 1000.00, LocalDateTime.now()
         );
-//        testGoal1.setId(UUID.randomUUID());
 
         testGoal2 = new Goal(
                 accountId, "Vacation", 2000.00, 500.00, LocalDateTime.now()
         );
-//        testGoal2.setId(UUID.randomUUID());
     }
 
     @Test

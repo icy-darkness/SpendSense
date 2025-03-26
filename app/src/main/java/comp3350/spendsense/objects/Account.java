@@ -2,7 +2,6 @@ package comp3350.spendsense.objects;
 
 // Import Packages
 import java.time.format.DateTimeFormatter;
-import java.util.UUID;
 import  java.time.LocalDateTime;
 
 public class Account {

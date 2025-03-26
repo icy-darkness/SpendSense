@@ -6,7 +6,6 @@ import org.junit.Before;
 import org.junit.Test;
 import java.time.LocalDateTime;
 import java.util.List;
-import java.util.UUID;
 
 import comp3350.spendsense.objects.Transaction;
 import comp3350.spendsense.objects.enums.TransactionType;
@@ -27,12 +26,10 @@ public class TransactionServiceTest {
         testTransaction1 = new Transaction(
                 accountId, "Groceries", 30.00, TransactionType.EXPENSE, LocalDateTime.now(), "Bought food"
         );
-//        testTransaction1.setId(UUID.randomUUID());
 
         testTransaction2 = new Transaction(
                 accountId, "Salary", 500.00, TransactionType.INCOME, LocalDateTime.now(), "Monthly salary"
         );
-//        testTransaction2.setId(UUID.randomUUID());
     }
 
     @Test

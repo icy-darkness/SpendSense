@@ -8,7 +8,6 @@ import org.junit.Test;
 
 import java.time.LocalDateTime;
 import java.util.List;
-import java.util.UUID;
 
 import comp3350.spendsense.objects.Goal;
 import comp3350.spendsense.persistence.IGoalDatabase;
@@ -30,16 +29,8 @@ public class GoalIntegration {
         accountID = 2;
 
         testGoal1 = new Goal(accountID, "Vacation", 5000.0, 1000.0, LocalDateTime.now().plusMonths(6));
-//        testGoal1.setId(UUID.randomUUID());
 
         testGoal2 = new Goal(accountID, "New Laptop", 2000.0, 500.0, LocalDateTime.now().plusMonths(3));
-//        testGoal2.setId(UUID.randomUUID());
-
-        // Clean up any previous test data
-//        goalDatabase.deleteGoal(12);
-//        goalDatabase.deleteGoal(13);
-//        goalDatabase.deleteGoal(14);
-//        goalDatabase.deleteGoal(15);
     }
 
     @After

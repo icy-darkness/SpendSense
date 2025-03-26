@@ -12,7 +12,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import java.util.List;
-import java.util.UUID;
 
 import comp3350.spendsense.R;
 import comp3350.spendsense.business.ITransactionService;

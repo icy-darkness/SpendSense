@@ -1,11 +1,10 @@
 package comp3350.spendsense.objects;
 
 import org.junit.Test;
-import comp3350.spendsense.objects.Goal;
 import static org.junit.Assert.*;
 
 import java.time.LocalDateTime;
-import java.util.UUID;
+
 public class GoalTest {
     @Test
     public void testGoal(){

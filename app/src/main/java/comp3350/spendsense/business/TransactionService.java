@@ -2,7 +2,6 @@ package comp3350.spendsense.business;
 
 import java.time.LocalDateTime;
 import java.util.List;
-import java.util.UUID;
 
 import comp3350.spendsense.application.Services;
 import comp3350.spendsense.objects.Transaction;
@@ -109,7 +108,6 @@ public class TransactionService implements ITransactionService {
 
         if (added) {
             transaction = new Transaction(userID, category, amount, type, time, description);
-//            transaction.setId(UUID.randomUUID());
         }
         return transaction;
     }

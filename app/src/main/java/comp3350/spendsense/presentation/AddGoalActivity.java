@@ -8,8 +8,6 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
 
-import java.util.UUID;
-
 import comp3350.spendsense.R;
 import comp3350.spendsense.business.GoalService;
 import comp3350.spendsense.business.IGoalService;

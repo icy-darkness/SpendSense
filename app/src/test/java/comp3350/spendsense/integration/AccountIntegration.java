@@ -27,10 +27,8 @@ public class AccountIntegration {
         userService = new UserService(accountDatabase);
 
         testAccount1 = new Account("testUser1", "password123", 100.00, LocalDateTime.now());
-//        testAccount1.setID(17);
 
         testAccount2 = new Account("testUser2", "securePass", 250.00, LocalDateTime.now());
-//        testAccount2.setID(8);
     }
 
     @After

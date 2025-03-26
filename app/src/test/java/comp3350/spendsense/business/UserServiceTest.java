@@ -20,10 +20,8 @@ public class UserServiceTest {
         userService = new UserService(new AccountStubDatabase());
 
         testAccount1 = new Account("user1", "password1", 100.0, LocalDateTime.now());
-//        testAccount1.setId(UUID.randomUUID());
 
         testAccount2 = new Account("user2", "password2", 200.0, LocalDateTime.now());
-//        testAccount2.setId(UUID.randomUUID());
 
         userService.createUser(testAccount1.getUsername(), testAccount1.getPassword());
         userService.createUser(testAccount2.getUsername(), testAccount2.getPassword());

@@ -137,7 +137,6 @@ public class GoalService implements IGoalService{
 
         if (added) {
             goal = new Goal(userID, name, target, current, date);
-//            goal.setId(UUID.randomUUID());
         }
         return goal;
     }

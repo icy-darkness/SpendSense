@@ -1,7 +1,6 @@
 package comp3350.spendsense.persistence;
 
 import java.util.List;
-import java.util.UUID;
 
 import comp3350.spendsense.objects.Transaction;
 

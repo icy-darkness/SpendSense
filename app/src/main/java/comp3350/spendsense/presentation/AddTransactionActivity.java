@@ -11,8 +11,6 @@ import android.widget.EditText;
 import android.widget.Spinner;
 import android.widget.Toast;
 
-import java.util.UUID;
-
 import comp3350.spendsense.R;
 import comp3350.spendsense.business.ITransactionService;
 import comp3350.spendsense.business.IUserService;
