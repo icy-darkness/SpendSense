@@ -22,7 +22,7 @@ public class TransactionServiceTest {
     @Before
     public void setUp() {
         transactionService = new TransactionService(new TransactionStubDatabase());
-        accountId = 1;
+        accountId = 12;
 
         testTransaction1 = new Transaction(
                 accountId, "Groceries", 30.00, TransactionType.EXPENSE, LocalDateTime.now(), "Bought food"
@@ -50,8 +50,8 @@ public class TransactionServiceTest {
         assertTrue(added);
 
         List<Transaction> transactions = transactionService.getAccountTrans(accountId);
-        assertEquals(1, transactions.size());
-        assertEquals(testTransaction1, transactions.get(0));
+        assertEquals(2, transactions.size());
+        assertEquals(testTransaction1, transactions.get(1));
     }
 
     @Test
@@ -63,8 +63,8 @@ public class TransactionServiceTest {
         assertTrue(deleted);
 
         List<Transaction> transactions = transactionService.getAccountTrans(accountId);
-        assertEquals(1, transactions.size());
-        assertEquals(testTransaction2, transactions.get(0));
+        assertEquals(2, transactions.size());
+        assertEquals(testTransaction2, transactions.get(1));
     }
 
     @Test
@@ -73,7 +73,7 @@ public class TransactionServiceTest {
         transactionService.addTransaction(testTransaction2);
 
         List<Transaction> transactions = transactionService.getAccountTrans(accountId);
-        assertEquals(2, transactions.size());
+        assertEquals(3, transactions.size());
     }
 
     @Test
@@ -82,8 +82,8 @@ public class TransactionServiceTest {
         transactionService.addTransaction(testTransaction2);
 
         List<Transaction> expenses = transactionService.getAccTransByType(accountId, "EXPENSE");
-        assertEquals(1, expenses.size());
-        assertEquals(testTransaction1, expenses.get(0));
+        assertEquals(2, expenses.size());
+        assertEquals(testTransaction1, expenses.get(1));
 
         List<Transaction> incomes = transactionService.getAccTransByType(accountId, "INCOME");
         assertEquals(1, incomes.size());

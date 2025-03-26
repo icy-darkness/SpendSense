@@ -12,7 +12,7 @@ import comp3350.spendsense.persistence.ITransactionDatabase;
 public class TransactionStubDatabase implements ITransactionDatabase {
     private static TransactionStubDatabase instance;
     private List<Transaction> transactions;
-    private int count = 20;
+    private int count = 19;
 
     public TransactionStubDatabase() {
         this.transactions = new ArrayList<>();
@@ -112,6 +112,7 @@ public class TransactionStubDatabase implements ITransactionDatabase {
 
         if (transaction != null) {
             //TODO: increment count
+            count++;
             transaction.setId(count);
             transactions.add(transaction);
 

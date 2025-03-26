@@ -7,6 +7,7 @@ import org.junit.Test;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.UUID;
 
 import comp3350.spendsense.objects.Goal;
 import comp3350.spendsense.persistence.stubs.GoalStubDatabase;
@@ -20,17 +21,18 @@ public class GoalServiceTest {
     @Before
     public void setUp() {
         goalService = new GoalService(new GoalStubDatabase());
-        accountId = 2;
+
+        accountId = 1;
 
         testGoal1 = new Goal(
                 accountId, "New Car", 5000.00, 1000.00, LocalDateTime.now()
         );
-//        testGoal1.setId(10);
+//        testGoal1.setId(UUID.randomUUID());
 
         testGoal2 = new Goal(
                 accountId, "Vacation", 2000.00, 500.00, LocalDateTime.now()
         );
-//        testGoal2.setId(15);
+//        testGoal2.setId(UUID.randomUUID());
     }
 
     @Test
@@ -61,8 +63,8 @@ public class GoalServiceTest {
         assertTrue(deleted);
 
         List<Goal> goals = goalService.getAccountGoals(accountId);
-        assertEquals(2, goals.size());
-//        assertEquals(testGoal2, goals.get(0));
+        assertEquals(3, goals.size());
+        assertEquals(testGoal2, goals.get(2));
     }
 
     @Test
@@ -71,7 +73,7 @@ public class GoalServiceTest {
         goalService.addGoal(testGoal2);
 
         List<Goal> goals = goalService.getAccountGoals(accountId);
-        assertEquals(2, goals.size());
+        assertEquals(4, goals.size());
     }
 
     @Test
@@ -105,7 +107,7 @@ public class GoalServiceTest {
 
     @Test
     public void testGetGoal_ValidInputs() {
-        int userID = 2;
+        int userID = 20;
         String name = "New Car";
         String target = "5000";
         String current = "1000";

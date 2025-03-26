@@ -12,6 +12,8 @@ public class GoalStubDatabase implements IGoalDatabase {
     private static GoalStubDatabase instance;
     private List<Goal> goals;
 
+    private int counter = 18; //Initially 0 users
+
     public GoalStubDatabase() {
         this.goals = new ArrayList<>();
 
@@ -97,6 +99,8 @@ public class GoalStubDatabase implements IGoalDatabase {
             return false;
 
         // Add goal to list of goals
+        counter++;
+        goal.setId(counter);
         goals.add(goal);
         return true;
     }
