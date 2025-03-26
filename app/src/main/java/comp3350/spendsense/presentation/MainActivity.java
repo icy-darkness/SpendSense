@@ -18,7 +18,7 @@ import java.io.InputStreamReader;
 import comp3350.spendsense.R;
 import comp3350.spendsense.business.IUserService;
 import comp3350.spendsense.business.UserService;
-import comp3350.spendsense.objects.enums.LogInResult;
+import comp3350.spendsense.objects.enums.LoginResult;
 import comp3350.spendsense.application.Main;
 
 
@@ -53,7 +53,7 @@ public class MainActivity extends Activity {
                 String password = passwordText.getText().toString().trim();
 
                 // Attempt to login via calling UserService
-                LogInResult loginResult = userService.logIn(username, password);
+                LoginResult loginResult = userService.logIn(username, password);
 
                 // Handle login result and tell the user the outcome
                 switch (loginResult) {

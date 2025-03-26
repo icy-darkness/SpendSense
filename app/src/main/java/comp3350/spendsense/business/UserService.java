@@ -1,11 +1,10 @@
 package comp3350.spendsense.business;
 
 import java.time.LocalDateTime;
-import java.util.UUID;
 
 import comp3350.spendsense.application.Services;
 import comp3350.spendsense.objects.Account;
-import comp3350.spendsense.objects.enums.LogInResult;
+import comp3350.spendsense.objects.enums.LoginResult;
 import comp3350.spendsense.persistence.IAccountDatabase;
 
 public class UserService implements IUserService{
@@ -44,21 +43,21 @@ public class UserService implements IUserService{
      * @param pass  password entered by the user
      * @return      A LogInResult indicating successful login, wrong password, or account not found
      **************************************************/
-    public LogInResult logIn(String user, String pass) {
+    public LoginResult logIn(String user, String pass) {
         // Get the account from database
         Account search = this.accountDB.getAccountByUsername(user);
 
         // Check if the account is in the database
         if (search == null)
-            return LogInResult.ACC_NOT_FOUND;
+            return LoginResult.ACC_NOT_FOUND;
 
         // Check if the password matches the username
         if (!search.getPassword().equals(pass))
-            return LogInResult.WRONG_PASSWORD;
+            return LoginResult.WRONG_PASSWORD;
 
         // Successful login
         loggedInUser = search;
-        return LogInResult.SUCCESS;
+        return LoginResult.SUCCESS;
     }
 
     /**************************************************

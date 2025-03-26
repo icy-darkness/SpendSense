@@ -9,6 +9,6 @@ package comp3350.spendsense.objects.enums;
  * WRONG_PASSWORD - When username exists but password does not match
  * ACC_NOT_FOUND - When account does not exist in database
  ************************************************************/
-public enum LogInResult {
+public enum LoginResult {
     SUCCESS, WRONG_PASSWORD, ACC_NOT_FOUND;
 }

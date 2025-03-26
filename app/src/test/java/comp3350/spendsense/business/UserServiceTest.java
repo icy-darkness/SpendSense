@@ -5,10 +5,9 @@ import static org.junit.Assert.*;
 import org.junit.Before;
 import org.junit.Test;
 import java.time.LocalDateTime;
-import java.util.UUID;
 
 import comp3350.spendsense.objects.Account;
-import comp3350.spendsense.objects.enums.LogInResult;
+import comp3350.spendsense.objects.enums.LoginResult;
 import comp3350.spendsense.persistence.stubs.AccountStubDatabase;
 
 public class UserServiceTest {
@@ -53,21 +52,21 @@ public class UserServiceTest {
 
     @Test
     public void testLogin_Success() {
-        LogInResult result = userService.logIn("user1", "password1");
-        assertEquals(LogInResult.SUCCESS, result);
+        LoginResult result = userService.logIn("user1", "password1");
+        assertEquals(LoginResult.SUCCESS, result);
         assertNotNull(userService.getLoggedInUser());
     }
 
     @Test
     public void testLogin_Fail_AccountNotFound() {
-        LogInResult result = userService.logIn("nonexistentUser", "password");
-        assertEquals(LogInResult.ACC_NOT_FOUND, result);
+        LoginResult result = userService.logIn("nonexistentUser", "password");
+        assertEquals(LoginResult.ACC_NOT_FOUND, result);
     }
 
     @Test
     public void testLogin_Fail_WrongPassword() {
-        LogInResult result = userService.logIn("user1", "wrongPassword");
-        assertEquals(LogInResult.WRONG_PASSWORD, result);
+        LoginResult result = userService.logIn("user1", "wrongPassword");
+        assertEquals(LoginResult.WRONG_PASSWORD, result);
     }
 
     @Test

@@ -6,17 +6,15 @@ import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 
-import java.sql.SQLException;
 import java.time.LocalDateTime;
 import java.util.List;
-import java.util.UUID;
 
 import comp3350.spendsense.business.IUserService;
 import comp3350.spendsense.business.UserService;
 import comp3350.spendsense.objects.Account;
 import comp3350.spendsense.persistence.IAccountDatabase;
 import comp3350.spendsense.persistence.hsqldb.AccountHSQLDB;
-import comp3350.spendsense.objects.enums.LogInResult;
+import comp3350.spendsense.objects.enums.LoginResult;
 
 public class AccountIntegration {
     private IAccountDatabase accountDatabase;
@@ -105,20 +103,20 @@ public class AccountIntegration {
 
     @Test
     public void successfulLogin() {
-        LogInResult result = userService.logIn("QuantumWanderer", "quantumLeap42!");
-        assertEquals(LogInResult.SUCCESS, result);
+        LoginResult result = userService.logIn("QuantumWanderer", "quantumLeap42!");
+        assertEquals(LoginResult.SUCCESS, result);
     }
 
     @Test
     public void failedLoginWrongPass() {
-        LogInResult result = userService.logIn("QuantumWanderer", "wrong");
-        assertEquals(LogInResult.WRONG_PASSWORD, result);
+        LoginResult result = userService.logIn("QuantumWanderer", "wrong");
+        assertEquals(LoginResult.WRONG_PASSWORD, result);
     }
 
     @Test
     public void failedLoginNoUser() {
-        LogInResult result = userService.logIn("username", "pass");
-        assertEquals(LogInResult.ACC_NOT_FOUND, result);
+        LoginResult result = userService.logIn("username", "pass");
+        assertEquals(LoginResult.ACC_NOT_FOUND, result);
     }
 
     @Test
