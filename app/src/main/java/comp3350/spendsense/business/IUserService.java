@@ -1,6 +1,7 @@
 package comp3350.spendsense.business;
 
 import comp3350.spendsense.objects.Account;
+import comp3350.spendsense.objects.enums.CreateUserResult;
 import comp3350.spendsense.objects.enums.LoginResult;
 
 public interface IUserService {
@@ -8,5 +9,5 @@ public interface IUserService {
     Account getLoggedInUser();
     boolean isUserLoggedIn();
     boolean doesUserExist(String username);
-    boolean createUser(String username, String password);
+    CreateUserResult createUser(String username, String password);
 }

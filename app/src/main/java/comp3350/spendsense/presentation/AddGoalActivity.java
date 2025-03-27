@@ -13,7 +13,6 @@ import comp3350.spendsense.business.GoalService;
 import comp3350.spendsense.business.IGoalService;
 import comp3350.spendsense.business.IUserService;
 import comp3350.spendsense.business.UserService;
-import comp3350.spendsense.objects.Goal;
 
 public class AddGoalActivity extends Activity {
     private IGoalService goalService;
@@ -50,13 +49,10 @@ public class AddGoalActivity extends Activity {
                 String curr = currentText.getText().toString().trim();
                 String deadline = deadlineText.getText().toString().trim();
 
-                // Create a new goal
-                Goal goal = goalService.getGoal(currentUserID, name, targ, curr, deadline);
+                //Add goal to database
+                boolean added = goalService.convertAndAddGoal(currentUserID, name, targ, curr, deadline);
 
-                if (goal != null) {
-                    // Add goal to service
-                    goalService.addGoal(goal);
-
+                if (added) {
                     Toast.makeText(AddGoalActivity.this, StringLiteralsPresentation.GOAL_ADDED, Toast.LENGTH_SHORT).show();
                     Intent intent = new Intent(AddGoalActivity.this, GoalActivity.class);
                     startActivity(intent);
