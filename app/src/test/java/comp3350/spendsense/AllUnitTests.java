@@ -2,9 +2,9 @@ package comp3350.spendsense;
 import org.junit.runner.RunWith;
 import org.junit.runners.Suite;
 
-import comp3350.spendsense.business.TransactionServiceTest;
-import comp3350.spendsense.business.UserServiceTest;
-import comp3350.spendsense.business.GoalServiceTest;
+import comp3350.spendsense.business.TransactionServiceMockito;
+import comp3350.spendsense.business.UserServiceMockito;
+import comp3350.spendsense.business.GoalServiceMockito;
 
 import comp3350.spendsense.objects.AccountTest;
 import comp3350.spendsense.objects.GoalTest;
@@ -15,9 +15,9 @@ import comp3350.spendsense.objects.TransactionTest;
         AccountTest.class,
         GoalTest.class,
         TransactionTest.class,
-        TransactionServiceTest.class,
-        UserServiceTest.class,
-        GoalServiceTest.class,
+        TransactionServiceMockito.class,
+        UserServiceMockito.class,
+        GoalServiceMockito.class,
 })
 
 public class AllUnitTests {

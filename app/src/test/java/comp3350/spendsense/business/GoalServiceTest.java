@@ -94,7 +94,7 @@ public class GoalServiceTest {
 
     @Test
     public void testConvertDouble_InvalidString() {
-        assertThrows(NumberFormatException.class, () -> goalService.convertDouble("abc"));
+        assertEquals(-1, goalService.convertDouble("abc"), 0.001);
     }
 
     @Test
