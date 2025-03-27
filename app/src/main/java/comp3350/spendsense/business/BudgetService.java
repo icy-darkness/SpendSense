@@ -9,6 +9,7 @@ import java.util.UUID;
 import comp3350.spendsense.application.Services;
 import comp3350.spendsense.objects.Budget;
 import comp3350.spendsense.objects.Transaction;
+import comp3350.spendsense.objects.enums.TransactionType;
 import comp3350.spendsense.persistence.IBudgetDatabase;
 
 public class BudgetService implements IBudgetService {
@@ -76,7 +77,7 @@ public class BudgetService implements IBudgetService {
         if (budget == null) return totalSpent;
 
         // Get related transactions from TransactionService
-        List<Transaction> transactions = instTD.getAccTransByType(budget.getAccountID(), budget.getCategory());
+        List<Transaction> transactions = instTD.getAccTransByType(budget.getAccountID(), TransactionType.EXPENSE.toString());
 
 
         for (Transaction transaction : transactions) {
