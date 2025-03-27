@@ -84,7 +84,10 @@ public class BudgetService implements IBudgetService {
             // Check if the transaction is within the budget's date range
             if (isWithinDateRange(transaction.getDate(), budget.getStartDate(), budget.getEndDate())) {
                 // Add the transaction's amount to the total spent
-                totalSpent += transaction.getAmount();
+                if(transaction.getCategory().equalsIgnoreCase(budget.getCategory())){
+                    totalSpent += transaction.getAmount();
+                }
+
             }
         }
 
