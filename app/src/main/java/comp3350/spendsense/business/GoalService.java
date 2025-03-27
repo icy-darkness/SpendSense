@@ -99,7 +99,11 @@ public class GoalService implements IGoalService{
     public double convertDouble(String num) {
         double converted = -1;
         if(!num.isEmpty()){
-            converted = Double.parseDouble(num);
+            try {
+                converted = Double.parseDouble(num);
+            } catch (NumberFormatException e) {
+                converted = -1;
+            }
         }
         return converted;
     }

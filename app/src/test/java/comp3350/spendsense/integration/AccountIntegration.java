@@ -33,18 +33,14 @@ public class AccountIntegration {
 
     @After
     public void tearDown() {
-        // Clean up test data after each test
-        Account acc1 = accountDatabase.getAccountByUsername("testUser1");
-        if(acc1 != null) {
-            int id1 = acc1.getId();
-            accountDatabase.deleteAccount(id1);
-        }
+        deleteAccountIfExists("testUser1");
+        deleteAccountIfExists("testUser2");
+    }
 
-        Account acc2 = accountDatabase.getAccountByUsername("testUser2");
-        if(acc2 != null) {
-            int id2 = acc2.getId();
-            accountDatabase.deleteAccount(id2);
-        }
+    private void deleteAccountIfExists(String username) {
+        Account acc = accountDatabase.getAccountByUsername(username);
+        if (acc != null)
+            accountDatabase.deleteAccount(acc.getId());
     }
 
     @Test
@@ -68,35 +64,28 @@ public class AccountIntegration {
 
     @Test
     public void testGetAllAccounts() {
-        int numAccounts = 6;
-        List<Account> accounts = accountDatabase.getAllAccounts();
-        assertEquals(numAccounts, accounts.size());
+        int numAccounts = accountDatabase.getAllAccounts().size();
 
         accountDatabase.insertAccount(testAccount1);
         accountDatabase.insertAccount(testAccount2);
-        numAccounts += 2;
 
-        accounts = accountDatabase.getAllAccounts();
-        assertEquals(numAccounts, accounts.size());
+        List<Account> accounts = accountDatabase.getAllAccounts();
+        assertEquals(numAccounts + 2, accounts.size());
     }
 
     @Test
     public void testDeleteAccount() {
-        int numAccounts = 6;
-        List<Account> accounts = accountDatabase.getAllAccounts();
-        assertEquals(numAccounts, accounts.size());
+        int numAccounts = accountDatabase.getAllAccounts().size();
 
         accountDatabase.insertAccount(testAccount1);
         accountDatabase.insertAccount(testAccount2);
-        numAccounts += 2;
 
         Account fetchedAccount = accountDatabase.getAccountByUsername("testUser2");
         boolean deleted = accountDatabase.deleteAccount(fetchedAccount.getId());
         assertTrue(deleted);
-        numAccounts -= 1;
 
-        accounts = accountDatabase.getAllAccounts();
-        assertEquals(numAccounts, accounts.size());
+        List<Account> accounts = accountDatabase.getAllAccounts();
+        assertEquals(numAccounts + 1, accounts.size());
     }
 
     @Test
@@ -130,5 +119,25 @@ public class AccountIntegration {
         Account loggedInAccount = userService.getLoggedInUser();
         assertNotNull(loggedInAccount);
         assertEquals("QuantumWanderer", loggedInAccount.getUsername());
+    }
+
+    @Test
+    public void testCreateUser() {
+        boolean created = userService.createUser("test123", "password123");
+        assertTrue(created);
+
+        Account acc = accountDatabase.getAccountByUsername("test123");
+        assertNotNull(acc);
+        assertEquals("test123", acc.getUsername());
+
+        deleteAccountIfExists("test123");
+    }
+
+    @Test
+    public void testDoesUserExist() {
+        accountDatabase.insertAccount(testAccount1);
+
+        assertTrue(userService.doesUserExist("testUser1"));
+        assertFalse(userService.doesUserExist("fakeUser1"));
     }
 }

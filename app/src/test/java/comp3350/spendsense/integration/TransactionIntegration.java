@@ -46,7 +46,6 @@ public class TransactionIntegration {
 
     @After
     public void tearDown() {
-        // Clean up test data after each test
         List<Transaction> transactions = transactionService.getAccountTrans(accountId);
         for (Transaction t : transactions) {
             transactionService.deleteTransaction(t.getTransactionId());
@@ -60,7 +59,11 @@ public class TransactionIntegration {
 
         List<Transaction> transactions = transactionService.getAccountTrans(accountId);
         assertEquals(1, transactions.size());
-        assertEquals(18, transactions.get(0).getTransactionId());
+
+        Transaction t = transactions.get(0);
+        assertEquals("Groceries", t.getCategory());
+        assertEquals(30.00, t.getAmount(), 0.001);
+        assertEquals(TransactionType.EXPENSE, t.getTransactionType());
     }
 
     @Test
@@ -68,12 +71,24 @@ public class TransactionIntegration {
         transactionService.addTransaction(testTransaction1);
         transactionService.addTransaction(testTransaction2);
 
-        boolean deleted = transactionService.deleteTransaction(16);
+        List<Transaction> transactions = transactionService.getAccountTrans(accountId);
+        assertEquals(2, transactions.size());
+
+        int groceriesId = -1;
+        for (Transaction t : transactions) {
+            if (t.getCategory().equals("Groceries")) {
+                groceriesId = t.getTransactionId();
+                break;
+            }
+        }
+
+        assertTrue(groceriesId != -1);
+        boolean deleted = transactionService.deleteTransaction(groceriesId);
         assertTrue(deleted);
 
-        List<Transaction> transactions = transactionService.getAccountTrans(accountId);
-        assertEquals(1, transactions.size());
-        assertEquals(17, transactions.get(0).getTransactionId());
+        List<Transaction> remaining = transactionService.getAccountTrans(accountId);
+        assertEquals(1, remaining.size());
+        assertEquals("Salary", remaining.get(0).getCategory());
     }
 
     @Test
@@ -92,10 +107,17 @@ public class TransactionIntegration {
 
         List<Transaction> expenses = transactionService.getAccTransByType(accountId, "EXPENSE");
         assertEquals(1, expenses.size());
-        assertEquals(14, expenses.get(0).getTransactionId());
+        assertEquals("Groceries", expenses.get(0).getCategory());
 
         List<Transaction> incomes = transactionService.getAccTransByType(accountId, "INCOME");
         assertEquals(1, incomes.size());
-        assertEquals(15, incomes.get(0).getTransactionId());
+        assertEquals("Salary", incomes.get(0).getCategory());
+    }
+
+    @Test
+    public void testGetTransaction() {
+        transactionService.addTransaction(testTransaction1);
+        Transaction transaction = transactionService.getTransaction(accountId, "Groceries", "30.00", "StringsLiteralsPresentation.INCOME", "Bought food");
+        assertNotNull(transaction);
     }
 }
