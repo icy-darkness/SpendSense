@@ -7,7 +7,6 @@ import java.util.UUID;
 import comp3350.spendsense.objects.Goal;
 
 public interface IGoalService {
-    static GoalService getInstance() { return GoalService.getInstance(); }
     boolean addGoal(Goal goal);
     boolean deleteGoal(int goalID);
     List<Goal> getAccountGoals(int accountID);

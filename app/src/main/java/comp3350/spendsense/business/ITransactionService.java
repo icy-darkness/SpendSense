@@ -6,7 +6,6 @@ import java.util.UUID;
 import comp3350.spendsense.objects.Transaction;
 
 public interface ITransactionService {
-    static TransactionService getInstance() { return TransactionService.getInstance();}
     boolean addTransaction(Transaction trans);
     boolean deleteTransaction(int transactionID);
     List<Transaction> getAccountTrans(int accountID);
