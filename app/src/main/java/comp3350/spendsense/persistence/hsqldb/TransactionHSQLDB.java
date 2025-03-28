@@ -10,9 +10,11 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
+import comp3350.spendsense.business.TimeConfig;
 import comp3350.spendsense.objects.Transaction;
 import comp3350.spendsense.objects.enums.TransactionType;
 import comp3350.spendsense.persistence.ITransactionDatabase;
+import comp3350.spendsense.presentation.StringLiteralsPresentation;
 
 public class TransactionHSQLDB implements ITransactionDatabase {
     private final String dbPath;
@@ -48,7 +50,7 @@ public class TransactionHSQLDB implements ITransactionDatabase {
         final String description = rs.getString("description");
         final int transactionID = rs.getInt("transaction_ID");
         //Change format depending on what we want
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern(TimeConfig.DATE_FORMAT);
         LocalDateTime created = LocalDateTime.parse(date, formatter);
         //TransactionType
         TransactionType type;
@@ -150,12 +152,12 @@ public class TransactionHSQLDB implements ITransactionDatabase {
             st.setDouble(3,transaction.getAmount());
             String type;
             if(transaction.getTransactionType().equals(TransactionType.INCOME)){
-                type = "INCOME";
+                type = StringLiteralsPresentation.INC;
             }else{
-                type = "EXPENSE";
+                type = StringLiteralsPresentation.EXP;
             }
             st.setString(4, type);
-            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern(TimeConfig.DATE_FORMAT);
             String formattedDate = transaction.getDate().format(formatter);
             st.setString(5, formattedDate);
             st.setString(6, transaction.getDescription());

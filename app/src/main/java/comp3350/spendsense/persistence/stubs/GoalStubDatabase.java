@@ -60,10 +60,11 @@ public class GoalStubDatabase implements IGoalDatabase {
         List<Goal> accGoals = new ArrayList<>();
 
         // Iterate through all goals to find ones for this account
-        for (Goal goal : goals)
-            if (goal.getAccountID() == accountId)
+        for (Goal goal : goals) {
+            if (goal.getAccountID() == accountId) {
                 accGoals.add(goal);
-
+            }
+        }
         // Return the list of goals
         return accGoals;
     }
@@ -76,13 +77,13 @@ public class GoalStubDatabase implements IGoalDatabase {
      ************************************************************/
     @Override
     public Goal getGoalById(int id) {
+        Goal g = null;
         // Iterate through all goals until the specified goal is found
         for (Goal goal : goals)
             if (goal.getGoalID() == id)
-                return goal;
+                g = goal;
 
-        // Return null if goal is not found
-        return null;
+        return g;
     }
 
     /************************************************************
@@ -93,15 +94,18 @@ public class GoalStubDatabase implements IGoalDatabase {
      ************************************************************/
     @Override
     public boolean insertGoal(Goal goal) {
+        boolean inserted = true;
+
         // Check if the given goal is not null and that the goal doesn't already exist.
-        if (goal == null || getGoalById(goal.getGoalID()) != null)
-            return false;
+        if (goal == null || getGoalById(goal.getGoalID()) != null) {
+            inserted = false;
+        }
 
         // Add goal to list of goals
         counter++;
         goal.setId(counter);
         goals.add(goal);
-        return true;
+        return inserted;
     }
 
     /************************************************************
@@ -112,15 +116,15 @@ public class GoalStubDatabase implements IGoalDatabase {
      ************************************************************/
     @Override
     public boolean deleteGoal(int id) {
+        boolean deleted = false;
         // Iterate through all goals until the specified goal if found
         for (int i = 0; i < goals.size(); i++)
             if (goals.get(i).getGoalID() == id) {
                 goals.remove(i);
-                return true;
+                deleted = true;
             }
 
-        // If the goal is not found
-        return false;
+        return deleted;
     }
 }
 

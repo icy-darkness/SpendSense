@@ -10,6 +10,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
+import comp3350.spendsense.business.TimeConfig;
 import comp3350.spendsense.objects.Goal;
 import comp3350.spendsense.persistence.IGoalDatabase;
 
@@ -42,7 +43,7 @@ public class GoalHSQLDB implements IGoalDatabase {
         final String deadline = rs.getString("deadline");
         final int goalID = rs.getInt("goal_ID");
         //Change format depending on what we want
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern(TimeConfig.DATE_FORMAT);
         LocalDateTime date = LocalDateTime.parse(deadline, formatter);
         Goal goal = new Goal(accountID, name, targetAmount, currentAmount, date);
         goal.setId(goalID);
@@ -75,7 +76,6 @@ public class GoalHSQLDB implements IGoalDatabase {
         catch (SQLException e)
         {
             e.printStackTrace();
-            goals = null;
         }
 
         return goals;
@@ -110,7 +110,6 @@ public class GoalHSQLDB implements IGoalDatabase {
         catch (SQLException e)
         {
             e.printStackTrace();
-            goal = null;
         }
 
         return goal;

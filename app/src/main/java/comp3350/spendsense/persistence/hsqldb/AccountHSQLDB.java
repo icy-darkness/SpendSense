@@ -47,7 +47,7 @@ public class AccountHSQLDB implements IAccountDatabase {
         final double balance = rs.getDouble("balance");
         final int id = rs.getInt("id");
         //Change format depending on what we want
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern(TimeConfig.DATE_FORMAT);
         LocalDateTime created = LocalDateTime.parse(createdAt, formatter);
         Account acc = new Account(username, password, balance, created);
         acc.setID(id);
@@ -149,22 +149,20 @@ public class AccountHSQLDB implements IAccountDatabase {
     public boolean insertAccount(Account account) {
         boolean inserted = false;
 
-        if(inserted) {
-            try (final Connection c = connection()) {
-                final PreparedStatement st = c.prepareStatement("INSERT INTO accounts (USERNAME, PASSWORD, BALANCE, CREATEDAT) VALUES(?, ?, ?, ?)");
+        try (final Connection c = connection()) {
+            final PreparedStatement st = c.prepareStatement("INSERT INTO accounts (USERNAME, PASSWORD, BALANCE, CREATEDAT) VALUES(?, ?, ?, ?)");
 
-                st.setString(1, account.getUsername());
-                st.setString(2, account.getPassword());
-                st.setDouble(3, account.getBalance());
-                DateTimeFormatter formatter = DateTimeFormatter.ofPattern(TimeConfig.DATE_FORMAT);
-                String formattedDate = LocalDateTime.now().format(formatter);
-                st.setString(4, formattedDate);
+            st.setString(1, account.getUsername());
+            st.setString(2, account.getPassword());
+            st.setDouble(3, account.getBalance());
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern(TimeConfig.DATE_FORMAT);
+            String formattedDate = LocalDateTime.now().format(formatter);
+            st.setString(4, formattedDate);
 
-                st.executeUpdate();
-                inserted = true;
-            } catch (SQLException e) {
-                e.printStackTrace();
-            }
+            st.executeUpdate();
+            inserted = true;
+        } catch (SQLException e) {
+            e.printStackTrace();
         }
         return inserted;
     }
