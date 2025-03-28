@@ -78,6 +78,7 @@ public class GoalAcceptance {
 
         try { Thread.sleep(1000); } catch (InterruptedException ignored) {}
 
+        // Verify that the transaction is gone
         onView(withId(R.id.recyclerViewGoals))
                 .check(matches(not(hasDescendant(withText(containsString("Bahamas"))))));
     }
