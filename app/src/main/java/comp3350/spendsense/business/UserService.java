@@ -2,10 +2,10 @@ package comp3350.spendsense.business;
 
 import java.time.LocalDateTime;
 
-import comp3350.spendsense.application.Services;
 import comp3350.spendsense.objects.Account;
 import comp3350.spendsense.objects.enums.LoginResult;
 import comp3350.spendsense.persistence.IAccountDatabase;
+import comp3350.spendsense.persistence.PersistenceManager;
 
 public class UserService implements IUserService{
     // Database for account details
@@ -31,7 +31,8 @@ public class UserService implements IUserService{
      **************************************************/
     public static UserService getInstance(){
         if (instance == null) {
-            instance = new UserService(Services.getAccountDatabase());
+            // Set to true use HSQLDB, false to use Stub
+            instance = new UserService(PersistenceManager.getAccountDB(true));
         }
         return instance;
     }

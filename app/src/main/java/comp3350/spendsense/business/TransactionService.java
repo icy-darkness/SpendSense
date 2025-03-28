@@ -3,10 +3,10 @@ package comp3350.spendsense.business;
 import java.time.LocalDateTime;
 import java.util.List;
 
-import comp3350.spendsense.application.Services;
 import comp3350.spendsense.objects.Transaction;
 import comp3350.spendsense.objects.enums.TransactionType;
 import comp3350.spendsense.persistence.ITransactionDatabase;
+import comp3350.spendsense.persistence.PersistenceManager;
 import comp3350.spendsense.presentation.StringLiteralsPresentation;
 
 public class TransactionService implements ITransactionService {
@@ -24,7 +24,8 @@ public class TransactionService implements ITransactionService {
 
     public static TransactionService getInstance(){
         if(inst == null){
-            inst = new TransactionService(Services.getTransactionDatabase());
+            // Set to true use HSQLDB, false to use Stub
+            inst = new TransactionService(PersistenceManager.getTransactionDB(true));
         }
         return inst;
     }

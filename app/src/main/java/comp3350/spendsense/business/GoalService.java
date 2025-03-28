@@ -5,9 +5,9 @@ import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.List;
 
-import comp3350.spendsense.application.Services;
 import comp3350.spendsense.objects.Goal;
 import comp3350.spendsense.persistence.IGoalDatabase;
+import comp3350.spendsense.persistence.PersistenceManager;
 
 public class GoalService implements IGoalService{
     private final IGoalDatabase goalDB;
@@ -26,7 +26,8 @@ public class GoalService implements IGoalService{
      **************************************************/
     public static GoalService getInstance(){
         if(inst == null){
-            inst = new GoalService(Services.getGoalDatabase());
+            // Set to true use HSQLDB, false to use Stub
+            inst = new GoalService(PersistenceManager.getGoalDB(true));
         }
         return inst;
     }
