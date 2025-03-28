@@ -14,6 +14,10 @@ import static androidx.test.espresso.matcher.ViewMatchers.withText;
 
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.not;
+import static androidx.test.espresso.Espresso.onData;
+import static org.hamcrest.Matchers.allOf;
+import static org.hamcrest.Matchers.instanceOf;
+import static org.hamcrest.Matchers.is;
 
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
 import androidx.test.runner.AndroidJUnit4;
@@ -50,6 +54,8 @@ public class TransactionAcceptance {
         // Fill in the form
         onView(withHint("Category")).perform(typeText("Espresso Coffee"));
         onView(withHint("Amount")).perform(typeText("6.99"));
+        onView(withId(R.id.spinnerTransactionType)).perform(click());
+        onData(allOf(is(instanceOf(String.class)), is("Expense"))).perform(click());
         onView(withHint("Description (Optional)")).perform(typeText("Latte at cafe"));
 
         // Submit the transaction
