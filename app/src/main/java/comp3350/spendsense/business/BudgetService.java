@@ -73,7 +73,7 @@ public class BudgetService implements IBudgetService {
     public double getRemainingBudget(int budgetID) {
         Budget budget = budgetDB.getBudgetById(budgetID);
         double totalSpent = 0.0;
-        if (budget == null) return totalSpent;
+        if (budget == null) return totalSpent -1;
 
         // Get related transactions from TransactionService
         List<Transaction> transactions = instTD.getAccTransByType(budget.getAccountID(), TransactionType.EXPENSE.toString());
@@ -172,6 +172,8 @@ public class BudgetService implements IBudgetService {
 
         if (isValid) {
             budget = new Budget(userID,category,amount, startDate, endDate);
+
+            budget.setId(budgetDB.getNewId());
 
             // Set remaining amount equal to initial amount
             budget.setRemainingAmount(amount);

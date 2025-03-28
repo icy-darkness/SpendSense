@@ -184,9 +184,7 @@ public class BudgetHSQLDB implements IBudgetDatabase {
      **************************************************/
     public boolean setRemainingBudget(int accountId, double remaining) {
         boolean result = false;
-        try (PreparedStatement st = persistentConnection.prepareStatement("UPDATE budgets SET remaining = ? WHERE budget_id = ?")) {
-            st.setDouble(1, remaining);
-            st.setInt(2, accountId);
+        try (PreparedStatement st = persistentConnection.prepareStatement("SELECT * WHERE budget_id = ?")) {
             st.executeUpdate();
             result = true;
         } catch (SQLException e) {
@@ -205,10 +203,9 @@ public class BudgetHSQLDB implements IBudgetDatabase {
     public boolean setRemainingBudgetVar(List <Budget> budgetList) {
         boolean result = false;
 
-        try (PreparedStatement st = persistentConnection.prepareStatement("UPDATE budgets SET remaining = ? WHERE budget_id = ?")) {
+        try (PreparedStatement st = persistentConnection.prepareStatement("UPDATE budgets SET remaining_amount = ? WHERE budget_id = ?")) {
             for (Budget curr : budgetList)
             {
-
                 st.setDouble(1, curr.getRemainingAmount());
                 st.setInt(2, curr.getBudgetID());
                 st.executeUpdate();
@@ -219,4 +216,21 @@ public class BudgetHSQLDB implements IBudgetDatabase {
         }
         return result;
     }
+
+    public int getNewId() {
+        int newId = 0;
+        try (PreparedStatement st = persistentConnection.prepareStatement("SELECT MAX(budget_id) AS max_id FROM budgets");
+             ResultSet rs = st.executeQuery())
+            {
+
+            if (rs.next()) {
+                newId = rs.getInt("max_id");
+            }
+            return newId + 1;
+
+        } catch (SQLException e) {
+            return -1; // Consider throwing an exception instead for production
+        }
+    }
+
 }

@@ -161,4 +161,9 @@ public class BudgetStubDatabase implements IBudgetDatabase {
         }
         return true;
     }
+
+    @Override
+    public int getNewId() {
+        return 0;
+    }
 }
