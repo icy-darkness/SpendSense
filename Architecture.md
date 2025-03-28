@@ -1,3 +1,8 @@
+# Architecture Diagram
+
+Below is the system architecture diagram.
+
+```mermaid
 graph LR;
     
 
@@ -61,3 +66,14 @@ graph LR;
     ITransactionDatabase <--> TransactionHSQLDB
     ITransactionDatabase <--> TransactionStubDatabase
     
+
+
+
+    
+   
+   
+
+
+
+
+  
