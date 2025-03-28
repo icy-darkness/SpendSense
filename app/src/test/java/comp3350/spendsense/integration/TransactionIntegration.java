@@ -22,13 +22,17 @@ public class TransactionIntegration {
     private int accountId;
     private Transaction testTransaction1, testTransaction2;
 
+    /**************************************************
+     * Sets up database and test data before each test.
+     * Also clears previous transactions for consistency.
+     **************************************************/
     @Before
     public void setUp() {
         transactionDatabase = new TransactionHSQLDB("SpendSense");
         transactionService = new TransactionService(transactionDatabase);
         accountId = 3;
 
-        // Ensure we start fresh
+        // Clean up any existing transactions before each test
         List<Transaction> existingTransactions = transactionService.getAccountTrans(accountId);
         for (Transaction t : existingTransactions) {
             transactionService.deleteTransaction(t.getTransactionId());
@@ -43,7 +47,9 @@ public class TransactionIntegration {
         );
     }
 
-
+    /**************************************************
+     * Cleans up added transactions after each test.
+     **************************************************/
     @After
     public void tearDown() {
         List<Transaction> transactions = transactionService.getAccountTrans(accountId);
@@ -52,6 +58,9 @@ public class TransactionIntegration {
         }
     }
 
+    /**************************************************
+     * Verifies a transaction is correctly added to the DB.
+     **************************************************/
     @Test
     public void testAddTransaction() {
         boolean added = transactionService.addTransaction(testTransaction1);
@@ -66,6 +75,10 @@ public class TransactionIntegration {
         assertEquals(TransactionType.EXPENSE, t.getTransactionType());
     }
 
+    /**************************************************
+     * Ensures a transaction can be deleted and
+     * is no longer returned in future queries.
+     **************************************************/
     @Test
     public void testDeleteTransaction() {
         transactionService.addTransaction(testTransaction1);
@@ -91,6 +104,10 @@ public class TransactionIntegration {
         assertEquals("Salary", remaining.get(0).getCategory());
     }
 
+    /**************************************************
+     * Validates that multiple transactions can be fetched
+     * using the account ID.
+     **************************************************/
     @Test
     public void testGetTransactionsByAccount() {
         transactionService.addTransaction(testTransaction1);
@@ -100,6 +117,10 @@ public class TransactionIntegration {
         assertEquals(2, transactions.size());
     }
 
+    /**************************************************
+     * Ensures transactions are filtered by type correctly
+     * (INCOME vs EXPENSE).
+     **************************************************/
     @Test
     public void testGetTransactionsByType() {
         transactionService.addTransaction(testTransaction1);
@@ -114,6 +135,10 @@ public class TransactionIntegration {
         assertEquals("Salary", incomes.get(0).getCategory());
     }
 
+    /**************************************************
+     * Tests that a transaction can be created from raw input
+     * and returns a valid Transaction object.
+     **************************************************/
     @Test
     public void testGetTransaction() {
         transactionService.addTransaction(testTransaction1);

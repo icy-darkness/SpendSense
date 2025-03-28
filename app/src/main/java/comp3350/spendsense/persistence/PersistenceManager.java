@@ -13,6 +13,12 @@ public class PersistenceManager {
     private static ITransactionDatabase transactionDB = null;
     private static IGoalDatabase goalDB = null;
 
+    /**************************************************
+     * Returns the singleton instance of the account database.
+     *
+     * @param forProduction Whether to use the real HSQLDB (true) or the stub (false)
+     * @return The IAccountDatabase instance
+     **************************************************/
     public static synchronized IAccountDatabase getAccountDB(boolean forProduction) {
         if (accountDB == null)
             if (forProduction)
@@ -23,6 +29,12 @@ public class PersistenceManager {
         return accountDB;
     }
 
+    /**************************************************
+     * Returns the singleton instance of the transaction database.
+     *
+     * @param forProduction Whether to use the real HSQLDB (true) or the stub (false)
+     * @return The ITransactionDatabase instance
+     **************************************************/
     public static synchronized ITransactionDatabase getTransactionDB(boolean forProduction) {
         if (transactionDB == null)
             if (forProduction)
@@ -33,6 +45,12 @@ public class PersistenceManager {
         return transactionDB;
     }
 
+    /**************************************************
+     * Returns the singleton instance of the goal database.
+     *
+     * @param forProduction Whether to use the real HSQLDB (true) or the stub (false)
+     * @return The IGoalDatabase instance
+     **************************************************/
     public static synchronized IGoalDatabase getGoalDB(boolean forProduction) {
         if (goalDB == null)
             if (forProduction)

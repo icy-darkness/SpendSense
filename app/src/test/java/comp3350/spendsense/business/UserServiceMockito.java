@@ -20,6 +20,9 @@ public class UserServiceMockito {
     private IAccountDatabase mockDatabase;
     private Account testAccount1, testAccount2;
 
+    /**************************************************
+     * Sets up mocked database and test accounts before each test.
+     **************************************************/
     @Before
     public void setUp() {
         mockDatabase = mock(IAccountDatabase.class);
@@ -35,6 +38,17 @@ public class UserServiceMockito {
         when(mockDatabase.insertAccount(any(Account.class))).thenReturn(true);
     }
 
+    /**************************************************
+     * Ensures mock database is reset after each test.
+     **************************************************/
+    @After
+    public void tearDown() {
+        Mockito.reset(mockDatabase);
+    }
+
+    /**************************************************
+     * Verifies singleton behavior of UserService.
+     **************************************************/
     @Test
     public void testGetInstance() {
         UserService instance1 = UserService.getInstance();
@@ -45,11 +59,9 @@ public class UserServiceMockito {
         assertSame(instance1, instance2);
     }
 
-    @After
-    public void tearDown() {
-        Mockito.reset(mockDatabase);
-    }
-
+    /**************************************************
+     * Tests successful creation of a new user.
+     **************************************************/
     @Test
     public void testCreateUser_Success() {
         when(mockDatabase.getAccountByUsername("newUser")).thenReturn(null);
@@ -60,14 +72,19 @@ public class UserServiceMockito {
         verify(mockDatabase).insertAccount(any(Account.class));
     }
 
+    /**************************************************
+     * Tests failure when attempting to create a user that already exists.
+     **************************************************/
     @Test
     public void testCreateUser_FailsWhenUserExists() {
-        // Already mocked: user1 exists
         CreateUserResult created = userService.createUser("user1", "password1");
         assertSame("Username already exists so cannot create new user", created, CreateUserResult.USER_EXISTS);
         verify(mockDatabase, never()).insertAccount(any());
     }
 
+    /**************************************************
+     * Tests successful login of an existing user.
+     **************************************************/
     @Test
     public void testLogin_Success() {
         LoginResult result = userService.login("user1", "password1");
@@ -76,18 +93,27 @@ public class UserServiceMockito {
         assertEquals("user1", userService.getLoggedInUser().getUsername());
     }
 
+    /**************************************************
+     * Tests login failure when account is not found.
+     **************************************************/
     @Test
     public void testLogin_Fail_AccountNotFound() {
         LoginResult result = userService.login("nonexistentUser", "password");
         assertEquals(LoginResult.ACC_NOT_FOUND, result);
     }
 
+    /**************************************************
+     * Tests login failure when password is incorrect.
+     **************************************************/
     @Test
     public void testLogin_Fail_WrongPassword() {
         LoginResult result = userService.login("user1", "wrongPassword");
         assertEquals(LoginResult.WRONG_PASSWORD, result);
     }
 
+    /**************************************************
+     * Tests retrieval of logged-in user after login.
+     **************************************************/
     @Test
     public void testGetLoggedInUser() {
         userService.login("user2", "password2");
@@ -96,14 +122,33 @@ public class UserServiceMockito {
         assertEquals("user2", loggedIn.getUsername());
     }
 
+    /**************************************************
+     * Tests positive result for isUserLoggedIn after login.
+     **************************************************/
     @Test
     public void testIsUserLoggedIn() {
         userService.login("user1", "password1");
         assertTrue(userService.isUserLoggedIn());
     }
 
+    /**************************************************
+     * Tests false result for isUserLoggedIn before any login.
+     **************************************************/
     @Test
     public void testIsUserLoggedOutInitially() {
         assertFalse(userService.isUserLoggedIn());
+    }
+
+    /**************************************************
+     * Tests failure when creating a user with a short/invalid password.
+     **************************************************/
+    @Test
+    public void testCreateUser_InvalidShortPassword() {
+        when(mockDatabase.getAccountByUsername("newUser")).thenReturn(null);
+
+        CreateUserResult result = userService.createUser("newUser", "short");
+        assertEquals(CreateUserResult.INVALID_PASSWORD, result);
+
+        verify(mockDatabase, never()).insertAccount(any());
     }
 }

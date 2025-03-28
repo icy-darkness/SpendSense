@@ -24,6 +24,9 @@ public class TransactionServiceMockito {
     private int accountId;
     private Transaction testTransaction1, testTransaction2;
 
+    /**************************************************
+     * Sets up the mock database and sample transactions
+     **************************************************/
     @Before
     public void setUp() {
         mockDatabase = mock(ITransactionDatabase.class);
@@ -39,11 +42,17 @@ public class TransactionServiceMockito {
         );
     }
 
+    /**************************************************
+     * Resets mock database after each test
+     **************************************************/
     @After
     public void tearDown() {
         Mockito.reset(mockDatabase);
     }
 
+    /**************************************************
+     * Verifies singleton behavior of TransactionService
+     **************************************************/
     @Test
     public void testGetInstance() {
         TransactionService instance1 = TransactionService.getInstance();
@@ -54,6 +63,9 @@ public class TransactionServiceMockito {
         assertSame(instance1, instance2);
     }
 
+    /**************************************************
+     * Verifies a transaction can be added successfully
+     **************************************************/
     @Test
     public void testAddTransaction() {
         when(mockDatabase.insertTransaction(testTransaction1)).thenReturn(true);
@@ -67,6 +79,9 @@ public class TransactionServiceMockito {
         assertEquals(testTransaction1, transactions.get(0));
     }
 
+    /**************************************************
+     * Verifies a transaction can be deleted successfully
+     **************************************************/
     @Test
     public void testDeleteTransaction() {
         when(mockDatabase.insertTransaction(testTransaction1)).thenReturn(true);
@@ -85,6 +100,9 @@ public class TransactionServiceMockito {
         assertEquals(testTransaction2, transactions.get(0));
     }
 
+    /**************************************************
+     * Verifies all transactions for an account can be retrieved
+     **************************************************/
     @Test
     public void testGetTransactionsByAccount() {
         when(mockDatabase.getTransactionsByAccount(accountId)).thenReturn(Arrays.asList(testTransaction1, testTransaction2));
@@ -93,6 +111,9 @@ public class TransactionServiceMockito {
         assertEquals(2, transactions.size());
     }
 
+    /**************************************************
+     * Verifies transactions can be filtered by type
+     **************************************************/
     @Test
     public void testGetTransactionsByType() {
         when(mockDatabase.getTransactionsByAccount(accountId)).thenReturn(Arrays.asList(testTransaction1, testTransaction2));
@@ -109,6 +130,9 @@ public class TransactionServiceMockito {
         assertEquals(testTransaction2, incomes.get(0));
     }
 
+    /**************************************************
+     * Verifies a valid income transaction is created
+     **************************************************/
     @Test
     public void testGetTransaction_ValidIncomeTransaction() {
         Transaction transaction = transactionService.getTransaction(2, "Salary", "1000", "Income", "Monthly salary");
@@ -120,6 +144,9 @@ public class TransactionServiceMockito {
         assertEquals("Monthly salary", transaction.getDescription());
     }
 
+    /**************************************************
+     * Verifies a valid expense transaction is created
+     **************************************************/
     @Test
     public void testGetTransaction_ValidExpenseTransaction() {
         Transaction transaction = transactionService.getTransaction(2, "Groceries", "200.50", "Expense", "Weekly grocery shopping");
@@ -131,15 +158,48 @@ public class TransactionServiceMockito {
         assertEquals("Weekly grocery shopping", transaction.getDescription());
     }
 
+    /**************************************************
+     * Returns null if amount field is empty
+     **************************************************/
     @Test
     public void testGetTransaction_EmptyAmount() {
         Transaction transaction = transactionService.getTransaction(accountId, "Groceries", "", StringLiteralsPresentation.EXPENSE, "Shopping");
         assertNull(transaction);
     }
 
+    /**************************************************
+     * Returns null if category field is empty
+     **************************************************/
     @Test
     public void testGetTransaction_EmptyCategory() {
         Transaction transaction = transactionService.getTransaction(accountId, "", "100", StringLiteralsPresentation.EXPENSE, "Test");
         assertNull(transaction);
+    }
+
+    /**************************************************
+     * Verifies createAndAddTransaction returns true for valid input
+     **************************************************/
+    @Test
+    public void testCreateAndAddTransaction_Success() {
+        when(mockDatabase.insertTransaction(any(Transaction.class))).thenReturn(true);
+
+        boolean result = transactionService.createAndAddTransaction(
+                accountId, "Dining", "75.50", "Expense", "Dinner at restaurant"
+        );
+
+        assertTrue(result);
+        verify(mockDatabase).insertTransaction(any(Transaction.class));
+    }
+
+    /**************************************************
+     * Verifies createAndAddTransaction returns false on invalid input
+     **************************************************/
+    @Test
+    public void testCreateAndAddTransaction_InvalidAmount() {
+        boolean result = transactionService.createAndAddTransaction(
+                accountId, "Snacks", "", "Income", "Missing amount"
+        );
+        assertFalse(result);
+        verify(mockDatabase, never()).insertTransaction(any());
     }
 }

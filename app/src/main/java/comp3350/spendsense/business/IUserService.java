@@ -10,5 +10,4 @@ public interface IUserService {
     boolean isUserLoggedIn();
     boolean doesUserExist(String username);
     CreateUserResult createUser(String username, String password);
-    boolean deleteUser (int id);
 }

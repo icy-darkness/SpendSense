@@ -157,15 +157,4 @@ public class UserService implements IUserService{
         }
         return result;
     }
-
-    /**************************************************
-     * Deletes a user with a specific id
-     *
-     * @param id  The id of the user to delete
-     * @return    true if deleted, else false
-     **************************************************/
-    @Override
-    public boolean deleteUser(int id){
-        return accountDB.deleteAccount(id);
-    }
 }
