@@ -14,6 +14,7 @@ import comp3350.spendsense.business.TimeConfig;
 import comp3350.spendsense.objects.Transaction;
 import comp3350.spendsense.objects.enums.TransactionType;
 import comp3350.spendsense.persistence.ITransactionDatabase;
+import comp3350.spendsense.persistence.hsqldb.exceptions.PersistenceException;
 import comp3350.spendsense.presentation.StringLiteralsPresentation;
 
 public class TransactionHSQLDB implements ITransactionDatabase {
@@ -31,7 +32,7 @@ public class TransactionHSQLDB implements ITransactionDatabase {
         try {
             persistentConnection = DriverManager.getConnection("jdbc:hsqldb:file:" + dbPath + ";shutdown=true", "SA", "");
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new PersistenceException(e);
         }
     }
 
@@ -90,8 +91,7 @@ public class TransactionHSQLDB implements ITransactionDatabase {
         }
         catch (SQLException e)
         {
-            e.printStackTrace();
-            transactions = null;
+            throw new PersistenceException(e);
         }
 
         return transactions;
@@ -128,8 +128,7 @@ public class TransactionHSQLDB implements ITransactionDatabase {
         }
         catch (SQLException e)
         {
-            e.printStackTrace();
-            transactions = null;
+            throw new PersistenceException(e);
         }
 
         return transactions;
@@ -165,7 +164,7 @@ public class TransactionHSQLDB implements ITransactionDatabase {
             st.executeUpdate();
             inserted = true;
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new PersistenceException(e);
         }
         return inserted;
     }
@@ -186,7 +185,7 @@ public class TransactionHSQLDB implements ITransactionDatabase {
             sc.executeUpdate();
             result = true;
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new PersistenceException(e);
         }
 
         return result;

@@ -13,6 +13,7 @@ import java.util.List;
 import comp3350.spendsense.business.TimeConfig;
 import comp3350.spendsense.objects.Goal;
 import comp3350.spendsense.persistence.IGoalDatabase;
+import comp3350.spendsense.persistence.hsqldb.exceptions.PersistenceException;
 
 public class GoalHSQLDB implements IGoalDatabase {
     private final String dbPath;
@@ -24,7 +25,7 @@ public class GoalHSQLDB implements IGoalDatabase {
         try {
             persistentConnection = DriverManager.getConnection("jdbc:hsqldb:file:" + dbPath + ";shutdown=true", "SA", "");
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new PersistenceException(e);
         }
     }
 
@@ -75,7 +76,7 @@ public class GoalHSQLDB implements IGoalDatabase {
         }
         catch (SQLException e)
         {
-            e.printStackTrace();
+            throw new PersistenceException(e);
         }
 
         return goals;
@@ -109,7 +110,7 @@ public class GoalHSQLDB implements IGoalDatabase {
         }
         catch (SQLException e)
         {
-            e.printStackTrace();
+            throw new PersistenceException(e);
         }
 
         return goal;
@@ -139,7 +140,7 @@ public class GoalHSQLDB implements IGoalDatabase {
             st.executeUpdate();
             inserted = true;
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new PersistenceException(e);
         }
         return inserted;
     }
@@ -160,7 +161,7 @@ public class GoalHSQLDB implements IGoalDatabase {
             sc.executeUpdate();
             result = true;
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new PersistenceException(e);
         }
 
         return result;

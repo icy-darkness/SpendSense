@@ -20,7 +20,7 @@ public class Main {
     /**************************************************
      * Gets the DBPathName to name
      *
-     * @retrun path name
+     * @return path name
      **************************************************/
     public static String getDBPathName() {
         return dbName;

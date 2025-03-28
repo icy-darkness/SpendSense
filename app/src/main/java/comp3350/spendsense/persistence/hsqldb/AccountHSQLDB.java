@@ -13,6 +13,7 @@ import java.util.ArrayList;
 import comp3350.spendsense.business.TimeConfig;
 import comp3350.spendsense.objects.Account;
 import comp3350.spendsense.persistence.IAccountDatabase;
+import comp3350.spendsense.persistence.hsqldb.exceptions.PersistenceException;
 
 public class AccountHSQLDB implements IAccountDatabase {
 
@@ -77,7 +78,7 @@ public class AccountHSQLDB implements IAccountDatabase {
         }
         catch (SQLException e)
         {
-            e.printStackTrace();
+            throw new PersistenceException(e);
         }
 
         return account;
@@ -106,7 +107,7 @@ public class AccountHSQLDB implements IAccountDatabase {
             st.close();
         }
         catch (SQLException e) {
-           e.printStackTrace();
+            throw new PersistenceException(e);
         }
 
         return account;
@@ -133,7 +134,7 @@ public class AccountHSQLDB implements IAccountDatabase {
         }
         catch (SQLException e)
         {
-            e.printStackTrace();
+            throw new PersistenceException(e);
         }
 
         return accounts;
@@ -162,7 +163,7 @@ public class AccountHSQLDB implements IAccountDatabase {
             st.executeUpdate();
             inserted = true;
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new PersistenceException(e);
         }
         return inserted;
     }
@@ -183,7 +184,7 @@ public class AccountHSQLDB implements IAccountDatabase {
             sc.executeUpdate();
             result = true;
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new PersistenceException(e);
         }
 
         return result;

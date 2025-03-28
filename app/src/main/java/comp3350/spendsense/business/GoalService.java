@@ -6,6 +6,7 @@ import java.time.format.DateTimeParseException;
 import java.util.List;
 
 import comp3350.spendsense.application.Services;
+import comp3350.spendsense.business.exceptions.InvalidDateException;
 import comp3350.spendsense.objects.Goal;
 import comp3350.spendsense.persistence.IGoalDatabase;
 
@@ -78,7 +79,7 @@ public class GoalService implements IGoalService{
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern(TimeConfig.DATE_FORMAT);
             date = LocalDateTime.parse(deadline + TimeConfig.TIME_PARSE, formatter);
         } catch (DateTimeParseException e) {
-            e.printStackTrace();
+            throw new InvalidDateException(e);
         }
 
         //Ensure deadline is a future date
