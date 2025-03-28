@@ -13,10 +13,19 @@
 - 'QuantumWanderer','quantumLeap42!'
 
 ### Switching databases from StubDB to HSQLB or vice versa
-- This involves a line of code from databases, it can be found in the comp3350.spense/application/Services file
-    - " boolean forProduction ":
-        - if it is true then it uses HSQLDB, 
-        - if it is false then it uses StubDB
+- This involves a line of code from our services in our business layer, it can be found in the comp3350.spense/business
+    - comp3350.spense/business/GoalService.java
+        - " boolean passed to PersistenceManager.getGoalDB(boolean) ":
+            - if it is true then it uses HSQLDB, 
+            - if it is false then it uses StubDB
+    - comp3350.spense/business/TransactionService.java
+        - " boolean passed to PersistenceManager.getTransactionDB(boolean) ":
+            - if it is true then it uses HSQLDB, 
+            - if it is false then it uses StubDB
+    - comp3350.spense/business/UserService.java
+        - " boolean passed to PersistenceManager.getAccountDB(boolean) ":
+            - if it is true then it uses HSQLDB, 
+            - if it is false then it uses StubDB
 
 ## Iteration Documents 
 
