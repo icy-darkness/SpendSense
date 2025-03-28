@@ -42,6 +42,7 @@
 - For the markers:
     - Iteration 1
     - [Iteration 2](https://code.cs.umanitoba.ca/comp3350-winter2025/a01-g05-ctrl-alt-invest/-/blob/main/.docs/Iteration2.md)
+    - [Iteration 3](.docs/Iteration3.md)
 
 ## Vision Statement
 
