@@ -12,6 +12,8 @@ graph LR;
         TransactionAdapter 
         GoalAdapter
         GoalActivity
+        AddGoalActivity
+        AddTransactionActivity
     end
 
     subgraph Business_Logic
@@ -48,6 +50,10 @@ graph LR;
     TransactionAdapter <--> TransactionService
     TransactionActivity <--> TransactionAdapter
     MainActivity <--> UserService
+    AddGoalActivity <--> GoalService
+    AddGoalActivity <--> UserService
+    AddTransactionActivity <--> TransactionService
+    AddTransactionActivity <--> UserService
     
     
     UserService <--> IAccountDatabase
@@ -59,7 +65,7 @@ graph LR;
     TransactionService <--> ITransactionDatabase
     ITransactionDatabase <--> TransactionHSQLDB
     ITransactionDatabase <--> TransactionStubDatabase
-
+    
 
 
 
