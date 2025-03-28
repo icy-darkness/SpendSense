@@ -10,9 +10,10 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.ArrayList;
 
-
+import comp3350.spendsense.business.TimeConfig;
 import comp3350.spendsense.objects.Account;
 import comp3350.spendsense.persistence.IAccountDatabase;
+import comp3350.spendsense.persistence.hsqldb.exceptions.PersistenceException;
 
 public class AccountHSQLDB implements IAccountDatabase {
 
@@ -47,7 +48,7 @@ public class AccountHSQLDB implements IAccountDatabase {
         final double balance = rs.getDouble("balance");
         final int id = rs.getInt("id");
         //Change format depending on what we want
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern(TimeConfig.DATE_FORMAT);
         LocalDateTime created = LocalDateTime.parse(createdAt, formatter);
         Account acc = new Account(username, password, balance, created);
         acc.setID(id);
@@ -77,7 +78,7 @@ public class AccountHSQLDB implements IAccountDatabase {
         }
         catch (SQLException e)
         {
-            e.printStackTrace();
+            throw new PersistenceException(e);
         }
 
         return account;
@@ -100,18 +101,13 @@ public class AccountHSQLDB implements IAccountDatabase {
             ResultSet rs = st.executeQuery();
             if(rs.next()){
                 account = fromResultSet(rs);
-            }else{
-                //Does not exist
-                account = null;
             }
 
             rs.close();
             st.close();
         }
-        catch (SQLException e)
-        {
-           e.printStackTrace();
-           account = null;
+        catch (SQLException e) {
+            throw new PersistenceException(e);
         }
 
         return account;
@@ -138,8 +134,7 @@ public class AccountHSQLDB implements IAccountDatabase {
         }
         catch (SQLException e)
         {
-            e.printStackTrace();
-            accounts = null;
+            throw new PersistenceException(e);
         }
 
         return accounts;
@@ -153,28 +148,22 @@ public class AccountHSQLDB implements IAccountDatabase {
      **************************************************/
     @Override
     public boolean insertAccount(Account account) {
-        boolean inserted = true;
+        boolean inserted = false;
 
-        if(inserted) {
-            try (final Connection c = connection()) {
-                final PreparedStatement st = c.prepareStatement("INSERT INTO accounts (USERNAME, PASSWORD, BALANCE, CREATEDAT) VALUES(?, ?, ?, ?)");
+        try (final Connection c = connection()) {
+            final PreparedStatement st = c.prepareStatement("INSERT INTO accounts (USERNAME, PASSWORD, BALANCE, CREATEDAT) VALUES(?, ?, ?, ?)");
 
-//                st.setInt(1, account.getId());
-                st.setString(1, account.getUsername());
-                st.setString(2, account.getPassword());
-                st.setDouble(3, account.getBalance());
-                DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
-                String formattedDate = LocalDateTime.now().format(formatter);
-                //Log.d("FormattedDate", "Formatted Date: " + formattedDate);  // Debugging line
-                st.setString(4, formattedDate);
+            st.setString(1, account.getUsername());
+            st.setString(2, account.getPassword());
+            st.setDouble(3, account.getBalance());
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern(TimeConfig.DATE_FORMAT);
+            String formattedDate = LocalDateTime.now().format(formatter);
+            st.setString(4, formattedDate);
 
-
-                st.executeUpdate();
-
-            } catch (SQLException e) {
-                e.printStackTrace();
-                inserted = false;
-            }
+            st.executeUpdate();
+            inserted = true;
+        } catch (SQLException e) {
+            throw new PersistenceException(e);
         }
         return inserted;
     }
@@ -195,7 +184,7 @@ public class AccountHSQLDB implements IAccountDatabase {
             sc.executeUpdate();
             result = true;
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new PersistenceException(e);
         }
 
         return result;

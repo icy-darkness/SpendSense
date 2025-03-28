@@ -7,6 +7,7 @@ import java.util.List;
 import comp3350.spendsense.objects.Transaction;
 import comp3350.spendsense.objects.enums.TransactionType;
 import comp3350.spendsense.persistence.ITransactionDatabase;
+import comp3350.spendsense.presentation.StringLiteralsPresentation;
 
 public class TransactionStubDatabase implements ITransactionDatabase {
     private static TransactionStubDatabase instance;
@@ -61,9 +62,11 @@ public class TransactionStubDatabase implements ITransactionDatabase {
         List<Transaction> accTrans = new ArrayList<>();
 
         // Iterate through all transactions to find ones for this account
-        for (Transaction transaction : transactions)
-            if (transaction.getAccountID() == accountId)
+        for (Transaction transaction : transactions) {
+            if (transaction.getAccountID() == accountId) {
                 accTrans.add(transaction);
+            }
+        }
 
         // Return the list of transactions
         return accTrans;
@@ -80,11 +83,11 @@ public class TransactionStubDatabase implements ITransactionDatabase {
         List<Transaction> accTrans = new ArrayList<>();
 
         TransactionType filter = null;
-        if(type.equalsIgnoreCase("INCOME"))
+        if(type.equalsIgnoreCase(StringLiteralsPresentation.INC))
         {
             filter = TransactionType.INCOME;
         }
-        else if(type.equalsIgnoreCase("EXPENSE"))
+        else if(type.equalsIgnoreCase(StringLiteralsPresentation.EXP))
         {
             filter = TransactionType.EXPENSE;
         }
@@ -110,7 +113,6 @@ public class TransactionStubDatabase implements ITransactionDatabase {
         boolean result = false;
 
         if (transaction != null) {
-            //TODO: increment count
             count++;
             transaction.setId(count);
             transactions.add(transaction);

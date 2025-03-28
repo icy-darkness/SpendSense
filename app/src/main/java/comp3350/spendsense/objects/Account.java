@@ -4,6 +4,8 @@ package comp3350.spendsense.objects;
 import java.time.format.DateTimeFormatter;
 import  java.time.LocalDateTime;
 
+import comp3350.spendsense.business.TimeConfig;
+
 public class Account {
     private int id; //userID
     private String username;
@@ -39,7 +41,7 @@ public class Account {
     public int getId() { return id;}
 
     public LocalDateTime getCreatedAt() {
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern(TimeConfig.DATE_FORMAT);
         String formattedDate = LocalDateTime.now().format(formatter);
         LocalDateTime created = LocalDateTime.parse(formattedDate, formatter);
         return created;

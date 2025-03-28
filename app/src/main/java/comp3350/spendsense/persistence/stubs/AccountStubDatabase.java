@@ -9,7 +9,7 @@ import comp3350.spendsense.persistence.IAccountDatabase;
 
 public class AccountStubDatabase implements IAccountDatabase {
     private List<Account> accounts;
-    private int counter = 12; //Initially 0 users
+    private int counter = 12;
 
     public AccountStubDatabase() {
         this.accounts = new ArrayList<>();
@@ -44,13 +44,14 @@ public class AccountStubDatabase implements IAccountDatabase {
      ************************************************************/
     @Override
     public Account getAccountById(int id) {
+        Account acc = null;
         // Iterate through all accounts until account with the given id is found
-        for (Account account : accounts)
+        for (Account account : accounts) {
             if (account.getId() == id) {
-                return account;
+                acc = account;
             }
-        // Return null if the specified id is not found.
-        return null;
+        }
+        return acc;
     }
 
     /************************************************************
@@ -61,13 +62,15 @@ public class AccountStubDatabase implements IAccountDatabase {
      ************************************************************/
     @Override
     public Account getAccountByUsername(String username) {
+        Account acc = null;
         // Iterate through all accounts until account with given username is found
-        for (Account account : accounts)
-            if (account.getUsername().equalsIgnoreCase(username))
-                return account;
+        for (Account account : accounts) {
+            if (account.getUsername().equalsIgnoreCase(username)) {
+                acc = account;
+            }
+        }
 
-        // Return null if the specified username is not found
-        return null;
+        return acc;
     }
 
     /************************************************************
@@ -89,17 +92,18 @@ public class AccountStubDatabase implements IAccountDatabase {
      ************************************************************/
     @Override
     public boolean insertAccount(Account newAcc) {
+        boolean inserted = true;
         // Check if the account already exists
         for (Account account : accounts) {
             if (account.getId() == newAcc.getId()) {
-                return false;
+                inserted = false;
             }
         }
         // If account does not already exist, add the new account.
         counter++;
         newAcc.setID(counter);
         accounts.add(newAcc);
-        return true;
+        return inserted;
     }
 
     /************************************************************
@@ -110,16 +114,15 @@ public class AccountStubDatabase implements IAccountDatabase {
      ************************************************************/
     @Override
     public boolean deleteAccount(int id) {
+        boolean deleted = false;
         // Find the account to be deleted
         for (int i = 0; i < accounts.size(); i++) {
             // Compare account ids to see if account has been found
             if (accounts.get(i).getId() == id) {
                 accounts.remove(i);
-                return true;
+                deleted = true;
             }
         }
-
-        // If the account is not found
-        return false;
+        return deleted;
     }
 }

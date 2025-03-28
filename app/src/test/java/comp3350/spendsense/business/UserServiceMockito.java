@@ -11,6 +11,7 @@ import org.mockito.Mockito;
 import java.time.LocalDateTime;
 
 import comp3350.spendsense.objects.Account;
+import comp3350.spendsense.objects.enums.CreateUserResult;
 import comp3350.spendsense.objects.enums.LoginResult;
 import comp3350.spendsense.persistence.IAccountDatabase;
 
@@ -53,8 +54,8 @@ public class UserServiceMockito {
     public void testCreateUser_Success() {
         when(mockDatabase.getAccountByUsername("newUser")).thenReturn(null);
 
-        boolean created = userService.createUser("newUser", "newPass");
-        assertTrue(created);
+        CreateUserResult created = userService.createUser("newUser", "newPassword");
+        assertSame("Successfully created user", created, CreateUserResult.SUCCESS);
 
         verify(mockDatabase).insertAccount(any(Account.class));
     }
@@ -62,8 +63,8 @@ public class UserServiceMockito {
     @Test
     public void testCreateUser_FailsWhenUserExists() {
         // Already mocked: user1 exists
-        boolean created = userService.createUser("user1", "password1");
-        assertFalse(created);
+        CreateUserResult created = userService.createUser("user1", "password1");
+        assertSame("Username already exists so cannot create new user", created, CreateUserResult.USER_EXISTS);
         verify(mockDatabase, never()).insertAccount(any());
     }
 

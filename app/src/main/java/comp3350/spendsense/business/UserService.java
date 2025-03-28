@@ -3,6 +3,7 @@ package comp3350.spendsense.business;
 import java.time.LocalDateTime;
 
 import comp3350.spendsense.objects.Account;
+import comp3350.spendsense.objects.enums.CreateUserResult;
 import comp3350.spendsense.objects.enums.LoginResult;
 import comp3350.spendsense.persistence.IAccountDatabase;
 import comp3350.spendsense.persistence.PersistenceManager;
@@ -45,20 +46,23 @@ public class UserService implements IUserService{
      * @return      A LogInResult indicating successful login, wrong password, or account not found
      **************************************************/
     public LoginResult logIn(String user, String pass) {
+        LoginResult result = LoginResult.SUCCESS;
         // Get the account from database
         Account search = this.accountDB.getAccountByUsername(user);
 
         // Check if the account is in the database
-        if (search == null)
-            return LoginResult.ACC_NOT_FOUND;
+        if (search == null) {
+            result = LoginResult.ACC_NOT_FOUND;
+        }
 
         // Check if the password matches the username
-        if (!search.getPassword().equals(pass))
-            return LoginResult.WRONG_PASSWORD;
+        if (!result.equals(LoginResult.ACC_NOT_FOUND) && !search.getPassword().equals(pass)) {
+            result = LoginResult.WRONG_PASSWORD;
+        }
 
         // Successful login
         loggedInUser = search;
-        return LoginResult.SUCCESS;
+        return result;
     }
 
     /**************************************************
@@ -91,26 +95,63 @@ public class UserService implements IUserService{
     }
 
     /**************************************************
+     * Checks if the length of the password is valid
+     *
+     * @param password  The password to check for
+     * @return          SUCCESS if valid, else INVALID_PASSWORD
+     **************************************************/
+    private CreateUserResult isPasswordValid(String password){
+        CreateUserResult result;
+        // Check if the password is at least 8 characters long
+        if (password.length() < 8) {
+            result = CreateUserResult.INVALID_PASSWORD;
+        } else {
+            result = CreateUserResult.SUCCESS;
+        }
+        return result;
+    }
+
+    /**************************************************
+     * Checks if a user already exists in the database
+     *
+     * @param username  The username to check for
+     * @return          USER_EXISTS if the username already exists, SUCCESS otherwise
+     **************************************************/
+    private CreateUserResult isUsernameValid(String username){
+        CreateUserResult result;
+        // Check if the username already exists
+        if (doesUserExist(username)) {
+            result = CreateUserResult.USER_EXISTS;
+        } else {
+            result = CreateUserResult.SUCCESS;
+        }
+        return result;
+    }
+
+
+    /**************************************************
      * Creates a new account
      *
      * @param username  The username for the new account
      * @param password  The password for the new account
      * @return          True if account created successfully, false otherwise
      **************************************************/
-    public boolean createUser(String username, String password) {
-        boolean created = true;
-        Account newAccount = null;
+    public CreateUserResult createUser(String username, String password) {
+        CreateUserResult result;
+
 
         // Check if the username already exists
-        if (doesUserExist(username)) {
-            created = false;  // Username already exists, return false
-        }else{
-            // Create a new account with the current time as createdAt and a balance of 0
-            newAccount = new Account(username, password, 0.0, LocalDateTime.now());
-            created = accountDB.insertAccount(newAccount);
+        //Check if username is valid
+        result = isUsernameValid(username);
+        if(result.equals(CreateUserResult.SUCCESS)){
+            //If username is valid, check if password is valid
+            result = isPasswordValid(password);
+            if(result.equals(CreateUserResult.SUCCESS)){
+                // Create a new account with the current time as createdAt and a balance of 0
+                Account newAccount = new Account(username, password, 0.0, LocalDateTime.now());
+                boolean created = accountDB.insertAccount(newAccount);
+            }
         }
-
-        // Save the new account to the database
-       return created;
+        return result;
     }
 }
