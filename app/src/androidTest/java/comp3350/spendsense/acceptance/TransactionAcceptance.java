@@ -4,9 +4,16 @@ import static androidx.test.espresso.Espresso.closeSoftKeyboard;
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.action.ViewActions.typeText;
-import static androidx.test.espresso.matcher.ViewMatchers.*;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.contrib.RecyclerViewActions.actionOnItemAtPosition;
+import static androidx.test.espresso.matcher.ViewMatchers.hasDescendant;
+import static androidx.test.espresso.matcher.ViewMatchers.withHint;
+import static androidx.test.espresso.matcher.ViewMatchers.withId;
+import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
+import static androidx.test.espresso.matcher.ViewMatchers.withText;
+
+import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.not;
 
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
 import androidx.test.runner.AndroidJUnit4;
@@ -15,30 +22,29 @@ import org.junit.Rule;
 import org.junit.Test;
 import org.junit.Before;
 import org.junit.runner.RunWith;
-import static org.hamcrest.Matchers.*;
 
 import comp3350.spendsense.R;
 import comp3350.spendsense.presentation.MainActivity;
 
-
 @RunWith(AndroidJUnit4.class)
-public class DeleteTransactionAcceptance {
-
+public class TransactionAcceptance {
     @Rule
     public ActivityScenarioRule<MainActivity> activityRule = new ActivityScenarioRule<>(MainActivity.class);
 
     @Before
     public void setUp() {
-
-        // Log in
+        // Log in first
         onView(withId(R.id.username_input)).perform(typeText("QuantumWanderer"));
         onView(withId(R.id.password_input)).perform(typeText("quantumLeap42!"));
         closeSoftKeyboard();
+
+        // Click login
         onView(withId(R.id.login_btn)).perform(click());
+    }
 
-        try { Thread.sleep(1000); } catch (InterruptedException ignored) {}
-
-        // Add new transaction
+    @Test
+    public void addDeleteTransactionTest() {
+        // Tap the add transaction button
         onView(withId(R.id.buttonAddTransaction)).perform(click());
 
         // Fill in the form
@@ -46,24 +52,26 @@ public class DeleteTransactionAcceptance {
         onView(withHint("Amount")).perform(typeText("6.99"));
         onView(withHint("Description (Optional)")).perform(typeText("Latte at cafe"));
 
-        // Submit
+        // Submit the transaction
         onView(withId(R.id.buttonSubmit)).perform(click());
 
         try { Thread.sleep(1000); } catch (InterruptedException ignored) {}
-    }
 
-    @Test
-    public void deleteTransactionTest() {
-        // Click the last transaction (which should be the one just added)
+        // Verify that the new transaction appears
+        onView(withText("Category: Espresso Coffee")).check(matches(isDisplayed()));
+        onView(withText("Amount: $6.99")).check(matches(isDisplayed()));
+        onView(withText("Description: Latte at cafe")).check(matches(isDisplayed()));
+
+        // Click transaction
         onView(withId(R.id.recyclerViewTransactions))
-                .perform(actionOnItemAtPosition(1, click())); // assumes it's added to top
+                .perform(actionOnItemAtPosition(1, click()));
 
         // Click delete
         onView(withId(R.id.buttonDeleteTransaction)).perform(click());
 
-        // Optionally, check that it's no longer visible
+        // Wait for transaction to show up
         try { Thread.sleep(1000); } catch (InterruptedException ignored) {}
-        // You can also verify by count or by checking for absence of text like "Coffee"
+
         onView(withId(R.id.recyclerViewTransactions))
                 .check(matches(not(hasDescendant(withText(containsString("Coffee"))))));
     }
