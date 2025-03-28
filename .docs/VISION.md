@@ -1,5 +1,5 @@
 # Vision Statement
-SpendSense is an easy-to-use personal finance tracker that will help people efficiently manage their finances by tracking: their income, spending and implementing budgets.
+SpendSense is an easy-to-use personal finance tracker that will help people efficiently manage their finances by tracking: their income, spending and savings goals.
 
 SpendSense offers users many tools that make managing their finances more intuitive. With SpendSense users will be able to create, track and manage both saving goals and budgets. It will also provide a way to track and manage many forms of financial exchange, such as income, expenses, debt and recurring bills. SpendSense also offers the ability to manage shared expenses with other trusted users. SpendSense provides summarizations and suggestions of current financial states based on what user wants to be tracked. Representing tracked financials, summarizations and suggestions in many different visual forms like graphs and tables that users can change when they want. Users can select what changes to their financials they want to be given notifications of, like when they're over budget. Currency conversion anytime users want to check differences in currency. SpendSense also has dark mode which changes the app's colours to black and white.
 
