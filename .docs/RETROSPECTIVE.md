@@ -27,5 +27,5 @@ We will test the deletion feature by adding multiple transactions, deleting one,
 
 # Project Velocity 
 ## Our project velocity for iteration 1 and 2
-![Project Velocity](/Users/alishaghai/Desktop/Restrospective/project%20velocity.png)
+![Project Velocity](https://code.cs.umanitoba.ca/comp3350-winter2025/a01-g05-ctrl-alt-invest/-/blob/techdebt-testsAndRefactoring/.docs/Project_Velocity.png?ref_type=heads)
 
