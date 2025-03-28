@@ -121,8 +121,6 @@ public class TransactionHSQLDB implements ITransactionDatabase {
                 i++;
             }
 
-            System.out.println("elements: " + i);
-
             rs.close();
             st.close();
         }

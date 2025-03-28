@@ -56,10 +56,6 @@ public class GoalActivity extends AppCompatActivity {
             } else if (itemId == R.id.nav_goals) {
                 // You are already in the Goals tab; you can refresh if needed
                 result = true;
-            } else if (itemId == R.id.nav_budget) {
-                Intent intent = new Intent(GoalActivity.this, BudgetActivity.class);
-                startActivity(intent);
-                return true;
             }
 
             return result;

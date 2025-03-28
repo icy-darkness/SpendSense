@@ -73,10 +73,6 @@ public class TransactionActivity extends AppCompatActivity {
                 Intent intent = new Intent(TransactionActivity.this, GoalActivity.class);
                 startActivity(intent);
                 return true;
-            }else if (itemId == R.id.nav_budget) {
-                Intent intent = new Intent(TransactionActivity.this, BudgetActivity.class);
-                startActivity(intent);
-                return true;
             } else {
                 return false;
             }
