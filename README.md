@@ -71,6 +71,7 @@ The [ARCHITECTURE.md](.docs/ARCHITECTURE.md) for our project
 ## Retrospective
 
 - The Retrospective Wiki
-    - [Retrospective1](https://code.cs.umanitoba.ca/comp3350-winter2025/a01-g05-ctrl-alt-invest/-/wikis/Relevant-Documents/Retrospective1)
+    - [Retrospective1](.docs/Retrospective1.md)
+    - [Retrospective2](.docs/Retrospective2.md)
     - [RETROSPECTIVE.md](.docs/RETROSPECTIVE.md)
 
