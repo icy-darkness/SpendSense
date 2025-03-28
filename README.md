@@ -1,5 +1,7 @@
 # A01-G05-Ctrl+Alt+Invest
 
+## Purpose
+SpendSense a simple personal finance tracker that can efficiently manage people's finances by tracking: their income, spending and savings goals.
 
 ## Tests
 ### Log In Credentials in the database
@@ -74,4 +76,11 @@ The [ARCHITECTURE.md](.docs/ARCHITECTURE.md) for our project
     - [Retrospective1](.docs/Retrospective1.md)
     - [Retrospective2](.docs/Retrospective2.md)
     - [RETROSPECTIVE.md](.docs/RETROSPECTIVE.md)
+
+
+## Contributers
+- Ayran G.
+- Deep P.
+- Joseph B.
+- Xavier T.
 
