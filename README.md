@@ -26,7 +26,7 @@
 
 ## Vision Statement
 
-Our [Vision Statement](https://code.cs.umanitoba.ca/comp3350-winter2025/a01-g05-ctrl-alt-invest/-/blob/main/.docs/Vision_Statement.md) for Iteration 0
+Our [VISION.md](.docs/VISION.md) for Iteration 0
 
 
 ## Features
@@ -46,7 +46,7 @@ Developer Task [List](https://code.cs.umanitoba.ca/comp3350-winter2025/a01-g05-c
 
 ## Architecture
 
-The [Architecture](https://code.cs.umanitoba.ca/comp3350-winter2025/a01-g05-ctrl-alt-invest/-/blob/main/Architecture.md?ref_type=heads) for our project
+The [ARCHITECTURE.md](.docs/ARCHITECTURE.md) for our project
 
 ## Retrospective
 
