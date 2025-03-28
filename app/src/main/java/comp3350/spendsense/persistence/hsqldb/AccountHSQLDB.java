@@ -10,7 +10,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.ArrayList;
 
-
+import comp3350.spendsense.business.TimeConfig;
 import comp3350.spendsense.objects.Account;
 import comp3350.spendsense.persistence.IAccountDatabase;
 
@@ -100,18 +100,13 @@ public class AccountHSQLDB implements IAccountDatabase {
             ResultSet rs = st.executeQuery();
             if(rs.next()){
                 account = fromResultSet(rs);
-            }else{
-                //Does not exist
-                account = null;
             }
 
             rs.close();
             st.close();
         }
-        catch (SQLException e)
-        {
+        catch (SQLException e) {
            e.printStackTrace();
-           account = null;
         }
 
         return account;
@@ -139,7 +134,6 @@ public class AccountHSQLDB implements IAccountDatabase {
         catch (SQLException e)
         {
             e.printStackTrace();
-            accounts = null;
         }
 
         return accounts;
@@ -153,27 +147,23 @@ public class AccountHSQLDB implements IAccountDatabase {
      **************************************************/
     @Override
     public boolean insertAccount(Account account) {
-        boolean inserted = true;
+        boolean inserted = false;
 
         if(inserted) {
             try (final Connection c = connection()) {
                 final PreparedStatement st = c.prepareStatement("INSERT INTO accounts (USERNAME, PASSWORD, BALANCE, CREATEDAT) VALUES(?, ?, ?, ?)");
 
-//                st.setInt(1, account.getId());
                 st.setString(1, account.getUsername());
                 st.setString(2, account.getPassword());
                 st.setDouble(3, account.getBalance());
-                DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+                DateTimeFormatter formatter = DateTimeFormatter.ofPattern(TimeConfig.DATE_FORMAT);
                 String formattedDate = LocalDateTime.now().format(formatter);
-                //Log.d("FormattedDate", "Formatted Date: " + formattedDate);  // Debugging line
                 st.setString(4, formattedDate);
 
-
                 st.executeUpdate();
-
+                inserted = true;
             } catch (SQLException e) {
                 e.printStackTrace();
-                inserted = false;
             }
         }
         return inserted;
