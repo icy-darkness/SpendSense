@@ -9,9 +9,9 @@ import comp3350.spendsense.acceptance.GoalAcceptance;
 
 @RunWith(Suite.class)
 @Suite.SuiteClasses({
+        GoalAcceptance.class,
         LoginAcceptance.class,
-        TransactionAcceptance.class,
-        GoalAcceptance.class
+        TransactionAcceptance.class
 })
 
 public class AllAcceptanceTests {
