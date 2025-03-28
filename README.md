@@ -13,10 +13,19 @@
 - 'QuantumWanderer','quantumLeap42!'
 
 ### Switching databases from StubDB to HSQLB or vice versa
-- This involves a line of code from databases, it can be found in the comp3350.spense/application/Services file
-    - " boolean forProduction ":
-        - if it is true then it uses HSQLDB, 
-        - if it is false then it uses StubDB
+- This involves a line of code from our services in our business layer, it can be found in the comp3350.spense/business
+    - comp3350.spense/business/GoalService.java
+        - " boolean passed to PersistenceManager.getGoalDB(boolean) ":
+            - if it is true then it uses HSQLDB, 
+            - if it is false then it uses StubDB
+    - comp3350.spense/business/TransactionService.java
+        - " boolean passed to PersistenceManager.getTransactionDB(boolean) ":
+            - if it is true then it uses HSQLDB, 
+            - if it is false then it uses StubDB
+    - comp3350.spense/business/UserService.java
+        - " boolean passed to PersistenceManager.getAccountDB(boolean) ":
+            - if it is true then it uses HSQLDB, 
+            - if it is false then it uses StubDB
 
 ## Iteration Documents 
 
@@ -26,7 +35,7 @@
 
 ## Vision Statement
 
-Our [Vision Statement](https://code.cs.umanitoba.ca/comp3350-winter2025/a01-g05-ctrl-alt-invest/-/blob/main/.docs/Vision_Statement.md) for Iteration 0
+Our [VISION.md](.docs/VISION.md) for Iteration 0
 
 
 ## Features
@@ -46,10 +55,11 @@ Developer Task [List](https://code.cs.umanitoba.ca/comp3350-winter2025/a01-g05-c
 
 ## Architecture
 
-The [Architecture](https://code.cs.umanitoba.ca/comp3350-winter2025/a01-g05-ctrl-alt-invest/-/blob/main/Architecture.md?ref_type=heads) for our project
+The [ARCHITECTURE.md](.docs/ARCHITECTURE.md) for our project
 
 ## Retrospective
 
 - The Retrospective Wiki
     - [Retrospective1](https://code.cs.umanitoba.ca/comp3350-winter2025/a01-g05-ctrl-alt-invest/-/wikis/Relevant-Documents/Retrospective1)
+    - [RETROSPECTIVE.md](.docs/RETROSPECTIVE.md)
 
