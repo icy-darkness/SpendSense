@@ -9,7 +9,7 @@ import comp3350.spendsense.persistence.IAccountDatabase;
 
 public class AccountStubDatabase implements IAccountDatabase {
     private List<Account> accounts;
-    private int counter = 12; //Initially 0 users
+    private int counter = 12;
 
     public AccountStubDatabase() {
         this.accounts = new ArrayList<>();

@@ -11,7 +11,7 @@ public class GoalStubDatabase implements IGoalDatabase {
     private static GoalStubDatabase instance;
     private List<Goal> goals;
 
-    private int counter = 18; //Initially 0 users
+    private int counter = 18;
 
     public GoalStubDatabase() {
         this.goals = new ArrayList<>();

@@ -5,6 +5,7 @@ public class StringLiteralsPresentation {
     public static final String INCOME = "Income";
     public static final String EXPENSE = "Expense";
     public static final String TRANSACTION = "Transaction";
+    public static final String BUDGET = "Budget";
     public static final String NO_USER = "No user logged in!";
     public static final String DATE_FORMAT = "yyyy-MM-dd HH:mm";
     public static final String DATE_FORMAT_2 = "yyyy-MM-dd";
@@ -34,6 +35,12 @@ public class StringLiteralsPresentation {
     public static final String NO_TRANS_SELECTED = "No transaction selected!";
     public static final String GREEN = "#A9FFA9";
     public static final String DARK_GREEN = "#DDFFDD";
+    public static final String BUDGET_ADDED = "Budget Added!";
+    public static final String BUDGET_FAILED = "Failed to add budget";
+    public static final String BUDGET_DELETED = "Budget Deleted!";
+    public static final String BUDGET_DELETE_FAILED = "Failed to delete budget";
+    public static final String NO_BUDGET_SELECTED = "No budget selected!";
+
 
 
 }
