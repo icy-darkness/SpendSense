@@ -22,14 +22,12 @@ import comp3350.spendsense.objects.enums.TransactionType;
 import comp3350.spendsense.objects.Transaction;
 
 public class TransactionActivity extends AppCompatActivity {
-
     protected BottomNavigationView bottomNavigationView;
     private RecyclerView recyclerView;
     private TransactionAdapter transactionAdapter;
     private ITransactionService transactionService;
     private IUserService userService;
     private int currentUserID;
-
 
     /**
      * Initializes the activity, sets up UI components, and loads initial transactions.
@@ -46,10 +44,9 @@ public class TransactionActivity extends AppCompatActivity {
         String trans = intent.getStringExtra(StringLiteralsPresentation.TRANSACTION);
 
         setupBottomNavigation(trans);
-        setupTransactionList();
-        setupUserAndTransactionServices(trans);
+        setupUserAndTransactionServices();
+        setupTransactionList(trans);
     }
-
 
     /**
      * Configures the bottom navigation bar and sets up listeners for navigation items.
@@ -82,11 +79,10 @@ public class TransactionActivity extends AppCompatActivity {
         });
     }
 
-
     /**
      * Sets up the RecyclerView for displaying transactions and initializes buttons for adding and deleting transactions.
      */
-    private void setupTransactionList() {
+    private void setupUserAndTransactionServices() {
         recyclerView = findViewById(R.id.recyclerViewTransactions);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
@@ -101,27 +97,22 @@ public class TransactionActivity extends AppCompatActivity {
         deleteTransactionButton.setOnClickListener(v -> deleteNewTransaction());
     }
 
-
     /**
      * Sets up the RecyclerView for displaying transactions and initializes buttons for adding and deleting transactions.
      */
-    private void setupUserAndTransactionServices(String trans) {
-        userService = UserService.getInstance();
-        transactionService = TransactionService.getInstance();
-
-        if (userService.isUserLoggedIn()) {
+    private void setupTransactionList(String trans) {
+        try {
             currentUserID = userService.getLoggedInUser().getId();
             if(trans.equals(StringLiteralsPresentation.INCOME)){
                 filterTransaction(StringLiteralsPresentation.INC);
             }else{
                 filterTransaction(StringLiteralsPresentation.EXP);
             }
-        } else {
+        } catch (IllegalStateException e) {
             Toast.makeText(this, StringLiteralsPresentation.NO_USER, Toast.LENGTH_SHORT).show();
             finish();
         }
     }
-
 
     /**
      * Filters transactions based on the specified type and updates the RecyclerView.
@@ -138,8 +129,6 @@ public class TransactionActivity extends AppCompatActivity {
         recyclerView.setAdapter(transactionAdapter);
     }
 
-
-
     /**
      * Creates and adds a new transaction to the user's account.
      * Displays a success or failure message based on the operation result.
@@ -148,7 +137,6 @@ public class TransactionActivity extends AppCompatActivity {
         Intent intent = new Intent(TransactionActivity.this, AddTransactionActivity.class);
         startActivity(intent);
     }
-
 
     /**
      * Deletes the most recent transaction from the user's account.

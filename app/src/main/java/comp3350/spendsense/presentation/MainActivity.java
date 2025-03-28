@@ -19,6 +19,7 @@ import comp3350.spendsense.R;
 import comp3350.spendsense.business.IUserService;
 import comp3350.spendsense.business.UserService;
 import comp3350.spendsense.objects.enums.LoginResult;
+import comp3350.spendsense.objects.enums.CreateUserResult;
 import comp3350.spendsense.application.Main;
 
 
@@ -80,29 +81,22 @@ public class MainActivity extends Activity {
                 String username = userNameText.getText().toString().trim();
                 String password = passwordText.getText().toString().trim();
 
-                // Check if the password is at least 8 characters long
-                if (password.length() < 8) {
-                    Toast.makeText(MainActivity.this, StringLiteralsPresentation.PASSWORD_LENGTH, Toast.LENGTH_SHORT).show();
-                    return;
-                }
+                CreateUserResult accountCreated = userService.createUser(username, password);
 
-                // Check if the username already exists
-                if (userService.doesUserExist(username)) {
-                    Toast.makeText(MainActivity.this, StringLiteralsPresentation.USER_EXISTS, Toast.LENGTH_SHORT).show();
-                    return;
-                }
-
-                // Attempt to create the user via calling UserService
-                boolean accountCreated = userService.createUser(username, password);
-
-                // Handle account creation result
-                if (accountCreated) {
-                    Toast.makeText(MainActivity.this, StringLiteralsPresentation.ACCOUNT_SUCCESS, Toast.LENGTH_SHORT).show();
-                } else {
-                    Toast.makeText(MainActivity.this, StringLiteralsPresentation.ACCOUNT_FAIL, Toast.LENGTH_SHORT).show();
+                switch (accountCreated) {
+                    case SUCCESS:
+                        Toast.makeText(MainActivity.this, StringLiteralsPresentation.ACCOUNT_SUCCESS, Toast.LENGTH_SHORT).show();
+                        break;
+                    case INVALID_PASSWORD:
+                        Toast.makeText(MainActivity.this, StringLiteralsPresentation.PASSWORD_LENGTH, Toast.LENGTH_SHORT).show();
+                        break;
+                    case USER_EXISTS:
+                        Toast.makeText(MainActivity.this, StringLiteralsPresentation.USER_EXISTS, Toast.LENGTH_SHORT).show();
+                        break;
                 }
             }
         });
+
 
     }
 

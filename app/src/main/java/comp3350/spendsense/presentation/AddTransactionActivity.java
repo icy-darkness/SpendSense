@@ -61,8 +61,10 @@ public class AddTransactionActivity extends Activity{
                 userService = UserService.getInstance();
 
                 // Check if a user is logged in and retrieve their ID
-                if (userService.isUserLoggedIn()) {
+                try {
                     currentUserID = userService.getLoggedInUser().getId();
+                } catch (IllegalStateException e) {
+                    Toast.makeText(AddTransactionActivity.this, StringLiteralsPresentation.NO_USER, Toast.LENGTH_SHORT).show();
                 }
 
                 // Retrieve user input from fields

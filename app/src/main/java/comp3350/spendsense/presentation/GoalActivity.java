@@ -21,7 +21,6 @@ import comp3350.spendsense.business.UserService;
 import comp3350.spendsense.objects.Goal;
 
 public class GoalActivity extends AppCompatActivity {
-
     private RecyclerView recyclerView;
     private GoalAdapter goalAdapter;
     private IGoalService goalService;
@@ -33,9 +32,8 @@ public class GoalActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_saving_goals);
 
-
-        setupGoalList();
         setupUserAndGoalServices();
+        setupGoalList();
 
         BottomNavigationView bottomNavigationView = findViewById(R.id.bottomNav);
         bottomNavigationView.setSelectedItemId(R.id.nav_goals); // Highlights the Goals tab
@@ -64,11 +62,10 @@ public class GoalActivity extends AppCompatActivity {
         });
     }
 
-
     /**
      * Sets up the layout for the page
      */
-    private void setupGoalList() {
+    private void setupUserAndGoalServices() {
         recyclerView = findViewById(R.id.recyclerViewGoals);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
@@ -76,7 +73,7 @@ public class GoalActivity extends AppCompatActivity {
         Button addGoalButton = findViewById(R.id.buttonAddGoal);
         Button deleteGoalButton = findViewById(R.id.buttonDeleteGoal);
 
-        // Initialize stub database and fetch Goals
+        // Initialize database and fetch Goals
         userService = UserService.getInstance();
         goalService = GoalService.getInstance();
         addGoalButton.setOnClickListener(v -> addNewGoal());
@@ -86,14 +83,11 @@ public class GoalActivity extends AppCompatActivity {
     /**
      * Sets up services needed for goals and users
      */
-    private void setupUserAndGoalServices() {
-        userService = UserService.getInstance();
-        goalService = GoalService.getInstance();
-
-        if (userService.isUserLoggedIn()) {
+    private void setupGoalList() {
+        try {
             currentUserID = userService.getLoggedInUser().getId();
             allGoalList();
-        } else {
+        } catch (IllegalStateException e) {
             Toast.makeText(this, StringLiteralsPresentation.NO_USER, Toast.LENGTH_SHORT).show();
             finish();
         }
@@ -111,7 +105,6 @@ public class GoalActivity extends AppCompatActivity {
         recyclerView.setAdapter(goalAdapter);
     }
 
-
     /**
      * Creates and adds a new Goal to the user's account.
      * Displays a success or failure message based on the operation result.
@@ -120,7 +113,6 @@ public class GoalActivity extends AppCompatActivity {
         Intent intent = new Intent(GoalActivity.this, AddGoalActivity.class);
         startActivity(intent);
     }
-
 
     /**
      * Deletes the most recent Goal from the user's account.
