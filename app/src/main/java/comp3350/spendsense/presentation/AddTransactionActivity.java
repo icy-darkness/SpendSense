@@ -79,7 +79,7 @@ public class AddTransactionActivity extends Activity{
                 if(added){
                     Toast.makeText(AddTransactionActivity.this, StringLiteralsPresentation.TRANS_ADDED, Toast.LENGTH_SHORT).show();
 
-                    if(type.equals(StringLiteralsPresentation.INC)){
+                    if(type.equals(StringLiteralsPresentation.INCOME)){
                         Intent intent = new Intent(AddTransactionActivity.this, TransactionActivity.class);
                         intent.putExtra(StringLiteralsPresentation.TRANSACTION, StringLiteralsPresentation.INCOME);
                         startActivity(intent);
