@@ -79,7 +79,8 @@ The [ARCHITECTURE.md](.docs/ARCHITECTURE.md) for our project
 
 
 ## Contributers
-- Ayran G.
+- Stephen L.
+- Aryan G.
 - Deep P.
 - Joseph B.
 - Xavier T.
