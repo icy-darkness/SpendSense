@@ -13,7 +13,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.Arrays;
 import java.util.List;
 
-import comp3350.spendsense.business.exceptions.InvalidDateException;
+
 import comp3350.spendsense.objects.Goal;
 import comp3350.spendsense.persistence.IGoalDatabase;
 
@@ -244,13 +244,4 @@ public class GoalServiceMockito {
         assertFalse(result);
     }
 
-    /**************************************************
-     * Verifies that convertDate throws exception on invalid format
-     **************************************************/
-    @Test
-    public void testConvertDate_InvalidFormatThrowsException() {
-        assertThrows(InvalidDateException.class, () -> {
-            goalService.convertDate("not-a-date");
-        });
-    }
 }

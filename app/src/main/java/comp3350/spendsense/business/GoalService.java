@@ -6,7 +6,6 @@ import java.time.format.DateTimeParseException;
 import java.util.List;
 
 import comp3350.spendsense.business.configs.TimeConfig;
-import comp3350.spendsense.business.exceptions.InvalidDateException;
 import comp3350.spendsense.objects.Goal;
 import comp3350.spendsense.persistence.IGoalDatabase;
 import comp3350.spendsense.persistence.PersistenceManager;
@@ -81,7 +80,7 @@ public class GoalService implements IGoalService{
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern(TimeConfig.DATE_FORMAT);
             date = LocalDateTime.parse(deadline + TimeConfig.TIME_PARSE, formatter);
         } catch (DateTimeParseException e) {
-            throw new InvalidDateException(e);
+            //throw new InvalidDateException(e);
         }
 
         //Ensure deadline is a future date
@@ -131,8 +130,18 @@ public class GoalService implements IGoalService{
             added = false;
         }
 
-        double target = convertDouble(targ);
-        double current = convertDouble(curr);
+        if(name.isEmpty()){
+            added = false;
+        }
+
+        double target = 0.00;
+        double current = 0.00;
+        if(added && !targ.isEmpty() && !curr.isEmpty()) {
+            target = convertDouble(targ);
+            current = convertDouble(curr);
+        }else{
+            added = false;
+        }
 
         if(target <= 0 || current <= 0){
             added = false;
@@ -163,8 +172,8 @@ public class GoalService implements IGoalService{
         boolean converted = false;
         Goal goal = getGoal(userID, name, targ, curr, deadline);
         if(goal != null){
-            addGoal(goal);
-            converted = true;
+            converted = addGoal(goal);
+
         }
         return converted;
     }

@@ -70,7 +70,7 @@ public class TransactionAcceptance {
 
         // Click transaction
         onView(withId(R.id.recyclerViewTransactions))
-                .perform(actionOnItemAtPosition(1, click()));
+                .perform(actionOnItemAtPosition(2, click()));
 
         // Click delete
         onView(withId(R.id.buttonDeleteTransaction)).perform(click());
