@@ -7,6 +7,7 @@ import org.junit.Test;
 import java.time.LocalDateTime;
 
 import comp3350.spendsense.objects.Account;
+import comp3350.spendsense.objects.enums.CreateUserResult;
 import comp3350.spendsense.objects.enums.LoginResult;
 import comp3350.spendsense.persistence.stubs.AccountStubDatabase;
 
@@ -38,14 +39,20 @@ public class UserServiceTest {
 
     @Test
     public void testCreateUser_Success() {
-        boolean created = userService.createUser("newUser", "newPass");
-        assertTrue(created);
+        CreateUserResult created = userService.createUser("newUser", "newPassword");
+        assertSame("Successfully created user", created, CreateUserResult.SUCCESS);
     }
 
     @Test
     public void testCreateUser_FailsWhenUserExists() {
-        boolean created = userService.createUser("user1", "password1");
-        assertFalse(created);
+        CreateUserResult created = userService.createUser("user1", "password1");
+        assertSame("Username already exists so cannot create new user", created, CreateUserResult.USER_EXISTS);
+    }
+
+    @Test
+    public void testCreateUser_FailsWhenPasswordIsShort() {
+        CreateUserResult created = userService.createUser("user3", "pass");
+        assertSame("Passwords is shorter than 8 characters", created, CreateUserResult.INVALID_PASSWORD);
     }
 
     @Test

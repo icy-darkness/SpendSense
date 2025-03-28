@@ -52,13 +52,9 @@ public class AddGoalActivity extends Activity {
                 String curr = currentText.getText().toString().trim();
                 String deadline = deadlineText.getText().toString().trim();
 
-                // Create a new goal
-                Goal goal = goalService.getGoal(currentUserID, name, targ, curr, deadline);
+                boolean added = goalService.convertAndAddGoal(currentUserID, name, targ, curr, deadline);
 
-                if (goal != null) {
-                    // Add goal to service
-                    goalService.addGoal(goal);
-
+                if (added) {
                     Toast.makeText(AddGoalActivity.this, StringLiteralsPresentation.GOAL_ADDED, Toast.LENGTH_SHORT).show();
                     Intent intent = new Intent(AddGoalActivity.this, GoalActivity.class);
                     startActivity(intent);

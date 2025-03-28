@@ -10,8 +10,10 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
+import comp3350.spendsense.business.TimeConfig;
 import comp3350.spendsense.objects.Goal;
 import comp3350.spendsense.persistence.IGoalDatabase;
+import comp3350.spendsense.persistence.hsqldb.exceptions.PersistenceException;
 
 public class GoalHSQLDB implements IGoalDatabase {
     private final String dbPath;
@@ -23,7 +25,7 @@ public class GoalHSQLDB implements IGoalDatabase {
         try {
             persistentConnection = DriverManager.getConnection("jdbc:hsqldb:file:" + dbPath + ";shutdown=true", "SA", "");
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new PersistenceException(e);
         }
     }
 
@@ -42,7 +44,7 @@ public class GoalHSQLDB implements IGoalDatabase {
         final String deadline = rs.getString("deadline");
         final int goalID = rs.getInt("goal_ID");
         //Change format depending on what we want
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern(TimeConfig.DATE_FORMAT);
         LocalDateTime date = LocalDateTime.parse(deadline, formatter);
         Goal goal = new Goal(accountID, name, targetAmount, currentAmount, date);
         goal.setId(goalID);
@@ -74,8 +76,7 @@ public class GoalHSQLDB implements IGoalDatabase {
         }
         catch (SQLException e)
         {
-            e.printStackTrace();
-            goals = null;
+            throw new PersistenceException(e);
         }
 
         return goals;
@@ -109,8 +110,7 @@ public class GoalHSQLDB implements IGoalDatabase {
         }
         catch (SQLException e)
         {
-            e.printStackTrace();
-            goal = null;
+            throw new PersistenceException(e);
         }
 
         return goal;
@@ -140,7 +140,7 @@ public class GoalHSQLDB implements IGoalDatabase {
             st.executeUpdate();
             inserted = true;
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new PersistenceException(e);
         }
         return inserted;
     }
@@ -161,7 +161,7 @@ public class GoalHSQLDB implements IGoalDatabase {
             sc.executeUpdate();
             result = true;
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new PersistenceException(e);
         }
 
         return result;

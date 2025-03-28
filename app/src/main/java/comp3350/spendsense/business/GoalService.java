@@ -5,6 +5,7 @@ import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.List;
 
+import comp3350.spendsense.business.exceptions.InvalidDateException;
 import comp3350.spendsense.objects.Goal;
 import comp3350.spendsense.persistence.IGoalDatabase;
 import comp3350.spendsense.persistence.PersistenceManager;
@@ -76,10 +77,10 @@ public class GoalService implements IGoalService{
         LocalDateTime date = null;
 
         try {
-            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
-            date = LocalDateTime.parse(deadline + " 00:00:00", formatter);
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern(TimeConfig.DATE_FORMAT);
+            date = LocalDateTime.parse(deadline + TimeConfig.TIME_PARSE, formatter);
         } catch (DateTimeParseException e) {
-            e.printStackTrace();
+            throw new InvalidDateException(e);
         }
 
         //Ensure deadline is a future date
@@ -145,4 +146,26 @@ public class GoalService implements IGoalService{
         }
         return goal;
     }
+
+    /**************************************************
+     * Converts the parameters passed in to a Goal object and adds it to the database
+     *
+     * @param userID        userID of current logged in account
+     * @param name          name of savings goal
+     * @param targ          target amount of savings
+     * @param curr          current amount of savings
+     * @param deadline      deadline of goal
+     * @return              true if added to database, false otherwise
+     **************************************************/
+    @Override
+    public boolean convertAndAddGoal(int userID, String name, String targ, String curr, String deadline){
+        boolean converted = false;
+        Goal goal = getGoal(userID, name, targ, curr, deadline);
+        if(goal != null){
+            addGoal(goal);
+            converted = true;
+        }
+        return converted;
+    }
+
 }

@@ -3,8 +3,8 @@ package comp3350.spendsense.business;
 import java.time.LocalDateTime;
 
 import comp3350.spendsense.objects.Account;
-import comp3350.spendsense.objects.enums.LoginResult;
 import comp3350.spendsense.objects.enums.CreateUserResult;
+import comp3350.spendsense.objects.enums.LoginResult;
 import comp3350.spendsense.persistence.IAccountDatabase;
 import comp3350.spendsense.persistence.PersistenceManager;
 import comp3350.spendsense.presentation.StringLiteralsPresentation;
@@ -47,20 +47,23 @@ public class UserService implements IUserService{
      * @return      A LogInResult indicating successful login, wrong password, or account not found
      **************************************************/
     public LoginResult logIn(String user, String pass) {
+        LoginResult result = LoginResult.SUCCESS;
         // Get the account from database
         Account search = this.accountDB.getAccountByUsername(user);
 
         // Check if the account is in the database
-        if (search == null)
-            return LoginResult.ACC_NOT_FOUND;
+        if (search == null) {
+            result = LoginResult.ACC_NOT_FOUND;
+        }
 
         // Check if the password matches the username
-        if (!search.getPassword().equals(pass))
-            return LoginResult.WRONG_PASSWORD;
+        if (!result.equals(LoginResult.ACC_NOT_FOUND) && !search.getPassword().equals(pass)) {
+            result = LoginResult.WRONG_PASSWORD;
+        }
 
         // Successful login
         loggedInUser = search;
-        return LoginResult.SUCCESS;
+        return result;
     }
 
     /**************************************************
@@ -130,6 +133,7 @@ public class UserService implements IUserService{
         return result;
     }
 
+
     /**************************************************
      * Creates a new account
      *
@@ -155,5 +159,4 @@ public class UserService implements IUserService{
         }
         return result;
     }
-
 }

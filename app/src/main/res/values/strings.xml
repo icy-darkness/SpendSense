@@ -5,6 +5,8 @@
     <string name="target_label">Target: $%1$.2f</string>
     <string name="current_label">Amount: $%1$.2f</string>
     <string name="deadline_label">Deadline: %1$s</string>
+    <string name="remaining_label">Remaining: $%1$.2f</string>
+    <string name="date_range_label">From %s to %s</string>
     <string name="transaction_type_label">Type: %1$s</string>
     <string name="date_label">Date: %1$s</string>
     <string name="description_label">Description: %1$s</string>
@@ -40,5 +42,12 @@
     <string name="current">Current:</string>
     <string name="dead">Deadline:</string>
     <string name="savings">Savings</string>
+    <string name="budget">Budgets</string>
+    <string name="budget_list">Budget List</string>
+    <string name="add_new_budget">Add New Budget</string>
+    <string name="delete_selected_budget">Delete Selected Budget</string>
+    <string name="remaining">Remaining:</string>
+    <string name="date_range">Date Range:</string>
+
 
 </resources>

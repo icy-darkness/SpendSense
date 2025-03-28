@@ -12,6 +12,7 @@ import java.util.List;
 import comp3350.spendsense.business.IUserService;
 import comp3350.spendsense.business.UserService;
 import comp3350.spendsense.objects.Account;
+import comp3350.spendsense.objects.enums.CreateUserResult;
 import comp3350.spendsense.persistence.IAccountDatabase;
 import comp3350.spendsense.persistence.hsqldb.AccountHSQLDB;
 import comp3350.spendsense.objects.enums.LoginResult;
@@ -123,8 +124,8 @@ public class AccountIntegration {
 
     @Test
     public void testCreateUser() {
-        boolean created = userService.createUser("test123", "password123");
-        assertTrue(created);
+        CreateUserResult created = userService.createUser("test123", "password123");
+        assertSame("Successfully created new user", created, CreateUserResult.SUCCESS);
 
         Account acc = accountDatabase.getAccountByUsername("test123");
         assertNotNull(acc);
