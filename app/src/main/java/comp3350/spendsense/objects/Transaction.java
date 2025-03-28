@@ -33,11 +33,6 @@ public class Transaction {
         this.description = description;
     }
 
-    /*Setter method to set transaction ID */
-    public void setId(int id) {
-        this.id = id;
-    }
-
     /* Getter method to retrieve transactionID*/
     public int getTransactionId() {
         return id;
@@ -71,5 +66,10 @@ public class Transaction {
     /* Getter method to retrieve description for transaction*/
     public String getDescription() {
         return this.description;
+    }
+
+    /*Setter method to set transaction ID */
+    public void setId(int id) {
+        this.id = id;
     }
 }

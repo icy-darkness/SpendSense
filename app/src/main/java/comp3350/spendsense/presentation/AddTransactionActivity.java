@@ -16,7 +16,7 @@ import comp3350.spendsense.business.ITransactionService;
 import comp3350.spendsense.business.IUserService;
 import comp3350.spendsense.business.TransactionService;
 import comp3350.spendsense.business.UserService;
-import comp3350.spendsense.objects.Transaction;
+import comp3350.spendsense.presentation.configs.StringLiteralsPresentation;
 
 public class AddTransactionActivity extends Activity{
 
@@ -71,17 +71,15 @@ public class AddTransactionActivity extends Activity{
                 String category = catText.getText().toString().trim();
                 String amt = amtText.getText().toString().trim();
                 String description = descText.getText().toString().trim();
-                String t = spinnerTransactionType.getSelectedItem().toString();
+                String type = spinnerTransactionType.getSelectedItem().toString();
 
                 // Create a new transaction
-                Transaction transaction = transactionService.getTransaction(currentUserID,category,amt,t,description);
+                boolean added = transactionService.createAndAddTransaction(currentUserID,category,amt,type,description);
 
-                if (transaction != null) {
-                    // Add transaction to service
-                    transactionService.addTransaction(transaction);
+                if(added){
                     Toast.makeText(AddTransactionActivity.this, StringLiteralsPresentation.TRANS_ADDED, Toast.LENGTH_SHORT).show();
 
-                    if(transaction.getTransactionType().name().equals(StringLiteralsPresentation.INC)){
+                    if(type.equals(StringLiteralsPresentation.INC)){
                         Intent intent = new Intent(AddTransactionActivity.this, TransactionActivity.class);
                         intent.putExtra(StringLiteralsPresentation.TRANSACTION, StringLiteralsPresentation.INCOME);
                         startActivity(intent);

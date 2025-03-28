@@ -18,8 +18,10 @@ import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 
+import comp3350.spendsense.business.configs.TimeConfig;
 import comp3350.spendsense.objects.Transaction;
 import comp3350.spendsense.R;
+import comp3350.spendsense.presentation.configs.StringLiteralsPresentation;
 
 
 /**
@@ -74,7 +76,7 @@ public class TransactionAdapter extends RecyclerView.Adapter<TransactionAdapter.
         ZonedDateTime zonedDateTime = localDateTime.atZone(ZoneId.systemDefault());
         Date date = Date.from(zonedDateTime.toInstant());
         // Convert timestamp to readable date
-        SimpleDateFormat sdf = new SimpleDateFormat(StringLiteralsPresentation.DATE_FORMAT, Locale.getDefault());
+        SimpleDateFormat sdf = new SimpleDateFormat(TimeConfig.DATE_FORMAT, Locale.getDefault());
         String formattedDate = sdf.format(date);
 
         holder.tvDate.setText(context.getString(R.string.date_label, formattedDate));

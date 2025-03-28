@@ -28,11 +28,6 @@ public class Goal {
         this.deadline = deadline;
     }
 
-    /*Setter method to set goal ID */
-    public void setId(int id) {
-        this.id = id;
-    }
-
     /* Getter method to retrieve accountID*/
     public int getAccountID() {
         return accountID;
@@ -48,19 +43,9 @@ public class Goal {
         return targetAmount;
     }
 
-    /* Setter method to change target amount of goal*/
-    public void setTargetAmount(double amount) {
-        this.targetAmount = amount;
-    }
-
     /* Getter method to retrieve current amount contributed to goal*/
     public double getCurrentAmount() {
         return currentAmount;
-    }
-
-    /* Setter method to change current amount contributed to goal*/
-    public void setCurrentAmount(double amount) {
-        this.currentAmount = amount;
     }
 
     /* Getter method to get name */
@@ -71,6 +56,11 @@ public class Goal {
     /*Getter method to get deadline */
     public LocalDateTime getDeadline() {
         return this.deadline;
+    }
+
+    /*Setter method to set goal ID */
+    public void setId(int id) {
+        this.id = id;
     }
 }
 

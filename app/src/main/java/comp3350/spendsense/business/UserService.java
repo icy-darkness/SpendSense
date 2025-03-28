@@ -7,7 +7,7 @@ import comp3350.spendsense.objects.enums.CreateUserResult;
 import comp3350.spendsense.objects.enums.LoginResult;
 import comp3350.spendsense.persistence.IAccountDatabase;
 import comp3350.spendsense.persistence.PersistenceManager;
-import comp3350.spendsense.presentation.StringLiteralsPresentation;
+import comp3350.spendsense.presentation.configs.StringLiteralsPresentation;
 
 public class UserService implements IUserService{
     // Database for account details
@@ -46,7 +46,7 @@ public class UserService implements IUserService{
      * @param pass  password entered by the user
      * @return      A LogInResult indicating successful login, wrong password, or account not found
      **************************************************/
-    public LoginResult logIn(String user, String pass) {
+    public LoginResult login(String user, String pass) {
         LoginResult result = LoginResult.SUCCESS;
         // Get the account from database
         Account search = this.accountDB.getAccountByUsername(user);
@@ -144,8 +144,6 @@ public class UserService implements IUserService{
     public CreateUserResult createUser(String username, String password) {
         CreateUserResult result;
 
-
-        // Check if the username already exists
         //Check if username is valid
         result = isUsernameValid(username);
         if(result.equals(CreateUserResult.SUCCESS)){
@@ -158,5 +156,16 @@ public class UserService implements IUserService{
             }
         }
         return result;
+    }
+
+    /**************************************************
+     * Deletes a user with a specific id
+     *
+     * @param id  The id of the user to delete
+     * @return    true if deleted, else false
+     **************************************************/
+    @Override
+    public boolean deleteUser(int id){
+        return accountDB.deleteAccount(id);
     }
 }

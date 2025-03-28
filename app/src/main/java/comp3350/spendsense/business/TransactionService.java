@@ -7,7 +7,7 @@ import comp3350.spendsense.objects.Transaction;
 import comp3350.spendsense.objects.enums.TransactionType;
 import comp3350.spendsense.persistence.ITransactionDatabase;
 import comp3350.spendsense.persistence.PersistenceManager;
-import comp3350.spendsense.presentation.StringLiteralsPresentation;
+import comp3350.spendsense.presentation.configs.StringLiteralsPresentation;
 
 public class TransactionService implements ITransactionService {
     private final ITransactionDatabase transactionDB;
@@ -111,5 +111,27 @@ public class TransactionService implements ITransactionService {
             transaction = new Transaction(userID, category, amount, type, time, description);
         }
         return transaction;
+    }
+
+/**************************************************
+ * Converts the parameters passed in to a Transaction object and adds it to the database
+ *
+ * @param userID        userID of current logged in account
+ * @param category      category of transaction
+ * @param amt           amount of transaction
+ * @param t             type of transaction
+ * @param description   description of transaction
+ * @return              Transaction object if all inputs are valid, else null
+ **************************************************/
+    @Override
+    public boolean createAndAddTransaction(int userID, String category, String amt, String t, String description){
+        boolean created = false;
+        Transaction transaction = getTransaction(userID,category,amt,t,description);
+        if (transaction != null) {
+            // Add transaction to service
+            addTransaction(transaction);
+            created = true;
+        }
+        return created;
     }
 }

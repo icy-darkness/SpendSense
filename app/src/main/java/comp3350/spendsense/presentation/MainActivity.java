@@ -20,8 +20,8 @@ import comp3350.spendsense.business.IUserService;
 import comp3350.spendsense.business.UserService;
 import comp3350.spendsense.objects.enums.CreateUserResult;
 import comp3350.spendsense.objects.enums.LoginResult;
-import comp3350.spendsense.objects.enums.CreateUserResult;
 import comp3350.spendsense.application.Main;
+import comp3350.spendsense.presentation.configs.StringLiteralsPresentation;
 
 
 public class MainActivity extends Activity {
@@ -55,7 +55,7 @@ public class MainActivity extends Activity {
                 String password = passwordText.getText().toString().trim();
 
                 // Attempt to login via calling UserService
-                LoginResult loginResult = userService.logIn(username, password);
+                LoginResult loginResult = userService.login(username, password);
 
                 // Handle login result and tell the user the outcome
                 switch (loginResult) {

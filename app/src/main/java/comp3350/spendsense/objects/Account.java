@@ -4,7 +4,7 @@ package comp3350.spendsense.objects;
 import java.time.format.DateTimeFormatter;
 import  java.time.LocalDateTime;
 
-import comp3350.spendsense.business.TimeConfig;
+import comp3350.spendsense.business.configs.TimeConfig;
 
 public class Account {
     private int id; //userID

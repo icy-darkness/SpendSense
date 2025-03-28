@@ -36,23 +36,6 @@ public class AccountStubDatabase implements IAccountDatabase {
         accounts.add(acc);
     }
 
-    /************************************************************
-     * Retrieves an account by its UUID
-     *
-     * @param id    The UUID of the account.
-     * @return The account if found, null otherwise.
-     ************************************************************/
-    @Override
-    public Account getAccountById(int id) {
-        Account acc = null;
-        // Iterate through all accounts until account with the given id is found
-        for (Account account : accounts) {
-            if (account.getId() == id) {
-                acc = account;
-            }
-        }
-        return acc;
-    }
 
     /************************************************************
      * Retrieves an account by its username

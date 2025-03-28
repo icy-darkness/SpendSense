@@ -69,22 +69,6 @@ public class GoalStubDatabase implements IGoalDatabase {
         return accGoals;
     }
 
-    /************************************************************
-     * Get the goal specified by its id
-     *
-     * @param id    The id of the goal to be found.
-     * @return      The goal if found, null otherwise
-     ************************************************************/
-    @Override
-    public Goal getGoalById(int id) {
-        Goal g = null;
-        // Iterate through all goals until the specified goal is found
-        for (Goal goal : goals)
-            if (goal.getGoalID() == id)
-                g = goal;
-
-        return g;
-    }
 
     /************************************************************
      * Inserts a new goal into list of goals
@@ -97,7 +81,7 @@ public class GoalStubDatabase implements IGoalDatabase {
         boolean inserted = true;
 
         // Check if the given goal is not null and that the goal doesn't already exist.
-        if (goal == null || getGoalById(goal.getGoalID()) != null) {
+        if (goal == null) {
             inserted = false;
         }
 

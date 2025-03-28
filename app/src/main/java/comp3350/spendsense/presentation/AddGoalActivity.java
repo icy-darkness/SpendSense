@@ -13,7 +13,7 @@ import comp3350.spendsense.business.GoalService;
 import comp3350.spendsense.business.IGoalService;
 import comp3350.spendsense.business.IUserService;
 import comp3350.spendsense.business.UserService;
-import comp3350.spendsense.objects.Goal;
+import comp3350.spendsense.presentation.configs.StringLiteralsPresentation;
 
 public class AddGoalActivity extends Activity {
     private IGoalService goalService;

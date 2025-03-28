@@ -91,31 +91,31 @@ public class AccountIntegration {
 
     @Test
     public void successfulLogin() {
-        LoginResult result = userService.logIn("QuantumWanderer", "quantumLeap42!");
+        LoginResult result = userService.login("QuantumWanderer", "quantumLeap42!");
         assertEquals(LoginResult.SUCCESS, result);
     }
 
     @Test
     public void failedLoginWrongPass() {
-        LoginResult result = userService.logIn("QuantumWanderer", "wrong");
+        LoginResult result = userService.login("QuantumWanderer", "wrong");
         assertEquals(LoginResult.WRONG_PASSWORD, result);
     }
 
     @Test
     public void failedLoginNoUser() {
-        LoginResult result = userService.logIn("username", "pass");
+        LoginResult result = userService.login("username", "pass");
         assertEquals(LoginResult.ACC_NOT_FOUND, result);
     }
 
     @Test
     public void testIsUserLoggedIn() {
-        userService.logIn("QuantumWanderer", "quantumLeap42!");
+        userService.login("QuantumWanderer", "quantumLeap42!");
         assertTrue(userService.isUserLoggedIn());
     }
 
     @Test
     public void testGetLoggedInUser() {
-        userService.logIn("QuantumWanderer", "quantumLeap42!");
+        userService.login("QuantumWanderer", "quantumLeap42!");
 
         Account loggedInAccount = userService.getLoggedInUser();
         assertNotNull(loggedInAccount);

@@ -10,9 +10,10 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
-import comp3350.spendsense.business.TimeConfig;
+import comp3350.spendsense.business.configs.TimeConfig;
 import comp3350.spendsense.objects.Goal;
 import comp3350.spendsense.persistence.IGoalDatabase;
+import comp3350.spendsense.persistence.hsqldb.config.HSQLDBconfig;
 import comp3350.spendsense.persistence.hsqldb.exceptions.PersistenceException;
 
 public class GoalHSQLDB implements IGoalDatabase {
@@ -23,7 +24,7 @@ public class GoalHSQLDB implements IGoalDatabase {
         this.dbPath = dbPath;
 
         try {
-            persistentConnection = DriverManager.getConnection("jdbc:hsqldb:file:" + dbPath + ";shutdown=true", "SA", "");
+            persistentConnection = DriverManager.getConnection(HSQLDBconfig.URL + dbPath + HSQLDBconfig.SHUTDOWN, HSQLDBconfig.USER, HSQLDBconfig.PASS);
         } catch (SQLException e) {
             throw new PersistenceException(e);
         }
@@ -37,12 +38,12 @@ public class GoalHSQLDB implements IGoalDatabase {
      * @throws SQLException if a database access error occurs
      **************************************************/
     private Goal fromResultSet(final ResultSet rs) throws SQLException {
-        final int accountID = rs.getInt("account_ID");
-        final String name = rs.getString("name");
-        final double targetAmount = rs.getDouble("target_amount");
-        final double currentAmount = rs.getDouble("current_amount");
-        final String deadline = rs.getString("deadline");
-        final int goalID = rs.getInt("goal_ID");
+        final int accountID = rs.getInt(HSQLDBconfig.ACCOUNT_ID);
+        final String name = rs.getString(HSQLDBconfig.NAME);
+        final double targetAmount = rs.getDouble(HSQLDBconfig.TARGET_AMOUNT);
+        final double currentAmount = rs.getDouble(HSQLDBconfig.CURRENT_AMOUNT);
+        final String deadline = rs.getString(HSQLDBconfig.DEADLINE);
+        final int goalID = rs.getInt(HSQLDBconfig.GOAL_ID);
         //Change format depending on what we want
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern(TimeConfig.DATE_FORMAT);
         LocalDateTime date = LocalDateTime.parse(deadline, formatter);
@@ -83,40 +84,6 @@ public class GoalHSQLDB implements IGoalDatabase {
     }
 
     /**************************************************
-     * Retrieves a goal by its unique goal ID.
-     *
-     * @param goalId UUID of the goal
-     * @return Goal object if found, otherwise null
-     **************************************************/
-    @Override
-    public Goal getGoalById(int goalId) {
-        Goal goal = null;
-
-        try {
-            final PreparedStatement st = persistentConnection.prepareStatement("SELECT * FROM goals WHERE account_id=?");
-            st.setInt(1, goalId);
-
-            final ResultSet rs = st.executeQuery();
-            if(rs.next()){
-                goal = fromResultSet(rs);
-            }else{
-                //Does not exist
-                goal = null;
-            }
-
-            rs.close();
-            st.close();
-
-        }
-        catch (SQLException e)
-        {
-            throw new PersistenceException(e);
-        }
-
-        return goal;
-    }
-
-    /**************************************************
      * Inserts a new goal into the database.
      *
      * @param goal Goal object to be inserted
@@ -133,7 +100,7 @@ public class GoalHSQLDB implements IGoalDatabase {
             st.setString(2, goal.getName());
             st.setDouble(3, goal.getTargetAmount());
             st.setDouble(4, goal.getCurrentAmount());
-            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern(TimeConfig.DATE_FORMAT);
             String formattedDate = goal.getDeadline().format(formatter);
             st.setString(5, formattedDate);
 

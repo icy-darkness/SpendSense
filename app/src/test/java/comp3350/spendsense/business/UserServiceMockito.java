@@ -70,7 +70,7 @@ public class UserServiceMockito {
 
     @Test
     public void testLogin_Success() {
-        LoginResult result = userService.logIn("user1", "password1");
+        LoginResult result = userService.login("user1", "password1");
         assertEquals(LoginResult.SUCCESS, result);
         assertNotNull(userService.getLoggedInUser());
         assertEquals("user1", userService.getLoggedInUser().getUsername());
@@ -78,19 +78,19 @@ public class UserServiceMockito {
 
     @Test
     public void testLogin_Fail_AccountNotFound() {
-        LoginResult result = userService.logIn("nonexistentUser", "password");
+        LoginResult result = userService.login("nonexistentUser", "password");
         assertEquals(LoginResult.ACC_NOT_FOUND, result);
     }
 
     @Test
     public void testLogin_Fail_WrongPassword() {
-        LoginResult result = userService.logIn("user1", "wrongPassword");
+        LoginResult result = userService.login("user1", "wrongPassword");
         assertEquals(LoginResult.WRONG_PASSWORD, result);
     }
 
     @Test
     public void testGetLoggedInUser() {
-        userService.logIn("user2", "password2");
+        userService.login("user2", "password2");
         Account loggedIn = userService.getLoggedInUser();
         assertNotNull(loggedIn);
         assertEquals("user2", loggedIn.getUsername());
@@ -98,7 +98,7 @@ public class UserServiceMockito {
 
     @Test
     public void testIsUserLoggedIn() {
-        userService.logIn("user1", "password1");
+        userService.login("user1", "password1");
         assertTrue(userService.isUserLoggedIn());
     }
 

@@ -10,12 +10,13 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
-import comp3350.spendsense.business.TimeConfig;
+import comp3350.spendsense.business.configs.TimeConfig;
 import comp3350.spendsense.objects.Transaction;
 import comp3350.spendsense.objects.enums.TransactionType;
 import comp3350.spendsense.persistence.ITransactionDatabase;
+import comp3350.spendsense.persistence.hsqldb.config.HSQLDBconfig;
 import comp3350.spendsense.persistence.hsqldb.exceptions.PersistenceException;
-import comp3350.spendsense.presentation.StringLiteralsPresentation;
+import comp3350.spendsense.presentation.configs.StringLiteralsPresentation;
 
 public class TransactionHSQLDB implements ITransactionDatabase {
     private final String dbPath;
@@ -30,7 +31,7 @@ public class TransactionHSQLDB implements ITransactionDatabase {
         this.dbPath = dbPath;
 
         try {
-            persistentConnection = DriverManager.getConnection("jdbc:hsqldb:file:" + dbPath + ";shutdown=true", "SA", "");
+            persistentConnection = DriverManager.getConnection(HSQLDBconfig.URL + dbPath + HSQLDBconfig.SHUTDOWN, HSQLDBconfig.USER, HSQLDBconfig.PASS);
         } catch (SQLException e) {
             throw new PersistenceException(e);
         }
@@ -43,19 +44,19 @@ public class TransactionHSQLDB implements ITransactionDatabase {
      * @return A Transaction object populated with result set data
      **************************************************/
     private Transaction fromResultSet(final ResultSet rs) throws SQLException {
-        final int accountID = rs.getInt("account_ID");
-        final String category = rs.getString("category");
-        final double amount = rs.getDouble("amount");
-        final String transactionType = rs.getString("transaction_Type");
-        final String date = rs.getString("date");
-        final String description = rs.getString("description");
-        final int transactionID = rs.getInt("transaction_ID");
+        final int accountID = rs.getInt(HSQLDBconfig.ACCOUNT_ID);
+        final String category = rs.getString(HSQLDBconfig.CATEGORY);
+        final double amount = rs.getDouble(HSQLDBconfig.AMOUNT);
+        final String transactionType = rs.getString(HSQLDBconfig.TRANSACTION_TYPE);
+        final String date = rs.getString(HSQLDBconfig.DATE);
+        final String description = rs.getString(HSQLDBconfig.DESCRIPTION);
+        final int transactionID = rs.getInt(HSQLDBconfig.TRANSACTION_ID);
         //Change format depending on what we want
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern(TimeConfig.DATE_FORMAT);
         LocalDateTime created = LocalDateTime.parse(date, formatter);
         //TransactionType
         TransactionType type;
-        if(transactionType.equalsIgnoreCase("INCOME")){
+        if(transactionType.equalsIgnoreCase(StringLiteralsPresentation.INC)){
             type = TransactionType.INCOME;
         }else{
             type = TransactionType.EXPENSE;

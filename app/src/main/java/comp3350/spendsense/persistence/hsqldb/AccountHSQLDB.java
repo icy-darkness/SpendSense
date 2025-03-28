@@ -10,9 +10,10 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.ArrayList;
 
-import comp3350.spendsense.business.TimeConfig;
+import comp3350.spendsense.business.configs.TimeConfig;
 import comp3350.spendsense.objects.Account;
 import comp3350.spendsense.persistence.IAccountDatabase;
+import comp3350.spendsense.persistence.hsqldb.config.HSQLDBconfig;
 import comp3350.spendsense.persistence.hsqldb.exceptions.PersistenceException;
 
 public class AccountHSQLDB implements IAccountDatabase {
@@ -32,7 +33,7 @@ public class AccountHSQLDB implements IAccountDatabase {
      * Gets connection to the HSQLDB
      **************************************************/
     private Connection connection() throws SQLException {
-        return DriverManager.getConnection("jdbc:hsqldb:file:" + dbPath + ";shutdown=true", "SA", "");
+        return DriverManager.getConnection(HSQLDBconfig.URL + dbPath + HSQLDBconfig.SHUTDOWN, HSQLDBconfig.USER, HSQLDBconfig.PASS);
     }
 
     /**************************************************
@@ -42,46 +43,17 @@ public class AccountHSQLDB implements IAccountDatabase {
      * @return returns an Account object with result set data
      **************************************************/
     private Account fromResultSet(final ResultSet rs) throws SQLException {
-        final String username = rs.getString("username");
-        final String password = rs.getString("password");
-        final String createdAt = rs.getString("createdAt");
-        final double balance = rs.getDouble("balance");
-        final int id = rs.getInt("id");
+        final String username = rs.getString(HSQLDBconfig.USERNAME);
+        final String password = rs.getString(HSQLDBconfig.PASSWORD);
+        final String createdAt = rs.getString(HSQLDBconfig.CREATED_AT);
+        final double balance = rs.getDouble(HSQLDBconfig.BALANCE);
+        final int id = rs.getInt(HSQLDBconfig.ID);
         //Change format depending on what we want
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern(TimeConfig.DATE_FORMAT);
         LocalDateTime created = LocalDateTime.parse(createdAt, formatter);
         Account acc = new Account(username, password, balance, created);
         acc.setID(id);
         return acc;
-    }
-    /**************************************************
-     * Attempts to log in a user with the provided credentials.
-     *
-     * @param id   userid
-     * @return     returns Account of id if successful, else null
-     **************************************************/
-    @Override
-    public Account getAccountById(int id) {
-        Account account = null;
-
-        try (final Connection c = connection()) {
-            final PreparedStatement st = c.prepareStatement("SELECT * FROM accounts WHERE id=?");
-            st.setInt(1, id);
-
-            final ResultSet rs = st.executeQuery();
-            if(rs.next()){
-                account = fromResultSet(rs);
-            }
-
-            rs.close();
-            st.close();
-        }
-        catch (SQLException e)
-        {
-            throw new PersistenceException(e);
-        }
-
-        return account;
     }
 
     /**************************************************

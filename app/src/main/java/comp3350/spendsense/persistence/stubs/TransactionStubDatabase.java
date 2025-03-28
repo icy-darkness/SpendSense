@@ -7,7 +7,7 @@ import java.util.List;
 import comp3350.spendsense.objects.Transaction;
 import comp3350.spendsense.objects.enums.TransactionType;
 import comp3350.spendsense.persistence.ITransactionDatabase;
-import comp3350.spendsense.presentation.StringLiteralsPresentation;
+import comp3350.spendsense.presentation.configs.StringLiteralsPresentation;
 
 public class TransactionStubDatabase implements ITransactionDatabase {
     private static TransactionStubDatabase instance;

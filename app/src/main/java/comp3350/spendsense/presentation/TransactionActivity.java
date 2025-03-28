@@ -20,6 +20,7 @@ import comp3350.spendsense.business.TransactionService;
 import comp3350.spendsense.business.UserService;
 import comp3350.spendsense.objects.enums.TransactionType;
 import comp3350.spendsense.objects.Transaction;
+import comp3350.spendsense.presentation.configs.StringLiteralsPresentation;
 
 public class TransactionActivity extends AppCompatActivity {
     protected BottomNavigationView bottomNavigationView;
@@ -61,21 +62,21 @@ public class TransactionActivity extends AppCompatActivity {
         }
 
         bottomNavigationView.setOnItemSelectedListener(item -> {
+            boolean filtered = false;
             int itemId = item.getItemId();
             if (itemId == R.id.nav_income)
             {
                 filterTransaction(StringLiteralsPresentation.INC);
-                return true;
+                filtered = true;
             } else if (itemId == R.id.nav_expense) {
                 filterTransaction(StringLiteralsPresentation.EXP);
-                return true;
+                filtered = true;
             } else if (itemId == R.id.nav_goals) {
                 Intent intent = new Intent(TransactionActivity.this, GoalActivity.class);
                 startActivity(intent);
-                return true;
-            } else {
-                return false;
+                filtered = true;
             }
+            return filtered;
         });
     }
 
