@@ -48,6 +48,8 @@ SpendSense a simple personal finance tracker that can efficiently manage people'
    → This is the main landing page of the site.
 4. Navigate through the rest of the website using the top navigation bar.
 
+- You can also access the website hosted on GitHub Pages [here](https://JosephBernardin.github.io/SpendSense)
+
 ## Iteration Documents 
 
 - For the markers:
