@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpendSense - Home</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+    <style>
+        html, body {
+            height: 100%;
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f9fa;
+            margin: 0;
+            padding-top: 2rem;
+        }
+        body {
+            display: flex;
+            flex-direction: column;
+        }
+        main {
+            flex: 1;
+        }
+        .navbar {
+            background-color: #28a745;
+            transition: all 0.3s ease-in-out;
+        }
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        .navbar-nav .nav-link {
+            font-size: 1rem;
+            margin-left: 15px;
+            transition: all 0.3s ease-in-out;
+        }
+        .navbar-nav .nav-link:hover {
+            color: white;
+            transform: scale(1.1);
+        }
+        .hero-section {
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7)), url('background.jpg') center center / cover no-repeat;
+            padding: 100px 0;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        .hero-section h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .hero-section .lead {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .hero-btn {
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .hero-btn-primary {
+            background-color: white;
+            color: #28a745;
+            border: 2px solid white;
+        }
+        .hero-btn-primary:hover {
+            background-color: transparent;
+            color: white;
+        }
+        .hero-btn-secondary {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        .hero-btn-secondary:hover {
+            background-color: white;
+            color: #28a745;
+        }
+        .hero-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+            background-image: radial-gradient(#ffffff 1px, transparent 1px);
+            background-size: 20px 20px;
+            z-index: 1;
+        }
+        footer {
+            background: #343a40;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+        }
+        .fade-in {
+            opacity: 0;
+            animation: fadeIn 1.5s forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @media (max-width: 992px) {
+            .hero-section h1 {
+                font-size: 2.5rem;
+            }
+            .hero-section .lead {
+                font-size: 1.2rem;
+            }
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="home.html">SpendSense</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="home.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="visionStatement.html">Vision Statement</a></li>
+                    <li class="nav-item"><a class="nav-link" href="intendedUsers.html">Intended Users</a></li>
+                    <li class="nav-item"><a class="nav-link" href="features.html">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="team.html">Team</a></li>
+                    <li class="nav-item"><a class="nav-link" href="postMortem.html">Post Mortem</a></li>
+                    <li class="nav-item"><a class="nav-link btn btn-light text-dark" href="https://code.cs.umanitoba.ca/comp3350-winter2025/a01-g05-ctrl-alt-invest" target="_blank">
+                        <i class="fab fa-github"></i> GitLab</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main content wrapper -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section fade-in">
+            <div class="hero-pattern"></div>
+            <div class="container hero-content">
+                <h1 class="display-4 fw-bold mb-4">Take Control of Your Finances</h1>
+                <p class="lead mb-4">SpendSense is the all-in-one solution to manage your money, track spending, and achieve your financial goals with confidence.</p>
+                <div class="hero-buttons">
+                    <a href="features.html" class="hero-btn hero-btn-primary">Explore Features</a>
+                    <a href="https://code.cs.umanitoba.ca/comp3350-winter2025/a01-g05-ctrl-alt-invest" target="_blank" class="hero-btn hero-btn-secondary">
+                        <i class="fab fa-github"></i> View GitLab
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="py-5 bg-light">
+            <div class="container">
+                <h2 class="text-center mb-5">What Our Users Are Saying</h2>
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 shadow-sm">
+                            <div class="card-body">
+                                <p class="card-text">“Managing billions of dollars was taxing, but thanks to SpendSense I can track where it all goes. Freeing time to plan how I'm going to buy back the Mavericks!”</p>
+                            </div>
+                            <div class="card-footer bg-white border-top-0 text-end">
+                                <small class="text-muted">— Mark Cuban</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 shadow-sm">
+                            <div class="card-body">
+                                <p class="card-text">“I can't believe I never heard of this app before. If you're looking to make sure to keep track with your budget then look no further! I wouldn't have known what to do with my Minecraft profits without this app!”</p>
+                            </div>
+                            <div class="card-footer bg-white border-top-0 text-end">
+                                <small class="text-muted">— Jack Black</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 shadow-sm">
+                            <div class="card-body">
+                                <p class="card-text">“Between managing the billions I made from the Eras tour, performing all over the world, and flying on private jets. I didn't have time to take care of my cats. But thanks to SpendSense, my cats are fimally getting the attention they deserve.”</p>
+                            </div>
+                            <div class="card-footer bg-white border-top-0 text-end">
+                                <small class="text-muted">— Taylor Swift</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 shadow-sm">
+                            <div class="card-body">
+                                <p class="card-text">“SpendSense allowed me to manage the fortune I made from the Hawk Tuah Coin rug pull. Stay tuned for my comeback coin with Hawk Tuah Coin 2.0!”</p>
+                            </div>
+                            <div class="card-footer bg-white border-top-0 text-end">
+                                <small class="text-muted">— Hawk Tuah Girl</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 shadow-sm">
+                            <div class="card-body">
+                                <p class="card-text">“I don’t usually track my spending... but when I do, I use SpendSense. It’s so peaceful, just like meditating... but for your wallet.”</p>
+                            </div>
+                            <div class="card-footer bg-white border-top-0 text-end">
+                                <small class="text-muted">— Keanu Reeves</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 shadow-sm">
+                            <div class="card-body">
+                                <p class="card-text">“If I had found this app sooner, I would not have lost $132 billion so far in 2025! But now thanks to SpendSense, I am turning my life around!”</p>
+                            </div>
+                            <div class="card-footer bg-white border-top-0 text-end">
+                                <small class="text-muted">— Elon Musk</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+
+    <!-- Footer -->
+    <footer>
+        &copy; COMP 3350 | Group 5: CTRL + ALT + INVEST | All Rights Reserved
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

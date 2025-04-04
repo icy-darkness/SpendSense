@@ -39,6 +39,15 @@ SpendSense a simple personal finance tracker that can efficiently manage people'
             - if it is true then it uses HSQLDB, 
             - if it is false then it uses StubDB
 
+## Presentation
+### How To Run The Website:
+
+1. **Download or clone the project repository.**
+2. Open the `SpendSense Presentation` folder.
+3. **Launch `home.html`** in any web browser (Chrome, Firefox, etc.)  
+   → This is the main landing page of the site.
+4. Navigate through the rest of the website using the top navigation bar.
+
 ## Iteration Documents 
 
 - For the markers:

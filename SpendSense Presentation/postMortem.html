@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post Mortem | SpendSense</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f9fa;
+            padding-top: 5rem;
+        }
+        .navbar {
+            background-color: #28a745;
+            transition: all 0.3s ease-in-out;
+        }
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        .navbar-nav .nav-link {
+            font-size: 1rem;
+            margin-left: 15px;
+            transition: all 0.3s ease-in-out;
+        }
+        .navbar-nav .nav-link:hover {
+            color: white;
+            transform: scale(1.1);
+        }
+        .card {
+            border: none;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-bottom: 20px;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        .section-title {
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 30px;
+            font-size: 2rem;
+            color: #343a40;
+        }
+        .grey-background {
+            background-color: #f4f4f4;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        footer {
+            background: #343a40;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 50px;
+        }
+        .fade-in {
+            opacity: 0;
+            animation: fadeIn 1.5s forwards;
+        }
+        @keyframes fadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="home.html">SpendSense</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="visionStatement.html">Vision Statement</a></li>
+                    <li class="nav-item"><a class="nav-link" href="intendedUsers.html">Intended Users</a></li>
+                    <li class="nav-item"><a class="nav-link" href="features.html">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="team.html">Team</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="postMortem.html">Post Mortem</a></li>
+                    <li class="nav-item"><a class="nav-link btn btn-light text-dark" href="https://code.cs.umanitoba.ca/comp3350-winter2025/a01-g05-ctrl-alt-invest" target="_blank">
+                        <i class="fab fa-github"></i> GitLab</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Post Mortem Section -->
+    <section class="container mt-5 fade-in">
+        <h2 class="section-title">Post Mortem</h2>
+        
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h3 class="card-title">How Did It Go?</h3>
+                        
+                        <div class="grey-background">
+                            <h4>How did the project change from your initial vision or stories? Did it work out as predicted?</h4>
+                            <p>
+                                The project changed significantly over time, especially when we realized just how much we overpromised.  Many features like dark mode, collaboration and budgets were not reachable due to time constraints. However, features that we were able to get too, went as intended, such as tracking income, expenses and savings goals. Although, some features that would closely work with them were also unfortunately scraped due to time constraints, features like notifications and graphs for things like savings goals. In conclusion, visions and stories that we did get too all worked out as predicted, however we did have to abandon many of vision or stories due to time constraints. 
+                            </p>
+                        </div>
+                        
+                        <div class="grey-background mt-3">
+                            <h4>What did we learn about team or large project development? What will you start doing, keep doing, or stop doing next time?</h4>
+                            <p>
+                                We have learned just how much we tend to overpromise in large project development, how much longer feedback and bug changes take in comparison to normal assignments and just how helpful teammates are teammates. We will start focusing more on SOLID principles so we can cut down on time we would spend on fixing bugs and feedback. We will keep up our high communication through discord and teamwork in both online and in person meetings. One thing we will stop doing next time is overpromising. 
+                            </p>
+                        </div>
+                        
+                        <div class="grey-background mt-3">
+                            <h4>Can we draw any conclusions from what you've done?</h4>
+                            <p>
+                                We can conclude that SOLID principle violations are rather tricky, whether it be intentional or accidental they tend to pop up in large scale projects, not to mention the time it takes to figure out how to fix it and then actually do the fixing. Another conclusion we found is that the implementing a proper persistence layer was very difficult, we spend days in a cat and mouse chase (literally since we were using logcat) to figure out how to fix our scripts and logs to make sure transactions were persisting and not effecting others. 
+                            </p>
+                        </div>
+
+                        <div class="grey-background mt-3">
+                            <h4>Iteration 2 Retrospective - Area For Improvement</h4>
+                            <p>
+                                In our iteration 2 retrospective we identified communication as the key area for improvement. Specifically identifying the following as ways to communicate more effectively:
+                                <ul>
+                                    <li>Discuss our goals in this iteration as time estimates get closer</li>
+                                    <li>Identifying issues early, include one person from the group who wrote the code so there is no overlap or need to rewrite code</li>
+                                    <li>Communicating proactively about progress of a current branch</li>
+                                    <li>Recording what exactly was done to the branch for ease of transition</li>
+                                    <li>Plan the commits and creation of branches more before pushing to GitLab</li>
+                                </ul>
+                                To communicate more effectively in iteration 3, we made sure to have more frequent meetings and have those meetings early on to identify the work that needs to be done. Also, we made sure to inform everyone of the changes we were making on each branch so that everyone knew where they'd be picking up when they checked out the branch.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        &copy; COMP 3350 | Group 5: CTRL + ALT + INVEST | All Rights Reserved
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
